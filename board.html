@@ -268,6 +268,15 @@
   .savatar .ph{align-items:center; justify-content:center; font-size:15px; font-weight:700; color:#cfd8e6;}
   .savatar .sn{font-size:9.5px; color:var(--dim); margin-top:2px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .stagenote{font-size:10.5px; color:var(--faint); line-height:1.6; margin-top:4px; flex-basis:100%; padding-left:2px;}
+  .stageplan{flex-basis:100%; display:flex; flex-direction:column; gap:5px; margin-top:7px;}
+  .pl{display:flex; align-items:flex-start; gap:6px; font-size:11px; line-height:1.6; color:var(--dim);}
+  .pl b{color:var(--txt); font-weight:600;}
+  .pl .k{flex:0 0 auto; padding:1px 6px; border-radius:5px; font-size:9.5px; font-weight:700; letter-spacing:.3px;}
+  .pl .k.pop{background:rgba(120,160,255,.14); color:#9fc0ff; border:1px solid rgba(120,160,255,.28);}
+  .pl .k.save{background:rgba(90,200,120,.14); color:#7fe0a1; border:1px solid rgba(90,200,120,.28);}
+  .pl .k.spend{background:rgba(230,90,80,.16); color:#ff9b8a; border:1px solid rgba(230,90,80,.3);}
+  .pl .k.eq{background:rgba(212,165,66,.14); color:var(--gold); border:1px solid rgba(212,165,66,.3);}
+  .pl .itimg{width:19px; height:19px; border-radius:4px; object-fit:cover; vertical-align:-4px; margin-right:3px;}
   @media (max-width:520px){ .stagewrap{flex-basis:60px;} .stagetag{font-size:10.5px;} }
 
   .slot.missed .avwrap img, .slot.missed .avwrap .ph{filter:grayscale(1) brightness(.4); border-color:#39414f;}
@@ -421,7 +430,7 @@
         </div>
 
         <div class="card" style="margin-top:14px">
-          <h2><span data-i18n="lb_stage">阵容过渡</span> <span class="sub" data-i18n="lb_stage_sub">前期打工 → 中期补强 → 最终成型</span></h2>
+          <h2><span data-i18n="lb_stage">阵容过渡</span> <span class="sub" data-i18n="lb_stage_sub">前期打工 → 中期补强 → 成型 · 每段标了人口 / 该存还是该花 / 该合哪件</span></h2>
           <div id="stageBox"></div>
         </div>
 
@@ -1890,6 +1899,48 @@ function renderCarry(){
     </div>`;
 }
 
+/* ===== 阶段经济 / 装备节奏：按运营风格归档 ===== */
+const ECON = {
+  reroll1: {
+    early:{pop:'4 → 5 人口，不点升级', spend:false, gold:'留 40～50 金吃满利息，血可以掉，经济不能断', act:'只抓体系一费，见到就买；不为打工牌 D 一次牌'},
+    mid:{pop:'5 人口原地停，一级都不升', spend:true, gold:'3-1 一把 D 到 0，出三星立刻停手', act:'一费三星就是这套的强度，早搜牌池最干净'},
+    late:{pop:'三星出来 4-1 上 6、4-5 上 7', spend:false, gold:'重新存回 50，只用利息补牌', act:'补四费前排和羁绊位，多出来的装备给副 C'}
+  },
+  reroll6: {
+    early:{pop:'2-1 升 4、2-5 升 5、3-2 前上 6', spend:false, gold:'一路存到 50 金，5 级只吃利息不 D', act:'打工牌扛住血量，体系低费见到就抓'},
+    mid:{pop:'6 人口停手，别上 7', spend:true, gold:'60 金以上开 D，D 到 40～50 就停', act:'追 2～3 个三星；血量掉到 35 以下先补质量再说人口'},
+    late:{pop:'三星齐了 4-5 上 7、5-1 上 8', spend:false, gold:'存 50 吃息，留 20～30 补强', act:'补四费核心和最后一个羁绊位'}
+  },
+  reroll7: {
+    early:{pop:'按正常节奏，3-5 前上 7', spend:false, gold:'存 50 吃满利息，一次都别 D', act:'前期只打工过渡，不为过渡牌花一块钱'},
+    mid:{pop:'7 人口停手', spend:true, gold:'50 以上开 D，D 到 30 停', act:'追三费主 C 三星；血量低于 35 先把质量补起来'},
+    late:{pop:'5 阶段拉 8 补最后一张', spend:false, gold:'存 40 再补牌', act:'阵容锁死之后只补羁绊和装备'}
+  },
+  reroll3: {
+    early:{pop:'正常升到 6', spend:false, gold:'存 50，不 D 牌', act:'打工牌顶住，三费体系牌见到就留'},
+    mid:{pop:'4-1 上 7', spend:true, gold:'7 级 D 到 30 停手', act:'追三费三星，这是这套唯一的胜负手'},
+    late:{pop:'三星后上 8', spend:false, gold:'存 40 补强', act:'补四费前排和副 C，站位移到最终位置'}
+  },
+  fast8: {
+    early:{pop:'2-1 升 4、2-5 升 5、3-2 升 6', spend:false, gold:'血量健康就存到 50 吃满 5 利息', act:'只花升级钱，绝不 D 牌'},
+    mid:{pop:'4-1 升 7；血量多就不 D', spend:false, gold:'留 40～50 过完 4 阶段', act:'用利息白嫖二星过渡，别为一张四费提前梭哈'},
+    late:{pop:'4-5 ～ 5-1 升 8', spend:true, gold:'8 级 D 到 20～30 找核心四费', act:'核心二星就停手存钱；血量掉到 30 以下提前 D'}
+  },
+  fast9: {
+    early:{pop:'2-1 升 4、2-5 升 5、3-2 升 6，血优先', spend:false, gold:'存 50 吃满利息', act:'打工牌顶血，不 D、不追牌'},
+    mid:{pop:'4-1 升 7、4-5 升 8，全程不 D', spend:false, gold:'50 金以上只用利息，别破 40', act:'稳住血量等五费池，掉点血也别慌'},
+    late:{pop:'5-2 ～ 5-5 上 9', spend:true, gold:'9 级 D 到 10～20', act:'五费到手就上，装备全堆主 C'}
+  }
+};
+function econKey(style){
+  if(/一费赌狗/.test(style)) return 'reroll1';
+  if(/七级慢/.test(style)) return 'reroll7';
+  if(/六人口|六级停手/.test(style)) return 'reroll6';
+  if(/三费赌狗/.test(style)) return 'reroll3';
+  if(/上九|九人口/.test(style)) return 'fast9';
+  return 'fast8';
+}
+
 function renderStages(){
   const c = COMPS[cur];
   const real = c.units.filter(u=>!u.syn);
@@ -1901,10 +1952,19 @@ function renderStages(){
     earlyNote = '这套低费牌少，前期先拿通用前排（护卫/斗士）和体系牌打工过渡，别硬凑';
   }
   const mid = byCost(3);
+  const plan = ECON[econKey(c.style)] || ECON.fast8;
+  /* 装备顺序：主 C 的三件按 1→2→3 拆到三个阶段 */
+  const carry = c.units.find(u=>u.carry) || c.units.find(u=>u.r==='主 C') || c.units[0];
+  const its = ((carry && carry.it) || []).map(i=>i.n);
+  const EQNOTE = [
+    '散件不攒，先凑主 C 第一件核心；大剑/反曲弓别丢给打工牌',
+    '第二件成型，主 C 开始接管比赛',
+    '第三件看对手补：前排厚换破甲，回血多换重伤'
+  ];
   const stages = [
-    {tag:'前期', cls:'e', when:'2-1 ～ 3-1', list:early, note:earlyNote},
-    {tag:'中期', cls:'m', when:'3-2 ～ 4-1', list:mid.length>=early.length?mid:real.slice().sort((a,b)=>a.c-b.c).slice(0,Math.max(4,early.length+2)), note:'三费核心到位，先给主 C 合两件装备，开始 D 牌抬质量'},
-    {tag:'成型', cls:'l', when:'5 阶段以后', list:real, note:'拉满人口换上最终阵容，追三星、补齐第三件装'}
+    {tag:'前期', cls:'e', when:'2-1 ～ 3-1', list:early, note:earlyNote, p:plan.early, eq:0},
+    {tag:'中期', cls:'m', when:'3-2 ～ 4-1', list:mid.length>=early.length?mid:real.slice().sort((a,b)=>a.c-b.c).slice(0,Math.max(4,early.length+2)), note:'三费核心到位，先给主 C 合两件装备，开始 D 牌抬质量', p:plan.mid, eq:1},
+    {tag:'成型', cls:'l', when:'5 阶段以后', list:real, note:'拉满人口换上最终阵容，追三星、补齐第三件装', p:plan.late, eq:2}
   ];
   const row = s => {
     const avs = s.list.map(u=>`
@@ -1912,9 +1972,21 @@ function renderStages(){
         ${imgHTML(u)}
         <div class="sn">${u.n}</div>
       </div>`).join('');
+    const eqName = its[s.eq];
+    const eqHTML = eqName
+      ? `<span>${itImgHTML(eqName)}<b>${eqName}</b> — ${EQNOTE[s.eq]}</span>`
+      : `<span>${its.length ? '主 C 第三件按对局补，先看上面「主 C」卡片' : '这套装备跟着主 C 走，见上方「主 C」卡片'}</span>`;
     return `<div class="stagerow">
       <div class="stagewrap"><div class="stagetag ${s.cls}">${s.tag}</div><div class="stagewhen">${s.when}</div></div>
-      <div class="stageunits" style="flex-direction:row; flex-wrap:wrap">${avs}<div class="stagenote">${s.note}</div></div>
+      <div class="stageunits" style="flex-direction:row; flex-wrap:wrap">${avs}
+        <div class="stageplan">
+          <div class="pl"><span class="k pop">人口</span><span>${s.p.pop}</span></div>
+          <div class="pl"><span class="k ${s.p.spend?'spend':'save'}">${s.p.spend?'花钱':'存钱'}</span><span>${s.p.gold}</span></div>
+          <div class="pl"><span class="k eq">装备</span>${eqHTML}</div>
+          <div class="pl"><span class="k" style="background:rgba(255,255,255,.05); color:var(--faint); border:1px solid var(--line)">打法</span><span>${s.p.act}</span></div>
+        </div>
+        <div class="stagenote">${s.note}</div>
+      </div>
     </div>`;
   };
   $('stageBox').innerHTML = stages.map(row).join('');
