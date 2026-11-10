@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="22%" r="80%">
+      <stop offset="0%"  stop-color="#2a3f6b"/>
+      <stop offset="40%" stop-color="#16233d"/>
+      <stop offset="100%" stop-color="#080d18"/>
+    </radialGradient>
+
+    <!-- 金属金：多段停靠点才有真金属感 -->
+    <linearGradient id="metal" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%"   stop-color="#fff6d0"/>
+      <stop offset="18%"  stop-color="#f7d580"/>
+      <stop offset="38%"  stop-color="#c98f2c"/>
+      <stop offset="50%"  stop-color="#ffeaa6"/>
+      <stop offset="62%"  stop-color="#b87c1f"/>
+      <stop offset="82%"  stop-color="#f2c25a"/>
+      <stop offset="100%" stop-color="#8a5a12"/>
+    </linearGradient>
+
+    <!-- 云体：亮金到深金，模拟受光 -->
+    <linearGradient id="cloud" x1="0.15" y1="0" x2="0.3" y2="1">
+      <stop offset="0%"   stop-color="#fff8dd"/>
+      <stop offset="22%"  stop-color="#fbe08c"/>
+      <stop offset="52%"  stop-color="#eeb53f"/>
+      <stop offset="80%"  stop-color="#c8862a"/>
+      <stop offset="100%" stop-color="#955c12"/>
+    </linearGradient>
+
+    <linearGradient id="ringHi" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%"  stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".55"/>
+    </linearGradient>
+
+    <linearGradient id="innerGlow" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%"   stop-color="#f0b544" stop-opacity=".30"/>
+      <stop offset="70%"  stop-color="#f0b544" stop-opacity=".04"/>
+      <stop offset="100%" stop-color="#f0b544" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+
+    <clipPath id="hexClip">
+      <path d="M256 62 L420.8 157 L420.8 347 L256 442 L91.2 347 L91.2 157 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- 背景六边形棋盘纹理 -->
+  <g fill="none" stroke="#a9c4ff" stroke-width="2" opacity=".10">
+    <path d="M40 78 l26 -15 26 15 0 30 -26 15 -26 -15 z"/>
+    <path d="M420 40 l26 -15 26 15 0 30 -26 15 -26 -15 z"/>
+    <path d="M466 420 l26 -15 26 15 0 30 -26 15 -26 -15 z"/>
+    <path d="M8 400 l26 -15 26 15 0 30 -26 15 -26 -15 z"/>
+    <path d="M-6 232 l26 -15 26 15 0 30 -26 15 -26 -15 z"/>
+    <path d="M452 250 l26 -15 26 15 0 30 -26 15 -26 -15 z"/>
+  </g>
+
+  <!-- 星点 -->
+  <g fill="#e6eeff">
+    <circle cx="120" cy="470" r="2.2" opacity=".5"/>
+    <circle cx="392" cy="472" r="1.8" opacity=".4"/>
+    <circle cx="70"  cy="120" r="2"   opacity=".45"/>
+    <circle cx="452" cy="130" r="2.4" opacity=".5"/>
+  </g>
+
+  <!-- 徽章内发光 + 玻璃底 -->
+  <path d="M256 62 L420.8 157 L420.8 347 L256 442 L91.2 347 L91.2 157 Z"
+        fill="#0e1524" opacity=".75"/>
+  <path d="M256 62 L420.8 157 L420.8 347 L256 442 L91.2 347 L91.2 157 Z"
+        fill="url(#innerGlow)"/>
+  <g clip-path="url(#hexClip)">
+    <ellipse cx="256" cy="300" rx="150" ry="120" fill="#f0b544" opacity=".33" filter="url(#soft)"/>
+  </g>
+
+  <!-- 六边形金属外框 -->
+  <path d="M256 52 L429.9 152 L429.9 352 L256 452 L82.1 352 L82.1 152 Z"
+        fill="none" stroke="url(#metal)" stroke-width="15" stroke-linejoin="round"/>
+  <!-- 外框内衬细线 -->
+  <path d="M256 70 L415.5 162 L415.5 342 L256 434 L96.5 342 L96.5 162 Z"
+        fill="none" stroke="#ffe9a8" stroke-width="2" opacity=".45" stroke-linejoin="round"/>
+  <!-- 外框顶部高光 -->
+  <path d="M256 52 L429.9 152 L429.9 200" fill="none" stroke="url(#ringHi)"
+        stroke-width="15" opacity=".55" stroke-linejoin="round"/>
+  <!-- 外框外侧描边 -->
+  <path d="M256 52 L429.9 152 L429.9 352 L256 452 L82.1 352 L82.1 152 Z"
+        fill="none" stroke="#5c3a08" stroke-width="1.5" opacity=".6" stroke-linejoin="round"/>
+
+  <!-- 云朵 -->
+  <g filter="url(#drop)">
+    <g fill="url(#cloud)">
+      <circle cx="196" cy="252" r="48"/>
+      <circle cx="262" cy="226" r="64"/>
+      <circle cx="330" cy="254" r="45"/>
+      <circle cx="230" cy="274" r="42"/>
+      <circle cx="304" cy="276" r="40"/>
+      <rect x="164" y="262" width="188" height="54" rx="27"/>
+    </g>
+    <!-- 受光高光 -->
+    <ellipse cx="246" cy="208" rx="56" ry="26" fill="#fffbe8" opacity=".42"/>
+    <ellipse cx="322" cy="238" rx="30" ry="13" fill="#fffbe8" opacity=".30"/>
+  </g>
+
+  <!-- 云下三枚棋子 -->
+  <g>
+    <g transform="translate(200,352) scale(0.62)">
+      <path d="M0 -34 L29.4 -17 L29.4 17 L0 34 L-29.4 17 L-29.4 -17 Z"
+            fill="none" stroke="#e8b855" stroke-width="7" opacity=".85"/>
+    </g>
+    <g transform="translate(312,352) scale(0.62)">
+      <path d="M0 -34 L29.4 -17 L29.4 17 L0 34 L-29.4 17 L-29.4 -17 Z"
+            fill="none" stroke="#e8b855" stroke-width="7" opacity=".85"/>
+    </g>
+    <g transform="translate(256,356) scale(0.95)">
+      <path d="M0 -34 L29.4 -17 L29.4 17 L0 34 L-29.4 17 L-29.4 -17 Z"
+            fill="url(#metal)" stroke="#fff3c4" stroke-width="2.5"/>
+      <path d="M0 -20 L17.3 -10 L17.3 10 L0 20 L-17.3 10 L-17.3 -10 Z"
+            fill="#0b1020" opacity=".72"/>
+    </g>
+  </g>
+</svg>
