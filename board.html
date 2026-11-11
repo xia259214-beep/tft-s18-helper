@@ -87,6 +87,20 @@
   .stattable tbody tr{cursor:pointer; transition:background .15s;}
   .stattable tbody tr:hover{background:rgba(212,165,66,.08);}
   .stattable .rk{color:var(--faint); font-size:11px;}
+  .rankbar{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px}
+  .rankbar button{background:var(--panel2); border:1px solid var(--line); color:var(--dim);
+    border-radius:20px; padding:4px 13px; font-size:11.5px; cursor:pointer; font-family:inherit; transition:all .15s}
+  .rankbar button:hover{color:var(--text); border-color:#3a4460}
+  .rankbar button.on{background:rgba(212,165,66,.16); border-color:rgba(212,165,66,.55); color:#e8b04b; font-weight:600}
+  .thinmark{color:#e8b04b; font-size:11px; margin-left:2px; cursor:help}
+  .reghead{display:flex; align-items:center; gap:8px; padding:2px 4px 7px; font-size:10px; color:var(--faint); letter-spacing:.5px}
+  .reghead .rv{min-width:46px; text-align:right}
+  .regrow{display:flex; align-items:center; gap:8px; padding:8px 4px; border-top:1px solid var(--line); font-size:12.5px}
+  .regrow:hover{background:rgba(212,165,66,.07)}
+  .regrow .rn{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text)}
+  .regrow .rt{font-size:10.5px; color:var(--faint)}
+  .regrow .rv{font-variant-numeric:tabular-nums; color:#cfd8e8; min-width:46px; text-align:right; font-size:12px}
+  .regrow .tierchip{flex:0 0 auto}
   .tierchip{display:inline-block; min-width:18px; text-align:center; border-radius:5px; font-weight:700; font-size:10px; padding:2px 5px;}
   .tierchip.S{background:var(--gold); color:#151a24;}
   .tierchip.A{background:var(--blue); color:#0a1524;}
@@ -422,14 +436,22 @@
   <section class="tab" id="tab-lib">
     <div class="selector" id="selector"></div>
     <div class="card" style="margin-top:12px">
-      <h2><span data-i18n="lb_rank">阵容强度榜</span> <span class="sub" data-i18n="lb_rank_sub">统计站 Diamond+ 近 6 天实测 · 名次越低越强 · 点任意行载入棋盘</span></h2>
+      <h2><span data-i18n="lb_rank">阵容强度榜</span> <span class="sub" data-i18n="lb_rank_sub">切换段位看该分段实测 · 名次越低越强 · 点任意行载入棋盘</span></h2>
+      <div class="rankbar" id="rankBar"></div>
       <div style="overflow-x:auto">
         <table class="stattable" id="statTable">
-          <thead><tr><th data-i18n="th_comp">阵容</th><th data-i18n="th_tier">档位</th><th data-i18n="th_avg">平均名次</th><th data-i18n="th_top4">前四率</th><th data-i18n="th_win">吃鸡率</th><th class="col-games" data-i18n="th_games">样本局数</th></tr></thead>
+          <thead><tr><th data-i18n="th_comp">阵容</th><th data-i18n="th_tier">档位</th><th data-i18n="th_avg">平均名次</th><th data-i18n="th_top4">前四率</th><th data-i18n="th_win">吃鸡率</th><th class="col-games" data-i18n="th_play">使用率</th></tr></thead>
           <tbody id="statBody"></tbody>
         </table>
       </div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" data-i18n="lb_stat_note">数据源 tftcodex.com（2026-11-11，Patch 18.6）；13 套有 Diamond+ 实测数据；其余 5 套统计站未收录对应阵容家族（近 6 天样本不足 400 局），显示 —，档位章为攻略口径。</div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">数据源 tftcodex.com（2026-11-11，Patch 18.6）；13 套有 Diamond+ 实测数据；其余 5 套统计站未收录对应阵容家族（近 6 天样本不足 400 局），显示 —，档位章为攻略口径。</div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2><span data-i18n="fmeta_t">外服 Meta 榜</span> <span class="sub" data-i18n="fmeta_sub">韩服 / 欧服 / 美服 / 太平洋 · Patch 18.6 实时统计 · 切换服务器看当地在玩什么</span></h2>
+      <div class="rankbar" id="regTabs"></div>
+      <div id="regList"></div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="regNote" data-i18n="fmeta_note">数据来源 tactics.tools（2026-11-11 抓取）。名次＝该服该阵容的平均排名，使用率＝该阵容占该服全部对局的比例；样本不足 400 局的组合已剔除。</div>
     </div>
     <div class="main">
       <div>
@@ -586,6 +608,7 @@
 
 <script src="i18n.js"></script>
 <script src="pos.js"></script>
+<script src="stats.js"></script>
 <script src="auth.js"></script>
 <script>
 /* ============================================================
@@ -1696,19 +1719,128 @@ function compProgress(c){
   return { done, total, marked, cards };
 }
 
-/* ===== 阵容强度榜 ===== */
+/* ===== 阵容强度榜（分段） ===== */
+const RANK_ORDER = ['master','dia','emerald','plat'];
+let statRank = (localStorage.getItem('tft_statrank') || 'dia');
+if (!RANK_ORDER.includes(statRank)) statRank = 'dia';
+let statReg = 'all';
+
+function statGroup(compId){
+  const S = window.TFT_STATS;
+  if (!S || !S.map) return null;
+  const gid = S.map[compId];
+  if (!gid) return null;
+  return S.groups.find(x => x.id === gid) || null;
+}
+function compOfGroup(gid){
+  const S = window.TFT_STATS;
+  if (!S || !S.map) return -1;
+  const id = Object.keys(S.map).find(k => S.map[k] === gid);
+  return id ? COMPS.findIndex(c => c.id === id) : -1;
+}
+
+function renderRankBar(){
+  const S = window.TFT_STATS;
+  if (!S || !$('rankBar')) return;
+  $('rankBar').innerHTML = S.ranks.map(r =>
+    `<button data-r="${r.k}" class="${r.k===statRank?'on':''}">${r.name}</button>`).join('');
+}
+
 function renderStatTable(){
-  const order = COMPS.map((c,i)=>({c,i}))
-    .sort((a,b)=>(a.c.avg||99)-(b.c.avg||99));
-  $('statBody').innerHTML = order.map(({c,i},r)=>`
+  const S = window.TFT_STATS;
+  const rows = COMPS.map((c,i)=>{
+    const g = statGroup(c.id);
+    const d = g ? (g.s[statRank] || null) : null;
+    return { c, i, g, d };
+  });
+  const val = o => o.d ? o.d.place : (o.c.avg || 99);
+  const order = rows.slice().sort((a,b)=>val(a)-val(b));
+  $('statBody').innerHTML = order.map(({c,i,g,d},r)=>{
+    const tier = (g && g.tier) || c.tier;
+    const avg   = d ? d.place.toFixed(2) : (c.avg ? c.avg.toFixed(2) : null);
+    const top4  = d ? d.top4 : c.top4;
+    const win   = d ? d.win : c.win;
+    const play  = d ? d.play : null;
+    const thin  = d && d.games < 800;
+    return `
     <tr data-i="${i}">
-      <td><span class="rk">${r+1}</span> ${c.name}</td>
-      <td><span class="tierchip ${c.tier}">${c.tier}</span></td>
-      <td class="${c.avg?'':'dash'}">${c.avg?c.avg.toFixed(2):'—'}</td>
-      <td class="${c.top4?'':'dash'}">${c.top4?c.top4.toFixed(1)+'%':'—'}</td>
-      <td class="${c.win?'':'dash'}">${c.win?c.win.toFixed(1)+'%':'—'}</td>
-      <td class="col-games ${c.games?'':'dash'}">${c.games?c.games.toLocaleString():'—'}</td>
-    </tr>`).join('');
+      <td><span class="rk">${r+1}</span> ${c.name}${thin?'<span class="thinmark" title="样本偏少">*</span>':''}</td>
+      <td><span class="tierchip ${tier}">${tier}</span></td>
+      <td class="${avg?'':'dash'}">${avg||'—'}</td>
+      <td class="${top4?'':'dash'}">${top4?top4.toFixed(1)+'%':'—'}</td>
+      <td class="${win?'':'dash'}">${win?win.toFixed(1)+'%':'—'}</td>
+      <td class="col-games ${play?'':'dash'}">${play!=null?play.toFixed(2)+'%':'—'}</td>
+    </tr>`}).join('');
+  const note = $('statNote');
+  if (note && S) {
+    const rn = (S.ranks.find(x=>x.k===statRank)||{}).name || '';
+    const smp = (S.ranks.find(x=>x.k===statRank)||{}).sample || 0;
+    note.textContent = TT('lb_stat_note_live')
+      .replace('{rank}', rn).replace('{n}', Math.round(smp/1000) + 'k');
+  }
+}
+
+/* ===== 外服 Meta 榜 ===== */
+function renderRegTabs(){
+  const S = window.TFT_STATS;
+  if (!S || !$('regTabs')) return;
+  const tabs = [{k:'all', name:TT('reg_all')}].concat(S.regions.map(r=>({k:r.k, name:r.name})));
+  $('regTabs').innerHTML = tabs.map(t =>
+    `<button data-g="${t.k}" class="${t.k===statReg?'on':''}">${t.name}</button>`).join('');
+}
+
+function renderRegList(){
+  const S = window.TFT_STATS, box = $('regList');
+  if (!S || !box) return;
+  const rows = [];
+  S.groups.forEach(g=>{
+    const d = g.s[statRank] || g.s.dia;
+    if (!d) return;
+    if (statReg === 'all') {
+      rows.push({ g, play:d.play, place:d.place, top4:d.top4, win:d.win, games:d.games });
+    } else {
+      const rg = d.reg && d.reg[statReg];
+      if (!rg || !rg[0]) return;
+      rows.push({ g, play:rg[0], place:rg[1], top4:d.top4, win:d.win, games:Math.round(d.games * rg[0] / Math.max(0.01, d.play)) });
+    }
+  });
+  const list = rows.filter(x=>x.games >= 300).sort((a,b)=>a.place-b.place).slice(0, 12);
+  if (!list.length) { box.innerHTML = `<div class="hint">${TT('fmeta_empty')}</div>`; return; }
+  const head = `<div class="reghead"><span style="width:16px"></span><span style="width:26px"></span><span style="flex:1">${TT('th_comp')}</span><span class="rv">${TT('th_play')}</span><span class="rv">${TT('th_avg')}</span><span class="rv col-games">${TT('th_top4')}</span><span class="rv col-games">${TT('th_win')}</span></div>`;
+  box.innerHTML = head + list.map((x,n)=>{
+    const ci = compOfGroup(x.g.id);
+    return `<div class="regrow" data-i="${ci}">
+      <span class="rk" style="width:16px; text-align:right">${n+1}</span>
+      <span class="tierchip ${x.g.tier}">${x.g.tier}</span>
+      <span class="rn">${x.g.name}<span class="rt"> · ${x.g.trait}</span></span>
+      <span class="rv">${x.play.toFixed(1)}%</span>
+      <span class="rv">${x.place.toFixed(2)}</span>
+      <span class="rv col-games">${x.top4.toFixed(0)}%</span>
+      <span class="rv col-games">${x.win.toFixed(0)}%</span>
+    </div>`;
+  }).join('');
+}
+
+if ($('rankBar')) {
+  $('rankBar').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-r]'); if (!b) return;
+    statRank = b.dataset.r; localStorage.setItem('tft_statrank', statRank);
+    renderRankBar(); renderStatTable(); renderRegList();
+  });
+}
+if ($('regTabs')) {
+  $('regTabs').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-g]'); if (!b) return;
+    statReg = b.dataset.g; renderRegTabs(); renderRegList();
+  });
+}
+if ($('regList')) {
+  $('regList').addEventListener('click', e=>{
+    const row = e.target.closest('.regrow[data-i]'); if (!row) return;
+    const i = +row.dataset.i; if (i < 0) return;
+    cur = i; lastAction = null; renderSelector(); renderAll();
+    document.getElementById('boardTitle').scrollIntoView({behavior:'smooth', block:'start'});
+  });
 }
 $('statBody').addEventListener('click', e=>{
   const tr = e.target.closest('tr[data-i]');
@@ -1719,7 +1851,7 @@ $('statBody').addEventListener('click', e=>{
   renderSelector(); renderAll();
   document.getElementById('boardTitle').scrollIntoView({behavior:'smooth', block:'start'});
 });
-renderStatTable();
+renderRankBar(); renderStatTable(); renderRegTabs(); renderRegList();
 
 function renderSelector(){
   $('selector').innerHTML = COMPS.map((c,i)=>{    const main = c.units.find(u=>u.carry) || c.units[0];
