@@ -400,6 +400,7 @@
   <div class="tabs">
     <button data-tab="guide" class="on"><span data-i18n="tab_guide">开局引导</span> <span class="badge" data-i18n="tab_new">新</span></button>
     <button data-tab="lib"><span data-i18n="tab_lib">阵容库 · 棋盘</span></button>
+    <button data-tab="stats"><span data-i18n="tab_stats">胜率 · 强度榜</span></button>
     <button data-tab="dex"><span data-i18n="tab_dex">装备 · 图鉴</span></button>
   </div>
 
@@ -435,24 +436,7 @@
   <!-- ========== 阵容库 ========== -->
   <section class="tab" id="tab-lib">
     <div class="selector" id="selector"></div>
-    <div class="card" style="margin-top:12px">
-      <h2><span data-i18n="lb_rank">阵容强度榜</span> <span class="sub" data-i18n="lb_rank_sub">切换段位看该分段实测 · 名次越低越强 · 点任意行载入棋盘</span></h2>
-      <div class="rankbar" id="rankBar"></div>
-      <div style="overflow-x:auto">
-        <table class="stattable" id="statTable">
-          <thead><tr><th data-i18n="th_comp">阵容</th><th data-i18n="th_tier">档位</th><th data-i18n="th_avg">平均名次</th><th data-i18n="th_top4">前四率</th><th data-i18n="th_win">吃鸡率</th><th class="col-games" data-i18n="th_play">使用率</th></tr></thead>
-          <tbody id="statBody"></tbody>
-        </table>
-      </div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">数据源 tftcodex.com（2026-11-11，Patch 18.6）；13 套有 Diamond+ 实测数据；其余 5 套统计站未收录对应阵容家族（近 6 天样本不足 400 局），显示 —，档位章为攻略口径。</div>
-    </div>
 
-    <div class="card" style="margin-top:14px">
-      <h2><span data-i18n="fmeta_t">外服 Meta 榜</span> <span class="sub" data-i18n="fmeta_sub">韩服 / 欧服 / 美服 / 太平洋 · Patch 18.6 实时统计 · 切换服务器看当地在玩什么</span></h2>
-      <div class="rankbar" id="regTabs"></div>
-      <div id="regList"></div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="regNote" data-i18n="fmeta_note">数据来源 tactics.tools（2026-11-11 抓取）。名次＝该服该阵容的平均排名，使用率＝该阵容占该服全部对局的比例；样本不足 400 局的组合已剔除。</div>
-    </div>
     <div class="main">
       <div>
         <div class="card" style="padding:12px 14px">
@@ -520,6 +504,28 @@
           <span><i style="background:linear-gradient(150deg,#ffd782,#e0a01f)"></i><span data-i18n="lg_em">纹章</span></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== 胜率 · 强度榜 ========== -->
+  <section class="tab" id="tab-stats">
+    <div class="card">
+      <h2><span data-i18n="lb_rank">阵容强度榜</span> <span class="sub" data-i18n="lb_rank_sub">切换段位看该分段实测 · 名次越低越强 · 点任意行载入棋盘</span></h2>
+      <div class="rankbar" id="rankBar"></div>
+      <div style="overflow-x:auto">
+        <table class="stattable" id="statTable">
+          <thead><tr><th data-i18n="th_comp">阵容</th><th data-i18n="th_tier">档位</th><th data-i18n="th_avg">平均名次</th><th data-i18n="th_top4">前四率</th><th data-i18n="th_win">吃鸡率</th><th class="col-games" data-i18n="th_play">使用率</th></tr></thead>
+          <tbody id="statBody"></tbody>
+        </table>
+      </div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">数据源 tftcodex.com（2026-11-11，Patch 18.6）；13 套有 Diamond+ 实测数据；其余 5 套统计站未收录对应阵容家族（近 6 天样本不足 400 局），显示 —，档位章为攻略口径。</div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2><span data-i18n="fmeta_t">外服 Meta 榜</span> <span class="sub" data-i18n="fmeta_sub">韩服 / 欧服 / 美服 / 太平洋 · Patch 18.6 实时统计 · 切换服务器看当地在玩什么</span></h2>
+      <div class="rankbar" id="regTabs"></div>
+      <div id="regList"></div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="regNote" data-i18n="fmeta_note">数据来源 tactics.tools（2026-11-11 抓取）。名次＝该服该阵容的平均排名，使用率＝该阵容占该服全部对局的比例；样本不足 400 局的组合已剔除。</div>
     </div>
   </section>
 
@@ -1879,6 +1885,7 @@ if ($('regList')) {
     const row = e.target.closest('.regrow[data-i]'); if (!row) return;
     const i = +row.dataset.i; if (i < 0) return;
     cur = i; lastAction = null; renderSelector(); renderAll();
+    segTab('lib');
     document.getElementById('boardTitle').scrollIntoView({behavior:'smooth', block:'start'});
   });
 }
@@ -1889,6 +1896,7 @@ $('statBody').addEventListener('click', e=>{
   if(!missed[COMPS[cur].id]) missed[COMPS[cur].id] = new Set();
   lastAction = null;
   renderSelector(); renderAll();
+  segTab('lib');
   document.getElementById('boardTitle').scrollIntoView({behavior:'smooth', block:'start'});
 });
 renderRankBar(); renderStatTable(); renderRegTabs(); renderRegList();
