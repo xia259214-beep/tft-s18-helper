@@ -119,6 +119,7 @@
         if (w) {
           if (err) { err.style.color = '#e8b04b'; err.textContent = T('a_wx_popup'); }
           if (go) { go.disabled = false; go.textContent = T('a_go_login'); }
+          watchOauthWindow(w);
           return;
         }
       }
@@ -127,6 +128,26 @@
       if (err) { err.style.color = ''; err.textContent = e.message || '登录失败'; }
       if (go) { go.disabled = false; go.textContent = T('a_go_login'); }
     }
+  }
+
+  /* 扫码窗口：扫完回到本页时自动收会话，省得用户自己找刷新 */
+  function watchOauthWindow(w) {
+    let done = false;
+    const check = async () => {
+      if (done || !cloud) return;
+      try {
+        const { data } = await cloud.auth.getSession();
+        const sess = data && data.session ? data.session : (data || null);
+        if (sess && sess.user) {
+          done = true;
+          try { if (w && !w.closed) w.close(); } catch (e) {}
+          finishAuth(sess.user, null);
+        }
+      } catch (e) {}
+    };
+    const onFocus = () => { setTimeout(check, 600); };
+    window.addEventListener('focus', onFocus);
+    setTimeout(() => { if (!done) window.removeEventListener('focus', onFocus); }, 300000);
   }
 
   /* 从中转页跳回来：URL 上带着回调参数，交给 SDK 换会话 */
@@ -293,6 +314,8 @@
   .oauthrow button:disabled{opacity:.55; cursor:default;}
   .authdiv{display:flex; align-items:center; gap:10px; margin:14px 0 0; color:#5c6478; font-size:11px;}
   .authdiv::before,.authdiv::after{content:''; flex:1; height:1px; background:#212a3c;}
+  .authhint{margin-top:8px; color:#7b849b; font-size:11px; line-height:1.65;}
+  .authhint b{color:#e8b04b; font-weight:600;}
   .authnote{margin-top:14px; padding-top:14px; border-top:1px solid #212a3c; color:#66708a; font-size:11px; line-height:1.7;}
   #userChip{position:fixed; top:12px; right:14px; z-index:900; display:flex; align-items:center; gap:8px;
     background:rgba(20,26,38,.92); border:1px solid #2a3247; border-radius:999px; padding:5px 6px 5px 12px;
@@ -356,6 +379,7 @@
         </div>
         <div class="authdiv"><span data-i18n="a_or">或用邮箱</span></div>
         <div class="autherr" id="authErr"></div>
+        <div class="authhint" data-i18n="a_wx_tip">微信登录会在新窗口里出二维码，手机微信扫一下就好。扫码页打不开、或提示「浏览器不支持」→ 换 Chrome / Edge 打开，或者直接用下面邮箱登录。</div>
         <div class="authact" id="authAct"></div>
         <div class="authlinks" id="links"></div>
         <div class="authnote">
