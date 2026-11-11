@@ -84,20 +84,47 @@
   /* ---------- 云端账号操作 ---------- */
   let cloud = null;
 
+  /* 当前打开环境：微信内置浏览器 / 手机 / 桌面 */
+  function envInfo() {
+    const ua = navigator.userAgent || '';
+    const wechat = /MicroMessenger/i.test(ua);
+    const mobile = !wechat && /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua);
+    return { wechat, mobile };
+  }
+
   /* 第三方一键登录：跳到中转页授权，回来后由 boot() 里的回调处理收尾 */
   async function oauthSignIn(provider) {
     const err = document.getElementById('authErr');
     const go = document.getElementById('authGo');
-    if (err) err.textContent = '';
+    if (err) { err.textContent = ''; err.style.color = ''; }
+    const env = envInfo();
+    /* 微信扫码只能在电脑上完成：微信内打开 / 手机浏览器先给提示，别让人白跳一趟 */
+    if (provider === 'wechat' && env.wechat) {
+      if (err) { err.style.color = '#e8b04b'; err.textContent = T('a_wx_inwechat'); }
+      return;
+    }
+    if (provider === 'wechat' && env.mobile) {
+      if (err) { err.style.color = '#e8b04b'; err.textContent = T('a_wx_mobile'); }
+      return;
+    }
     if (go) { go.disabled = true; go.textContent = T('a_wait'); }
     try {
       const r = await cloud.auth.signInWithOAuth({ provider, redirectTo: location.href });
       if (r.error) throw friendly(r.error, '登录跳转失败');
       const url = r.data && r.data.url;
       if (!url) throw new Error('没有拿到登录跳转地址');
+      if (provider === 'wechat') {
+        /* 桌面上新开一个窗扫码：主页面不跳走（PWA 独立窗口里也不会变空白页） */
+        const w = window.open(url, 'tftWxOauth', 'width=460,height=680,menubar=no,toolbar=no,location=no,status=no');
+        if (w) {
+          if (err) { err.style.color = '#e8b04b'; err.textContent = T('a_wx_popup'); }
+          if (go) { go.disabled = false; go.textContent = T('a_go_login'); }
+          return;
+        }
+      }
       location.href = url;
     } catch (e) {
-      if (err) err.textContent = e.message || '登录失败';
+      if (err) { err.style.color = ''; err.textContent = e.message || '登录失败'; }
       if (go) { go.disabled = false; go.textContent = T('a_go_login'); }
     }
   }
@@ -508,6 +535,13 @@
     renderChip(user);
     readyCbs.forEach(cb => { try { cb(user); } catch (e) { console.warn(e); } });
     readyCbs = [];
+    /* 微信扫码是在新窗口里完成的：登录成功后把原来那个窗口刷新一下，再把扫码窗关掉 */
+    try {
+      if (window.name === 'tftWxOauth' && window.opener && !window.opener.closed) {
+        try { window.opener.location.reload(); } catch (e) {}
+        setTimeout(() => { try { window.close(); } catch (e) {} }, 600);
+      }
+    } catch (e) {}
   }
 
   function renderChip(user) {
