@@ -512,18 +512,18 @@
       <div class="rankbar" id="rankBar"></div>
       <div style="overflow-x:auto">
         <table class="stattable" id="statTable">
-          <thead><tr><th data-i18n="th_comp">阵容</th><th data-i18n="th_tier">档位</th><th data-i18n="th_avg">平均名次</th><th data-i18n="th_top4">前四率</th><th data-i18n="th_win">吃鸡率</th><th class="col-games" data-i18n="th_play">使用率</th></tr></thead>
+          <thead><tr><th data-i18n="th_comp">阵容</th><th data-i18n="th_tier">档位</th><th data-i18n="th_avg">平均名次</th><th data-i18n="th_top4">前四率</th><th data-i18n="th_win">吃鸡率</th><th data-i18n="th_win_all" title="全服大盘＝铂金+ 口径（统计源最宽分段），不随上方段位切换">全服吃鸡率</th><th class="col-games" data-i18n="th_play">使用率</th></tr></thead>
           <tbody id="statBody"></tbody>
         </table>
       </div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">数据源 tftcodex.com（2026-11-11，Patch 18.6）；13 套有 Diamond+ 实测数据；其余 5 套统计站未收录对应阵容家族（近 6 天样本不足 400 局），显示 —，档位章为攻略口径。</div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（大师+/钻石+/翡翠+/铂金+），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-12，Patch 18.6）；未匹配到的阵容显示 — 或回落 tftcodex 数据。</div>
     </div>
 
     <div class="card" style="margin-top:14px">
       <h2><span data-i18n="fmeta_t">外服 Meta 榜</span> <span class="sub" data-i18n="fmeta_sub">韩服 / 欧服 / 美服 / 太平洋 · Patch 18.6 实时统计 · 切换服务器看当地在玩什么</span></h2>
       <div class="rankbar" id="regTabs"></div>
       <div id="regList"></div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="regNote" data-i18n="fmeta_note">数据来源 tactics.tools（2026-11-11 抓取）。名次＝该服该阵容的平均排名，使用率＝该阵容占该服全部对局的比例；样本不足 400 局的组合已剔除。</div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="regNote" data-i18n="fmeta_note">数据来源 tactics.tools（2026-11-12 抓取）。名次＝该服该阵容的平均排名，使用率＝该阵容占该服全部对局的比例；样本不足 400 局的组合已剔除。</div>
     </div>
   </section>
 
@@ -1764,6 +1764,21 @@ function compProgress(c){
 }
 
 /* ===== 阵容强度榜（分段） ===== */
+/* 段位吃鸡率列标题跟随所选段位；i18n apply（auth 门禁建完也会调）会覆盖 data-i18n 文本，用 MutationObserver 兜底改回 */
+function statSegHeader(){
+  const S = window.TFT_STATS;
+  const rn0 = S ? ((S.ranks.find(x=>x.k===statRank)||{}).name || '') : '';
+  const thWin = document.querySelector('#statTable th[data-i18n="th_win"]');
+  if (!thWin) return;
+  const want = rn0 ? rn0 + '·' + TT('th_win') : TT('th_win');
+  if (thWin.textContent !== want) thWin.textContent = want;
+  if (!statSegHeader._mo) {
+    statSegHeader._mo = new MutationObserver(() => statSegHeader());
+    statSegHeader._mo.observe(thWin, {childList:true, characterData:true, subtree:true});
+  }
+}
+document.addEventListener('DOMContentLoaded', statSegHeader);
+document.addEventListener('tftlangchange', statSegHeader);
 const RANK_ORDER = ['master','dia','emerald','plat'];
 let statRank = (localStorage.getItem('tft_statrank') || 'dia');
 if (!RANK_ORDER.includes(statRank)) statRank = 'dia';
@@ -1792,6 +1807,7 @@ function renderRankBar(){
 
 function renderStatTable(){
   const S = window.TFT_STATS;
+  statSegHeader();
   const rows = COMPS.map((c,i)=>{
     const g = statGroup(c.id);
     const d = g ? (g.s[statRank] || null) : null;
@@ -1806,6 +1822,7 @@ function renderStatTable(){
     const win   = d ? d.win : c.win;
     const play  = d ? d.play : null;
     const thin  = d && d.games < 800;
+    const wa    = g ? (((g.s.plat || g.s.emerald || {}).win) || null) : null;
     return `
     <tr data-i="${i}">
       <td><span class="rk">${r+1}</span> ${c.name}${thin?'<span class="thinmark" title="样本偏少">*</span>':''}</td>
@@ -1813,6 +1830,7 @@ function renderStatTable(){
       <td class="${avg?'':'dash'}">${avg||'—'}</td>
       <td class="${top4?'':'dash'}">${top4?top4.toFixed(1)+'%':'—'}</td>
       <td class="${win?'':'dash'}">${win?win.toFixed(1)+'%':'—'}</td>
+      <td class="${wa?'':'dash'}">${wa?wa.toFixed(1)+'%':'—'}</td>
       <td class="col-games ${play?'':'dash'}">${play!=null?play.toFixed(2)+'%':'—'}</td>
     </tr>`}).join('');
   const note = $('statNote');
