@@ -196,11 +196,11 @@
     background:radial-gradient(circle at 50% 0%, rgba(90,169,255,.07), transparent 62%), linear-gradient(180deg, #0d1524, #0a1018);
     border:1px solid var(--line); border-radius:14px; padding:22px 16px 16px; position:relative;
   }
-  /* 六边形贴边排布：同排格子紧挨，前后两排之间只留一道缝（借鉴游戏内棋盘密度） */
+  /* 六边形贴边排布：同排格子紧挨；前后排之间只留一道缝 */
   .zone{display:flex; justify-content:center; gap:2px; flex-wrap:wrap;}
-  .zone.front{margin-bottom:14px; position:relative;}
+  .zone.front{margin-bottom:8px; position:relative;}
   .zone.front::after{
-    content:''; position:absolute; left:8%; right:8%; bottom:-14px; height:1px;
+    content:''; position:absolute; left:8%; right:8%; bottom:-8px; height:1px;
     background:linear-gradient(90deg, transparent, rgba(245,185,66,.22), transparent);
   }
   .zlabel{position:absolute; left:10px; top:-2px; font-size:10px; color:#3f4c60; letter-spacing:2px;}
@@ -244,13 +244,13 @@
   .slot[data-cost="3"] .costtag{border-color:var(--c3); color:var(--c3);}
   .slot[data-cost="4"] .costtag{border-color:var(--c4); color:var(--c4);}
   .slot[data-cost="5"] .costtag{border-color:var(--c5); color:var(--c5);}
-  .uname{font-size:11.5px; margin-top:5px; color:#c3ccdb; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .uname{font-size:11px; margin-top:2px; color:#c3ccdb; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .slot.carry .uname{color:var(--gold); font-weight:600;}
 
-  .items{display:flex; gap:3px; justify-content:center; margin-top:4px; min-height:16px;}
+  .items{display:flex; gap:3px; justify-content:center; margin-top:2px; min-height:16px;}
 
   /* 星级标记 */
-  .stars{display:flex; gap:2px; justify-content:center; margin-top:4px; line-height:1;}
+  .stars{display:flex; gap:2px; justify-content:center; margin-top:1px; line-height:1;}
   .stars i{
     font-style:normal; font-size:12px; color:#333c4b; cursor:pointer;
     padding:2px 1px; user-select:none; -webkit-user-select:none; transition:color .12s;
@@ -258,7 +258,10 @@
   .stars i.tgt{color:#6b5528;}
   .stars i.on{color:#ffd76a; text-shadow:0 0 7px rgba(255,205,70,.8);}
   .stars i:active{transform:scale(1.25);}
-  .needtag{font-size:9.5px; color:#d68f2a; margin-top:3px; line-height:1.2; letter-spacing:.2px;}
+  .needtag{font-size:9.5px; color:#d68f2a; margin-top:1px; line-height:1.2; letter-spacing:.2px;}
+  /* 版本增强/削弱角标（patch.js 提供 .pbadge 样式；这里补容器定位） */
+  .savatar,.hcard{position:relative;}
+  .slot .pbadge{top:0px; right:-3px;}
   .slot.ok3 .avwrap{--cc:#ffd76a; filter:drop-shadow(0 0 12px rgba(255,205,70,.7)) drop-shadow(0 4px 7px rgba(0,0,0,.5));}
 
   .it{
@@ -518,6 +521,7 @@
         </table>
       </div>
       <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（大师+/钻石+/翡翠+/铂金+），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-12，Patch 18.6）；未匹配到的阵容显示 — 或回落 tftcodex 数据。</div>
+      <div style="font-size:11.5px; margin-top:6px" id="patchSum"></div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -614,6 +618,7 @@
 <script src="i18n.js"></script>
 <script src="pos.js"></script>
 <script src="stats.js"></script>
+<script src="patch.js"></script>
 <script src="auth.js"></script>
 <script>
 /* ============================================================
@@ -1525,6 +1530,62 @@ const COMPS = [
       {n:'提莫',id:'Teemo',c:2,r:'主 C',row:1,carry:1,t:['约德尔人和朋友','神谕'],it:[{n:'蓝霸符',k:'util'},{n:'珠光护手',k:'ap'},{n:'灭世者的死亡之帽',k:'ap'}],
        alt:[['转神谕大嘴','神谕骨架共用，物理换法系'],['转阿兹尔 & 拉莫斯','约德尔三档原样，C 换阿兹尔']]}
     ]
+  },
+
+  /* ---------- S 级 · 卡尔玛 & 瑟庄妮（tactics.tools 全球服 261k 局，4.34 名）---------- */
+  {
+    id:'juggernaut_karma', name:'卡尔玛 & 瑟庄妮', style:'八人口追三 · 卡尔玛三星接管', tier:'S', code:null,
+    flow:'卡尔玛是一费灵魂莲华法师，这套不赌前期，就是把她一路追到三星：灵魂莲华给全队加双强，日蚀骑士扛住前排，卡尔玛站角落无限刷盾刷伤害。2 阶段有什么用什么，连败拿卡尔玛的装备（蓝霸符散件）；3-1 或 4-1 七级开始慢 D，把卡尔玛、芸阿娜、约里克全部往三星推；三星一到拉八补阿兹尔凑裁决，主打一个「一费卡三星=四费卡二星」的强度。',
+    pos:'蕾欧娜、瑟庄妮、约里克、凯尔一字前排；卡尔玛最后一排最远角，芸阿娜在她侧翼分摊火力，乐芙兰站中间骗钩，阿兹尔沉底召兵挡刺客。',
+    mistakes:['卡尔玛不追三就没了——这套的强度全在三星卡尔玛，二星只能过渡','把输出装给乐芙兰——她只是挂件，卡尔玛三星前装备先存着','七级不搜硬拉八——一费三星要在七级人口 probability 最高的时候搜'],
+    giveUp:'4-2 还没出二星卡尔玛、场上同行超过两家也在追卡尔玛，直接转日蚀芸阿娜（日蚀骨架共用，装备全能穿）。',
+    pivot:[['yunara','日蚀骑士骨架共用，AP 装全部无缝继承'],['kaylesolar','同吃日蚀前重，追三名单换人']],
+    units:[
+      {n:'卡尔玛',id:'Karma',c:1,r:'主 C',row:1,carry:1,t:['灵魂莲华','法师'],it:[{n:'蓝霸符',k:'util'},{n:'珠光护手',k:'ap'},{n:'灭世者的死亡之帽',k:'ap'}],
+       alt:[['维迦','一费法师，追三名单换人，灵魂莲华档不变']]},
+      {n:'蕾欧娜',id:'Leona',c:1,r:'前排',row:0,t:['日蚀骑士','护卫'],it:[{n:'肉装',k:'def'}],
+       alt:[['波比','一费护卫，日蚀档会掉']]},
+      {n:'约里克',id:'Yorick',c:1,r:'前排',row:0,t:['灵魂莲华','主宰','召唤师'],it:[{n:'肉装',k:'def'}],
+       alt:[['瑟提','四费灵魂莲华斗士，追三转四费体系']]},
+      {n:'凯尔',id:'Kayle',c:2,r:'前排',row:0,t:['日蚀骑士','迅捷射手'],it:[{n:'肉装',k:'def'}],
+       alt:[['费德提克','三费护卫，日蚀档会掉']]},
+      {n:'乐芙兰',id:'LeBlanc',c:2,r:'副 C',row:1,t:['永恒之森','法师'],it:[{n:'法系装',k:'ap'}],
+       alt:[['维迦','一费约德尔法师，法师档不变']]},
+      {n:'瑟庄妮',id:'Sejuani',c:2,r:'主坦',row:0,t:['日蚀骑士','主宰'],it:[{n:'石像鬼石板甲',k:'def'},{n:'狂徒铠甲',k:'def'}],
+       alt:[['阿木木','四费主宰斗士，坦度更高但日蚀档掉']]},
+      {n:'芸阿娜',id:'Yunara',c:2,r:'副 C',row:1,t:['灵魂莲华','裁决使'],it:[{n:'法系装',k:'ap'}],
+       alt:[['阿狸','四费法师，转神谕阿狸思路']]},
+      {n:'阿兹尔',id:'Azir',c:3,r:'后排',row:1,t:['黑荆棘','裁决使','召唤师'],it:[{n:'圣盾使的誓约',k:'util'}],
+       alt:[['凯南','五费裁决，阿兹尔二星前先顶上']]}
+    ]
+  },
+
+  /* ---------- A 级 · 希维尔 & 莉莉娅（tactics.tools 全球服，4.11 名）---------- */
+  {
+    id:'primal_sivir', name:'希维尔 & 莉莉娅', style:'八人口运营', tier:'A', code:null,
+    flow:'希维尔四费野兽之灵猎人，搭主宰大前排慢慢磨：洛、慎、蔚、阿木木、茂凯五个前排顶在前面吃伤害开团，希维尔沉底弹射收割，莉莉娅半肉半辅在侧翼补控制。运营节奏标准八人口：2 阶段拿希维尔的物理散件（大剑/反曲弓），4-1 或 4-2 拉八开搜，希维尔二星即成型，钱多再追莉莉娅二星或上茂凯凑主宰四档。',
+    pos:'阿木木、茂凯顶最前吃第一波爆发，洛、慎、蔚一字排开；希维尔最后一排中间弹射覆盖全场，崔丝塔娜在她侧翼副 C，莉莉娅站第二排侧面，能吃到前排回蓝也能随时跳保护希维尔。',
+    mistakes:['希维尔站边被刺客抓——沉底加莉莉娅贴身保护，别站空角','前排只上三个——这套要五个前排挡时间，主宰档掉了就挡不住','装备先做肉装——希维尔没输出装整套就是刮痧，优先轻语+输出'],
+    giveUp:'4-5 希维尔还没二星、物理装备被卡死（两家同行都在抢大剑），转凯特琳 & 希维尔（猎人骨架共用）或锋喙鸟体系。',
+    pivot:[['primal_caitlyn','同为希维尔主C，小炮/莉莉娅换成凯特琳体系'],['brawler_crimsonraptor','主宰前排原样用，C 换锋喙鸟']],
+    units:[
+      {n:'希维尔',id:'Sivir',c:4,r:'主 C',row:1,carry:1,t:['野兽之灵','猎人'],it:[{n:'最后的轻语',k:'ad'},{n:'红霸符',k:'ad'},{n:'死亡之刃',k:'ad'}],
+       alt:[['崔丝塔娜','三费猎人副C，装备先给她打工'],['凯特琳','四费猎人，转凯特琳体系']]},
+      {n:'洛',id:'Rakan',c:1,r:'前排',row:0,t:['花仙子','主宰','重装战士'],it:[{n:'肉装',k:'def'}],
+       alt:[['茂凯','五费主宰前排，后期替换位']]},
+      {n:'慎',id:'Shen',c:2,r:'前排',row:0,t:['地狱火','护卫'],it:[{n:'石像鬼石板甲',k:'def'}],
+       alt:[['莉莉娅','四费护卫，慎的平替位']]},
+      {n:'蔚',id:'Vi',c:3,r:'前排',row:0,t:['野兽之灵','主宰'],it:[{n:'肉装',k:'def'}],
+       alt:[['阿木木','四费主宰斗士，同档位更肉']]},
+      {n:'阿木木',id:'Amumu',c:4,r:'主坦',row:0,t:['地狱火','主宰'],it:[{n:'狂徒铠甲',k:'def'},{n:'石像鬼石板甲',k:'def'}],
+       alt:[['茂凯','五费主宰，主宰四档关键牌']]},
+      {n:'莉莉娅',id:'Lillia',c:4,r:'副坦',row:0,t:['花仙子','护卫'],it:[{n:'圣盾使的誓约',k:'util'},{n:'振奋盔甲',k:'def'}],
+       alt:[['塔里克','五费护卫，重装位升级']]},
+      {n:'崔丝塔娜',id:'Tristana',c:3,r:'副 C',row:1,t:['花仙子','约德尔人和朋友','猎人'],it:[{n:'物理装',k:'ad'}],
+       alt:[['厄斐琉斯','五费射手，后期补强位']]},
+      {n:'茂凯',id:'Maokai',c:5,r:'前排',row:0,t:['远古树精','主宰'],it:[{n:'肉装',k:'def'}],
+       alt:[['任意五费前排','主宰四档/远古树精看局势取舍']]}
+    ]
   }
 
 ];
@@ -2115,6 +2176,8 @@ function renderRankBar(){
   if (!S || !$('rankBar')) return;
   $('rankBar').innerHTML = S.ranks.map(r =>
     `<button data-r="${r.k}" class="${r.k===statRank?'on':''}">${r.name}</button>`).join('');
+  const ps = document.getElementById('patchSum');
+  if (ps && window.TFT_PATCH) ps.innerHTML = TFT_PATCH.summaryHTML();
 }
 
 function renderStatTable(){
@@ -2123,11 +2186,14 @@ function renderStatTable(){
   const rows = COMPS.map((c,i)=>{
     const g = statGroup(c.id);
     const d = g ? (g.s[statRank] || null) : null;
-    return { c, i, g, d };
+    const pc = (window.TFT_PATCH && TFT_PATCH.compChanges) ? TFT_PATCH.compChanges(c) : {ups:[],dns:[]};
+    const pmark = (pc.ups.length || pc.dns.length)
+      ? `<span class="pmini" title="版本增强/削弱棋子数">${pc.ups.length?`<b class="up">↑${pc.ups.length}</b>`:''}${pc.dns.length?`<b class="dn">↓${pc.dns.length}</b>`:''}</span>` : '';
+    return { c, i, g, d, pmark };
   });
   const val = o => o.d ? o.d.place : (o.c.avg || 99);
   const order = rows.slice().sort((a,b)=>val(a)-val(b));
-  $('statBody').innerHTML = order.map(({c,i,g,d},r)=>{
+  $('statBody').innerHTML = order.map(({c,i,g,d,pmark},r)=>{
     const tier = (g && g.tier) || c.tier;
     const avg   = d ? d.place.toFixed(2) : (c.avg ? c.avg.toFixed(2) : null);
     const top4  = d ? d.top4 : c.top4;
@@ -2137,7 +2203,7 @@ function renderStatTable(){
     const wa    = g ? (((g.s.plat || g.s.emerald || {}).win) || null) : null;
     return `
     <tr data-i="${i}">
-      <td><span class="rk">${r+1}</span> ${c.name}${thin?'<span class="thinmark" title="样本偏少">*</span>':''}</td>
+      <td><span class="rk">${r+1}</span> ${c.name}${pmark}${thin?'<span class="thinmark" title="样本偏少">*</span>':''}</td>
       <td><span class="tierchip ${tier}">${tier}</span></td>
       <td class="${avg?'':'dash'}">${avg||'—'}</td>
       <td class="${top4?'':'dash'}">${top4?top4.toFixed(1)+'%':'—'}</td>
@@ -2275,6 +2341,7 @@ function renderBoard(){
         <div class="hexin">${imgHTML(u)}</div>
         <span class="costtag">${u.c}</span>
       </div>
+      ${TFT_PATCH.badge(u.n)}
       <div class="stars" data-i="${i}">${starHTML}</div>
       <div class="uname" data-hero="${u.n}" style="cursor:pointer" title="${u.n}｜点开看羁绊和装备">${u.n}</div>
       <div class="items">${items}</div>
@@ -2283,12 +2350,16 @@ function renderBoard(){
   };
 
   const pg = compProgress(c);
+  const pc = (window.TFT_PATCH && TFT_PATCH.compChanges) ? TFT_PATCH.compChanges(c) : {ups:[],dns:[]};
+  const patchHTML = (pc.ups.length || pc.dns.length)
+    ? `<span class="dot">·</span><span class="patchline" onclick="TFT_PATCH.showComp(event,'${c.id}')" title="点开看这套阵容相关的一切版本改动">版本变动 ${pc.ups.length?`<b class="up">↑${pc.ups.length}</b>`:''}${pc.dns.length?`<b class="dn">↓${pc.dns.length}</b>`:''} 点看</span>`
+    : '';
   const sumHTML = `<div class="boardsum">
       <span>已标 <b class="${pg.marked>=pg.total?'ok':''}">${pg.marked}/${pg.total}</b> 位</span>
       <span class="dot">·</span>
       <span>${pg.marked === 0
         ? '<span class="hint">点棋子下的 ★ 一颗一颗往上点，标你实际拿到的星级</span>'
-        : (pg.cards > 0 ? `还差 <b class="warn">${pg.cards}</b> 张牌` : '已标位置星级达标')}</span>
+        : (pg.cards > 0 ? `还差 <b class="warn">${pg.cards}</b> 张牌` : '已标位置星级达标')}</span>${patchHTML}
     </div>`;
 
   $('board').innerHTML = sumHTML + `
@@ -2594,7 +2665,7 @@ function renderStages(){
   const row = s => {
     const avs = s.list.map(u=>`
       <div class="savatar" data-hero="${u.n}" title="${u.n}｜${COST_NAME[u.c]}｜${u.r}">
-        ${imgHTML(u)}
+        ${imgHTML(u)}${TFT_PATCH.badge(u.n)}
         <div class="sn">${u.n}</div>
       </div>`).join('');
     const eqName = its[s.eq];
@@ -2924,7 +2995,7 @@ function renderHeroes(){
       <div class="gl"><i style="background:${COST_COLOR[c]}"></i>${COST_NAME[c]} · ${g.length} 个</div>
       <div class="herogrid">${g.map(p=>`
         <div class="hcard" data-hero="${p.n}" data-cost="${p.c}" title="${p.n}｜${[...p.traits].join('·')}">
-          ${imgHTML(p)}
+          ${imgHTML(p)}${TFT_PATCH.badge(p.n)}
           <div class="hn">${p.n}</div>
           ${p.in.length?`<div class="hin">${p.in.length} 套在用</div>`:'<div class="hin" style="color:var(--faint)">打工牌</div>'}
         </div>`).join('')}</div></div>`;

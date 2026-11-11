@@ -470,7 +470,30 @@
         document.dispatchEvent(new CustomEvent('tftlangchange', { detail: lang }));
       };
     });
+    watchPill();
     apply();
+  }
+
+  /* ---- 语言球只出现在：主页面(index.html) 和 登录门禁(authGate) 上。
+          进了作战台内页就隐藏，不再跟着页面滚动挡内容 ---- */
+  function pillVisible() {
+    var p = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (p === '' || p === 'index.html') return true;
+    return !!document.getElementById('authGate');
+  }
+  function updatePill() {
+    var pill = document.getElementById('tftLangPill');
+    if (!pill) return;
+    var on = pillVisible();
+    pill.style.display = on ? 'flex' : 'none';
+    if (!on) { var m = document.getElementById('tftLangMenu'); if (m) m.classList.remove('on'); }
+  }
+  function watchPill() {
+    updatePill();
+    /* 登录门禁是异步创建/移除的，用 MutationObserver 跟住 */
+    try {
+      new MutationObserver(updatePill).observe(document.body, { childList: true, subtree: false });
+    } catch (e) { setInterval(updatePill, 800); }
   }
 
   window.tftT = T;
