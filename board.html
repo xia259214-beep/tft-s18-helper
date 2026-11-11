@@ -1491,6 +1491,43 @@ $('btnSnapShot').addEventListener('click', ()=>{
 $('btnSnapFile').addEventListener('click', ()=>$('snapGal').click());
 $('btnSnapCam').addEventListener('click', ()=>$('snapCam').click());
 
+/* 对照表：把全部棋子头像+名字拼成一张图，供 AI 视觉比对（构建一次，整个会话复用） */
+let _refSheet = null, _refSheetBusy = null;
+function buildRefSheet(){
+  if(_refSheet !== null) return Promise.resolve(_refSheet);
+  if(_refSheetBusy) return _refSheetBusy;
+  _refSheetBusy = new Promise(resolve=>{
+    const list = (typeof ALL18 !== 'undefined' ? ALL18 : []).filter(u=>TFT_ICON[u.n]);
+    if(!list.length){ _refSheet = null; return resolve(null); }
+    const COLS=6, W=124, IMG=96, H=134, rows=Math.ceil(list.length/COLS);
+    const cv = document.createElement('canvas');
+    cv.width = COLS*W+16; cv.height = rows*H+16;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,cv.width,cv.height);
+    let left = list.length;
+    const done = ()=>{
+      try{ _refSheet = cv.toDataURL('image/jpeg', 0.85); }
+      catch(e){ console.warn('refsheet tainted', e); _refSheet = null; }
+      resolve(_refSheet);
+    };
+    list.forEach((u,i)=>{
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = ()=>{
+        const x = 8+(i%COLS)*W, y = 8+Math.floor(i/COLS)*H;
+        try{ ctx.drawImage(img, x+(W-IMG)/2, y, IMG, IMG); }catch(e){}
+        ctx.fillStyle = '#111'; ctx.font = 'bold 17px "Microsoft YaHei","PingFang SC",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(u.n, x+W/2, y+IMG+26);
+        if(--left === 0) done();
+      };
+      img.onerror = ()=>{ if(--left === 0) done(); };
+      img.src = TFT_ICON[u.n];
+    });
+  });
+  return _refSheetBusy;
+}
+
 function snapFileToDataURL(file){
   return new Promise((res, rej)=>{
     const url = URL.createObjectURL(file);
@@ -1524,16 +1561,19 @@ async function recognizeSnap(file){
     const cloud = await Auth.cloudReady();
     const names = POOL.map(p=>p.n).join('、');
     const prompt = TT('snap_prompt').replace('{names}', names);
+    /* 关键：附上棋子对照表，让模型做头像视觉比对（通用模型没见过 S18 立绘，光发截图基本靠猜） */
+    let ref = null;
+    try{ ref = await buildRefSheet(); }catch(e){ console.warn('refsheet fail', e); }
+    const content = [{ type:'text', text: prompt }];
+    if(ref) content.push({ type:'image_url', image_url:{ url: ref } });
+    content.push({ type:'image_url', image_url:{ url: dataURL } });
     const stream = await cloud.llm.chat.completions.createStreaming({
       model: 'glm-5.3-flash',
       temperature: 0,
       max_tokens: 2000,
       messages: [
         { role:'system', content: TT('snap_sys') },
-        { role:'user', content: [
-          { type:'text', text: prompt },
-          { type:'image_url', image_url:{ url: dataURL } }
-        ]}
+        { role:'user', content }
       ]
     });
     let acc = '';
