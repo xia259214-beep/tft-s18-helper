@@ -549,6 +549,7 @@
       if (me) { try { cb(me); } catch (e) {} }
       else readyCbs.push(cb);
     },
+    cloudReady: loadCloud,   /* 供页面复用云端客户端（LLM 识别等） */
     data: dataGet,
     save: dataSet,
     flush: flush,

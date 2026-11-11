@@ -111,6 +111,12 @@
   .guide{display:grid; grid-template-columns:1fr 372px; gap:15px; align-items:start;}
   @media(max-width:1000px){ .guide{grid-template-columns:1fr;} }
 
+  .snaprow{display:flex; gap:8px; margin:8px 0 0;}
+  .snaprow button{flex:1; padding:9px 0; border-radius:9px; border:1px solid rgba(245,185,66,.35);
+    background:linear-gradient(150deg,rgba(245,185,66,.12),rgba(245,185,66,.05)); color:var(--gold);
+    font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit;}
+  .snaprow button:hover{background:rgba(245,185,66,.18);}
+  .snaprow button:disabled{opacity:.5; cursor:default;}
   .handbox{min-height:78px; background:var(--panel2); border:1px dashed rgba(245,185,66,.25);
     border-radius:11px; padding:10px; display:flex; gap:9px; flex-wrap:wrap; align-items:center;}
   .handbox .empty{color:var(--faint); font-size:12px; padding:12px 6px;}
@@ -387,6 +393,12 @@
       <div>
         <div class="card">
           <h2><span data-i18n="g_hand">我的手牌</span> <span class="sub" data-i18n="g_hand_sub">点下面的英雄加进来，再点一次移除</span></h2>
+          <div class="snaprow">
+            <button id="btnSnapGal" type="button">🖼 <span data-i18n="g_snap_gal">截图 / 相册识别</span></button>
+            <button id="btnSnapCam" type="button">📷 <span data-i18n="g_snap_cam">拍照识别</span></button>
+          </div>
+          <input type="file" id="snapGal" accept="image/*" hidden>
+          <input type="file" id="snapCam" accept="image/*" capture="environment" hidden>
           <div class="handbox" id="handBox"></div>
         </div>
         <div class="card" style="margin-top:14px">
@@ -1427,6 +1439,88 @@ function renderHand(){
     el.addEventListener('click', ()=>{ hand.delete(el.dataset.k); renderHand(); renderPool(); renderAdvice(); });
   });
 }
+
+/* ---------- 截图 / 拍照识别棋子（云端多模态 LLM） ---------- */
+const TT = k => (window.tftT ? window.tftT(k) : k);
+$('btnSnapGal').addEventListener('click', ()=>$('snapGal').click());
+$('btnSnapCam').addEventListener('click', ()=>$('snapCam').click());
+
+function snapFileToDataURL(file){
+  return new Promise((res, rej)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const MAX = 1152;
+        const s = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.naturalWidth * s);
+        cv.height = Math.round(img.naturalHeight * s);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        res(cv.toDataURL('image/jpeg', 0.82));
+      }catch(e){ rej(e); }
+    };
+    img.onerror = ()=> { URL.revokeObjectURL(url); rej(new Error(TT('snap_badimg'))); };
+    img.src = url;
+  });
+}
+
+let snapBusy = false;
+async function recognizeSnap(file){
+  if(snapBusy || !file) return;
+  snapBusy = true;
+  $('btnSnapGal').disabled = $('btnSnapCam').disabled = true;
+  toast(TT('snap_reading'), TT('snap_reading_sub'));
+  try{
+    const dataURL = await snapFileToDataURL(file);
+    if(!(window.Auth && Auth.cloudReady)) throw new Error(TT('snap_needlogin'));
+    const cloud = await Auth.cloudReady();
+    const names = POOL.map(p=>p.n).join('、');
+    const prompt = TT('snap_prompt').replace('{names}', names);
+    const stream = await cloud.llm.chat.completions.createStreaming({
+      model: 'glm-5.3-flash',
+      temperature: 0,
+      max_tokens: 2000,
+      messages: [
+        { role:'system', content: TT('snap_sys') },
+        { role:'user', content: [
+          { type:'text', text: prompt },
+          { type:'image_url', image_url:{ url: dataURL } }
+        ]}
+      ]
+    });
+    let acc = '';
+    for await (const ch of stream){
+      const d = ch && ch.choices && ch.choices[0] && ch.choices[0].delta;
+      if(d && typeof d.content === 'string') acc += d.content;
+    }
+    const m = acc.match(/\[[\s\S]*?\]/);
+    if(!m) throw new Error(TT('snap_nofind'));
+    let arr;
+    try { arr = JSON.parse(m[0]); } catch(e){ throw new Error(TT('snap_nofind')); }
+    const added = [], missed = [];
+    (Array.isArray(arr) ? arr : []).forEach(n=>{
+      if(typeof n !== 'string' || !n.trim()) return;
+      const nm = n.trim();
+      const p = poolMap.get(nm) || POOL.find(q=> nm.indexOf(q.n) > -1 || q.n.indexOf(nm) > -1);
+      if(p){ if(!hand.has(p.key)){ hand.add(p.key); added.push(p.n); } }
+      else missed.push(nm);
+    });
+    if(added.length){ renderHand(); renderPool(); renderAdvice(); }
+    toast(added.length ? TT('snap_done') + ' ' + added.length : TT('snap_none'),
+      added.slice(0,8).join('、') + (missed.length ? TT('snap_missed') + missed.slice(0,4).join('、') : ''));
+  }catch(e){
+    console.warn('snap recognize failed', e);
+    toast(TT('snap_fail'), (e && e.message) || '');
+  }finally{
+    snapBusy = false;
+    $('btnSnapGal').disabled = $('btnSnapCam').disabled = false;
+    $('snapGal').value = ''; $('snapCam').value = '';
+  }
+}
+$('snapGal').addEventListener('change', e=> recognizeSnap(e.target.files && e.target.files[0]));
+$('snapCam').addEventListener('change', e=> recognizeSnap(e.target.files && e.target.files[0]));
 
 function renderPool(){
   const groups = [1,2,3,4,5].map(c=>({c, items:POOL.filter(p=>p.c===c)})).filter(g=>g.items.length);
