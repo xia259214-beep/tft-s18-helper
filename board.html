@@ -111,12 +111,14 @@
   .guide{display:grid; grid-template-columns:1fr 372px; gap:15px; align-items:start;}
   @media(max-width:1000px){ .guide{grid-template-columns:1fr;} }
 
-  .snaprow{display:flex; gap:8px; margin:8px 0 0;}
-  .snaprow button{flex:1; padding:9px 0; border-radius:9px; border:1px solid rgba(245,185,66,.35);
+  .snaprow{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0;}
+  .snaprow button{flex:1 1 30%; min-width:100px; padding:9px 0; border-radius:9px; border:1px solid rgba(245,185,66,.35);
     background:linear-gradient(150deg,rgba(245,185,66,.12),rgba(245,185,66,.05)); color:var(--gold);
     font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit;}
   .snaprow button:hover{background:rgba(245,185,66,.18);}
   .snaprow button:disabled{opacity:.5; cursor:default;}
+  .snapguide{font-size:12.5px; line-height:1.9; color:var(--dim);}
+  .snapguide b{color:var(--txt);}
   .handbox{min-height:78px; background:var(--panel2); border:1px dashed rgba(245,185,66,.25);
     border-radius:11px; padding:10px; display:flex; gap:9px; flex-wrap:wrap; align-items:center;}
   .handbox .empty{color:var(--faint); font-size:12px; padding:12px 6px;}
@@ -394,8 +396,9 @@
         <div class="card">
           <h2><span data-i18n="g_hand">我的手牌</span> <span class="sub" data-i18n="g_hand_sub">点下面的英雄加进来，再点一次移除</span></h2>
           <div class="snaprow">
-            <button id="btnSnapGal" type="button">🖼 <span data-i18n="g_snap_gal">截图 / 相册识别</span></button>
+            <button id="btnSnapShot" type="button">✂️ <span data-i18n="g_snap_shot">截屏识别</span></button>
             <button id="btnSnapCam" type="button">📷 <span data-i18n="g_snap_cam">拍照识别</span></button>
+            <button id="btnSnapFile" type="button">📁 <span data-i18n="g_snap_file">本地文件</span></button>
           </div>
           <input type="file" id="snapGal" accept="image/*" hidden>
           <input type="file" id="snapCam" accept="image/*" capture="environment" hidden>
@@ -1440,9 +1443,23 @@ function renderHand(){
   });
 }
 
-/* ---------- 截图 / 拍照识别棋子（云端多模态 LLM） ---------- */
+/* ---------- 截屏 / 拍照 / 本地文件 识别棋子（云端多模态 LLM） ---------- */
 const TT = k => (window.tftT ? window.tftT(k) : k);
-$('btnSnapGal').addEventListener('click', ()=>$('snapGal').click());
+const snapBtns = () => document.querySelectorAll('.snaprow button');
+$('btnSnapShot').addEventListener('click', ()=>{
+  openPop(`<h3>${TT('snap_shot_t')}</h3>
+    <div class="snapguide">
+      1. ${TT('snap_shot_1')}<br>
+      2. ${TT('snap_shot_2')}<br>
+      3. ${TT('snap_shot_3')}
+    </div>
+    <button class="authbtn" id="snapGoGal" type="button" style="margin-top:14px">${TT('snap_shot_go')}</button>`);
+  document.getElementById('snapGoGal').addEventListener('click', ()=>{
+    mask.classList.remove('on');
+    $('snapGal').click();
+  });
+});
+$('btnSnapFile').addEventListener('click', ()=>$('snapGal').click());
 $('btnSnapCam').addEventListener('click', ()=>$('snapCam').click());
 
 function snapFileToDataURL(file){
@@ -1470,7 +1487,7 @@ let snapBusy = false;
 async function recognizeSnap(file){
   if(snapBusy || !file) return;
   snapBusy = true;
-  $('btnSnapGal').disabled = $('btnSnapCam').disabled = true;
+  snapBtns().forEach(b=> b.disabled = true);
   toast(TT('snap_reading'), TT('snap_reading_sub'));
   try{
     const dataURL = await snapFileToDataURL(file);
@@ -1515,7 +1532,7 @@ async function recognizeSnap(file){
     toast(TT('snap_fail'), (e && e.message) || '');
   }finally{
     snapBusy = false;
-    $('btnSnapGal').disabled = $('btnSnapCam').disabled = false;
+    snapBtns().forEach(b=> b.disabled = false);
     $('snapGal').value = ''; $('snapCam').value = '';
   }
 }
