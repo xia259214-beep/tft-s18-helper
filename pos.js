@@ -332,25 +332,31 @@ const POS = {
 /* ---------- 名字 → 头像 / 费用（board 的 TFT_ICON 与 ALL18 子集） ---------- */
 const POS_ICON = {"峡谷迅捷蟹":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_scuttlecrab/tft18_scuttlecrab_square.png","阿木木":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_amumu/tft18_amumu_square.png","茂凯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_maokai/tft18_maokai_square.png","塔里克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_taric/tft18_taric_square.png","苍蓝雕纹魔像":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sentinel/tft18_sentinel_square.png","德莱文":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_draven/tft18_draven_square.png","凯南":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kennen/tft18_kennen_square.png","艾翁":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ivern/hud/tft18_ivern_square.png","远古巨龙":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_elderdragon/hud/tft18_elderdragon_square.png","深红锋喙鸟":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_raptor/tft18_crimsonraptor_teamplanner_splash.png","韦鲁斯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_varus/tft18_varus_square.png","凯尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kayle/tft18_kayle_square.png","蕾欧娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_leona/tft18_leona_square.png","约里克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_yorick/tft18_yorick_square.png","瑟庄妮":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sejuani/tft18_sejuani_square.png","乐芙兰":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_leblanc/tft18_leblanc_square.png","芸阿娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_yunara/tft18_yunara_square.png","卡尔玛":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_karma/tft18_karma_square.png","瑟提":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sett/tft18_sett_square.png","阿狸":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ahri/tft18_ahri_square.png","提莫":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_teemo/tft18_teemo_square.png","易":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_masteryi/tft18_masteryi_square.png","艾希":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ashe/tft18_ashe_square.png","卡西奥佩娅":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_cassiopeia/tft18_cassiopeia_square.png","莫甘娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_morgana/tft18_morgana_square.png","奥恩":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ornn/tft18_ornn_square.png","洛":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_rakan/tft18_rakan_square.png","蔚":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_vi/tft18_vi_square.png","婕拉":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_zyra/tft18_zyra_square.png","奈德丽":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_nidalee/tft18_nidalee_square.png","维迦":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_veigar/tft18_veigar_square.png","慎":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_shen/tft18_shen_square.png","莉莉娅":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_lillia/tft18_lillia_square.png","克格莫":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kogmaw/tft18_kogmaw_square.png","希维尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sivir/tft18_sivir_square.png","暗影狼":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_murkwolf/tft18_murkwolf_square.png","赫卡里姆":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_hecarim/tft18_hecarim_square.png","黛安娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_diana/tft18_diana_square.png","绯红印记树怪":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_brambleback/tft18_brambleback_square.png","厄斐琉斯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_aphelios/tft18_aphelios_square.png","远古石甲虫":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_krug/tft18_krug_square.png","纳尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_gnar/tft18_gnar_square.png","绯红树怪":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_cinderling/tft18_cinderling_square.png","苍蓝哨戒":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sentry/tft18_sentry_square.png","阿卡丽":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_akali/tft18_akali_square.png","拉露恩":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_alune/hud/tft18_alune_square.png","卡蜜尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_camille/tft18_camille_square.png","伊莉丝":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_elise/tft18_elise_square.png","阿利斯塔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_alistar/tft18_alistar_square.png","费德提克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_fiddlesticks/tft18_fiddlesticks_square.png","拉克丝 (永恒之森)":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_lux/tft18_lux_elderwood_square.png","霞":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_xayah/tft18_xayah_square.png","墨菲特":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_malphite/tft18_malphite_square.png","雷克塞":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_reksai/tft18_reksai_square.png","沃里克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_warwick/tft18_warwick_square.png","伊泽瑞尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ezreal/tft18_ezreal_square.png","阿兹尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_azir/tft18_azir_square.png","卡兹克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_khazix/tft18_khazix_square.png","拉克丝 (黑荆棘)":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_lux/tft18_lux_blackthorn_square.png","索拉卡":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_soraka/tft18_soraka_square.png","拉莫斯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_rammus/tft18_rammus_square.png","可酷伯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kobuko/tft18_kobuko_square.png","崔丝塔娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_tristana/tft18_tristana_square.png","魔沼蛙":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_gromp/tft18_gromp_square.png"};
 const POS_COST = {"峡谷迅捷蟹":2,"阿木木":4,"茂凯":5,"塔里克":5,"苍蓝雕纹魔像":4,"德莱文":5,"凯南":5,"艾翁":5,"远古巨龙":5,"深红锋喙鸟":3,"韦鲁斯":1,"凯尔":2,"蕾欧娜":1,"约里克":1,"瑟庄妮":2,"乐芙兰":2,"芸阿娜":2,"卡尔玛":1,"瑟提":4,"阿狸":4,"提莫":2,"易":3,"艾希":5,"卡西奥佩娅":3,"莫甘娜":4,"奥恩":1,"洛":1,"蔚":3,"婕拉":4,"奈德丽":4,"维迦":1,"慎":2,"莉莉娅":4,"克格莫":3,"希维尔":4,"暗影狼":2,"赫卡里姆":3,"黛安娜":3,"绯红印记树怪":4,"厄斐琉斯":4,"远古石甲虫":3,"纳尔":5,"绯红树怪":1,"苍蓝哨戒":1,"阿卡丽":1,"拉露恩":5,"卡蜜尔":1,"伊莉丝":2,"阿利斯塔":2,"费德提克":3,"拉克丝 (永恒之森)":5,"霞":1,"墨菲特":4,"雷克塞":1,"沃里克":2,"伊泽瑞尔":4,"阿兹尔":3,"卡兹克":3,"拉克丝 (黑荆棘)":5,"索拉卡":4,"拉莫斯":3,"可酷伯":1,"崔丝塔娜":3,"魔沼蛙":2};
+const POS_ITEM = {"石像鬼石板甲":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_gargoylestoneplate.png","狂徒铠甲":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_warmogsarmor.png","振奋盔甲":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spiritvisagerr.png","窃贼手套":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_thiefsgloves.png","无尽之刃":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_infinityedge.png","最后的轻语":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_lastwhisper.png","强袭者的链枷":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_powergauntlet.png","鬼索的狂暴之刃":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guinsoosrageblade.png","海妖之怒":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_krakenslayer.png","死亡之刃":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_deathblade.png","蓝霸符":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bluebuff.png","珠光护手":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_jeweledgauntlet.png","大天使之杖":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_archangelsstaff.png","圣盾使的誓约":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_frozenheart.png","神谕纹章":"https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set18/tft18_emblem_invoker.png","莫雷洛秘典":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_morellonomicon.png","灭世者的死亡之帽":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rabadonsdeathcap.png","虚空之杖":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_voidstaff.png","海克斯科技枪刃":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png","适应性头盔":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_adaptivehelm.png","饮血剑":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png","夜之锋刃":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guardianangel.png","斯特拉克的挑战护手":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_steraksgage.png","红霸符":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rapidfirecannon.png","荆棘之甲":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bramblevest.png","龙爪":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_dragonsclaw.png","青龙刀":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png","正义之手":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png","狂战士纹章":"https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set17/tft17_emblem_marauder.png","冕卫":"https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png","迅捷射手纹章":"https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set14/tft14_emblem_rapidfire.png"};
 
 /* ---------- 站位图：标准棋盘 4 排 × 7 列 · 六边形格 ---------- */
 const T = k => (window.tftT ? window.tftT(k) : k);
 
 const HEX_COLS = 7, HEX_ROWS = 4;   // 云顶棋盘我方标准尺寸：4 排 7 列
 
-function hexCellHTML(name, dim){
+function hexCellHTML(name, dim, items){
   if (!name) return '<span class="hxc hxe"><span class="hxc-in"></span></span>';
   const cost = POS_COST[name] || 1;
   const img = POS_ICON[name];
   const body = img
     ? `<img src="${img}" alt="${name}" loading="lazy" onerror="this.style.display='none'">`
     : `<b>${String(name).slice(0, 1)}</b>`;
-  return `<span class="hxc c${cost}${dim ? ' dim' : ''}" title="${name}"><span class="hxc-in">${body}<i>${name}</i></span></span>`;
+  /* 借鉴 tactics.tools：成型图上把推荐装备直接叠在棋子底部 */
+  const its = (items || []).map(n => {
+    const u = POS_ITEM[n];
+    return u ? `<span class="hxit" title="${n}"><img src="${u}" alt="${n}" loading="lazy" onerror="this.parentNode.style.display='none'"></span>` : '';
+  }).join('');
+  return `<span class="hxcell"><span class="hxc c${cost}${dim ? ' dim' : ''}" title="${name}"><span class="hxc-in">${body}<i>${name}</i></span></span>${its ? `<span class="hxits">${its}</span>` : ''}</span>`;
 }
 
 /* arr: [名, row, col]；row 0 = 前排（贴对手那排），row 1 = 后排
    backRow 决定后排落在第几排：前期贴前（1 排），成型沉底（3 排） */
-function hexBoardHTML(arr, dimNames, backRow){
+function hexBoardHTML(arr, dimNames, backRow, comp){
   dimNames = dimNames || new Set();
   if (backRow === undefined || backRow === null) backRow = 3;
   const grid = Array.from({ length: HEX_ROWS }, () => new Array(HEX_COLS).fill(null));
@@ -367,10 +373,18 @@ function hexBoardHTML(arr, dimNames, backRow){
     grid[row][col] = { n, dim: dimNames.has(n) };
   });
 
+  /* 装备：从 comp.units 里找每个棋子的推荐装（board 用 it:[{n}]，manual 用 items:[名]） */
+  const itemMap = {};
+  (comp && comp.units ? comp.units : []).forEach(u => {
+    const its = u.it ? u.it.map(x => x.n) : (u.items || []);
+    if (its.length) itemMap[u.n] = its.slice(0, 3);
+  });
+
   let out = '';
   for (let r = 0; r < HEX_ROWS; r++) {
-    const cells = grid[r].map(cell => hexCellHTML(cell ? cell.n : null, cell && cell.dim)).join('');
-    out += `<div class="hxr${r % 2 ? ' odd' : ''}">${cells}</div>`;
+    const rowHasItems = grid[r].some(cell => cell && itemMap[cell.n]);
+    const cells = grid[r].map(cell => hexCellHTML(cell ? cell.n : null, cell && cell.dim, cell && itemMap[cell.n])).join('');
+    out += `<div class="hxr${r % 2 ? ' odd' : ''}${rowHasItems ? ' hasitems' : ''}">${cells}</div>`;
   }
   return `<div class="hexmini">${out}</div>`;
 }
@@ -395,7 +409,7 @@ function posPanelHTML(pos, comp){
   return `<div class="pospanel">
     <div class="posfigs">
       <div class="posfig"><div class="posfig-t">${T('pos_early')}</div>${hexBoardHTML(pos.early, null, 1)}</div>
-      <div class="posfig"><div class="posfig-t">${T('pos_final')}${dim.size ? `<span class="posfig-dim">${T('pos_dim')}</span>` : ''}</div>${hexBoardHTML(pos.final, dim, 3)}</div>
+      <div class="posfig"><div class="posfig-t">${T('pos_final')}${dim.size ? `<span class="posfig-dim">${T('pos_dim')}</span>` : ''}</div>${hexBoardHTML(pos.final, dim, 3, comp)}</div>
     </div>
     <div class="poslv">
       <div class="poslv-t">${T('pos_bylevel')}</div>
@@ -422,6 +436,7 @@ const css = `
   --hw:40px; --hh:46px; --hgap:3px; --hrow:4px}
 .hxr{display:flex; gap:var(--hgap)}
 .hxr + .hxr{margin-top:var(--hrow)}
+.hxr.hasitems{margin-bottom:15px}   /* 这排挂了装备小图标，给下一排让位 */
 .hxr.odd{padding-left:calc((var(--hw) + var(--hgap)) / 2)}
 .hxc{position:relative; flex:0 0 auto; display:block; width:var(--hw); height:var(--hh);
   clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
@@ -438,6 +453,13 @@ const css = `
 .hxc.hxe{background:rgba(255,255,255,.10)}
 .hxc.hxe .hxc-in{background:#0a1019}
 .hxc.c1{--hx-cost:#8b97ad}.hxc.c2{--hx-cost:#4fbb63}.hxc.c3{--hx-cost:#3f9ce2}.hxc.c4{--hx-cost:#bb72ef}.hxc.c5{--hx-cost:#f0b544}
+/* 成型图装备叠加（借鉴 tactics.tools / tft.tools）：小图标横排挂在棋子格下方 */
+.hxcell{position:relative; flex:0 0 auto; width:var(--hw); height:var(--hh)}
+.hxcell .hxc{position:absolute; inset:0; width:100%; height:100%}
+.hxits{position:absolute; left:50%; bottom:-11px; transform:translateX(-50%); display:flex; gap:2px; z-index:3}
+.hxit{width:13px; height:13px; border-radius:3px; overflow:hidden; background:#0a0f18;
+  border:1px solid rgba(255,255,255,.45); box-shadow:0 1px 3px rgba(0,0,0,.65); display:block}
+.hxit img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
 .poslv{margin-top:16px}
 .poslv-t,.poslv-t{font-size:11.5px; color:#e8b04b; letter-spacing:.5px; margin-bottom:7px}
 .plv-row{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px dashed rgba(255,255,255,.06); flex-wrap:wrap}

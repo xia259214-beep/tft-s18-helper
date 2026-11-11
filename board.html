@@ -215,27 +215,23 @@
   .boardsum .hint{color:#5a6578;}
   @media (max-width:520px){ .boardsum .hint{display:none;} }
 
-  .slot{width:84px; text-align:center; position:relative; transition:.18s; cursor:pointer;}
+  .slot{width:84px; text-align:center; position:relative; transition:.18s; cursor:pointer; --hex:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
   .slot:hover{transform:translateY(-3px);}
-  .slot:hover .avwrap::after{content:'点我标记缺牌'; position:absolute; bottom:-19px; left:50%; transform:translateX(-50%);
-    font-size:9px; color:var(--faint); white-space:nowrap;}
-  .avwrap{position:relative; width:70px; height:70px; margin:0 auto;}
-  .avwrap img, .avwrap .ph{
-    width:70px; height:70px; border-radius:50%; object-fit:cover; display:block;
-    border:2.5px solid var(--c1); background:var(--panel3);
-  }
-  .avwrap .ph{display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; color:#cbd6e6;}
-  .slot[data-cost="1"] .avwrap img,.slot[data-cost="1"] .avwrap .ph{border-color:var(--c1);}
-  .slot[data-cost="2"] .avwrap img,.slot[data-cost="2"] .avwrap .ph{border-color:var(--c2);}
-  .slot[data-cost="3"] .avwrap img,.slot[data-cost="3"] .avwrap .ph{border-color:var(--c3);}
-  .slot[data-cost="4"] .avwrap img,.slot[data-cost="4"] .avwrap .ph{border-color:var(--c4);}
-  .slot[data-cost="5"] .avwrap img,.slot[data-cost="5"] .avwrap .ph{border-color:var(--c5);}
-  .slot.carry .avwrap::before{
-    content:''; position:absolute; inset:-7px; border-radius:50%;
-    background:radial-gradient(circle, rgba(245,185,66,.28), transparent 68%);
-    animation:pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:.55; transform:scale(1)} 50%{opacity:1; transform:scale(1.08)}}
+  .slot:hover::after{content:'点我标记缺牌'; position:absolute; bottom:-19px; left:50%; transform:translateX(-50%);
+    font-size:9px; color:var(--faint); white-space:nowrap; z-index:5;}
+  /* 六边形棋子：外层 hex 当费用色描边，内层 hex 装头像（借鉴 tactics.tools / 游戏内质感） */
+  .avwrap{position:relative; width:70px; height:79px; margin:0 auto; clip-path:var(--hex);
+    background:var(--cc, #3a4460);
+    background:linear-gradient(180deg, var(--cc, #3a4460), color-mix(in srgb, var(--cc, #3a4460) 55%, #000) );
+    filter:drop-shadow(0 4px 7px rgba(0,0,0,.5));}
+  .avwrap .hexin{position:absolute; inset:3px; clip-path:var(--hex); background:var(--panel3); overflow:hidden;}
+  .avwrap .hexin img, .avwrap .hexin .ph{width:100%; height:100%; object-fit:cover; display:block;}
+  .avwrap .hexin .ph{display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; color:#cbd6e6;}
+  .slot[data-cost="1"]{--cc:var(--c1);} .slot[data-cost="2"]{--cc:var(--c2);} .slot[data-cost="3"]{--cc:var(--c3);}
+  .slot[data-cost="4"]{--cc:var(--c4);} .slot[data-cost="5"]{--cc:var(--c5);}
+  .slot.carry .avwrap{filter:drop-shadow(0 0 9px rgba(245,185,66,.85)) drop-shadow(0 4px 7px rgba(0,0,0,.5));
+    animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{filter:drop-shadow(0 0 6px rgba(245,185,66,.6)) drop-shadow(0 4px 7px rgba(0,0,0,.5))} 50%{filter:drop-shadow(0 0 14px rgba(245,185,66,1)) drop-shadow(0 4px 7px rgba(0,0,0,.5))}}
   .crown{position:absolute; top:-11px; left:50%; transform:translateX(-50%); font-size:15px; z-index:3; filter:drop-shadow(0 0 5px rgba(245,185,66,.7));}
   .costtag{
     position:absolute; bottom:-2px; right:-2px; width:20px; height:20px; border-radius:50%;
@@ -262,11 +258,12 @@
   .stars i.on{color:#ffd76a; text-shadow:0 0 7px rgba(255,205,70,.8);}
   .stars i:active{transform:scale(1.25);}
   .needtag{font-size:9.5px; color:#d68f2a; margin-top:3px; line-height:1.2; letter-spacing:.2px;}
-  .slot.ok3 .avwrap img, .slot.ok3 .avwrap .ph{border-color:#ffd76a; box-shadow:0 0 12px rgba(255,205,70,.55);}
+  .slot.ok3 .avwrap{--cc:#ffd76a; filter:drop-shadow(0 0 12px rgba(255,205,70,.7)) drop-shadow(0 4px 7px rgba(0,0,0,.5));}
 
   .it{
-    width:15px; height:15px; border-radius:3.5px; font-size:8.5px; font-weight:700;
+    width:18px; height:18px; border-radius:5px; font-size:9.5px; font-weight:700;
     display:flex; align-items:center; justify-content:center; color:#0b1119; cursor:help;
+    border:1px solid rgba(255,255,255,.3); box-shadow:0 1px 4px rgba(0,0,0,.45);
   }
   .it.ad{background:linear-gradient(150deg,#ff9b8a,#e8604f);}
   .it.ap{background:linear-gradient(150deg,#c4a6ff,#8b63e8);}
@@ -301,7 +298,8 @@
   .pl .itimg{width:19px; height:19px; border-radius:4px; object-fit:cover; vertical-align:-4px; margin-right:3px;}
   @media (max-width:520px){ .stagewrap{flex-basis:60px;} .stagetag{font-size:10.5px;} }
 
-  .slot.missed .avwrap img, .slot.missed .avwrap .ph{filter:grayscale(1) brightness(.4); border-color:#39414f;}
+  .slot.missed .hexin img, .slot.missed .hexin .ph{filter:grayscale(1) brightness(.4);}
+  .slot.missed .avwrap{--cc:#39414f; filter:none;}
   .slot.missed .uname{color:#4a5668; text-decoration:line-through;}
   .slot.missed::after{
     content:'缺'; position:absolute; top:22px; left:50%; transform:translateX(-50%);
@@ -1944,7 +1942,7 @@ function renderBoard(){
     return `<div class="slot ${u.carry?'carry':''} ${isMiss?'missed':''} ${now>=3?'ok3':''}" data-i="${i}" data-cost="${u.c}" title="${tip}">
       <div class="avwrap">
         ${u.carry?'<span class="crown">👑</span>':''}
-        ${imgHTML(u)}
+        <div class="hexin">${imgHTML(u)}</div>
         <span class="costtag">${u.c}</span>
       </div>
       <div class="stars" data-i="${i}">${starHTML}</div>
