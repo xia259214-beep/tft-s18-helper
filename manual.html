@@ -338,6 +338,7 @@
 </div>
 
 <script src="i18n.js"></script>
+<script src="pos.js"></script>
 <script src="auth.js"></script>
 <script>
 /* =========================================================
@@ -643,7 +644,11 @@ function renderDetail(i){
     </table>
 
     <div class="blk"><h4>怎么打（运营节奏）</h4><p>${c.flow}</p></div>
-    <div class="blk"><h4>站位</h4><p>${c.pos}</p></div>
+    <div class="blk"><h4>站位</h4><p>${c.pos}</p>${
+      (window.TFT_POS && TFT_POS.POS[c.id])
+        ? TFT_POS.posPanelHTML(TFT_POS.POS[c.id], { units: c.units })
+        : ''
+    }</div>
 
     <div class="blk"><h4>海克斯怎么选</h4>
       ${c.aug.top?.length ? `<div style="margin-bottom:5px"><span style="font-size:11.5px;color:var(--faint)">优先：</span>${c.aug.top.map(a=>`<span class="pill">${a}</span>`).join('')}</div>` : ''}

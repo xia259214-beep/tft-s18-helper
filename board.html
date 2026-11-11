@@ -445,6 +445,11 @@
         </div>
 
         <div class="card" style="margin-top:14px">
+          <h2><span data-i18n="pos_t">站位与拿牌</span> <span class="sub" data-i18n="pos_t_sub">前期怎么摆 / 成型怎么摆 · 几级拿什么牌 · 选秀优先什么</span></h2>
+          <div id="posBox"></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
           <h2><span data-i18n="lb_stage">阵容过渡</span> <span class="sub" data-i18n="lb_stage_sub">前期打工 → 中期补强 → 成型 · 每段标了人口 / 该存还是该花 / 该合哪件</span></h2>
           <div id="stageBox"></div>
         </div>
@@ -580,6 +585,7 @@
 <div class="toast" id="toast"><span class="ic">💬</span><span id="toastTxt"></span></div>
 
 <script src="i18n.js"></script>
+<script src="pos.js"></script>
 <script src="auth.js"></script>
 <script>
 /* ============================================================
@@ -2121,8 +2127,16 @@ function copyCode(txt, btn){
   }).catch(()=>{ btn.textContent='手动复制'; });
 }
 
+function renderPosPanel(){
+  const c = COMPS[cur];
+  const box = document.getElementById('posBox');
+  if (!box) return;
+  const pos = window.TFT_POS && TFT_POS.POS[c.id];
+  box.innerHTML = pos ? TFT_POS.posPanelHTML(pos, c) : '';
+}
+
 function renderAll(){
-  renderBoard(); renderTraits(); renderMiss(); renderCarry(); renderText(); renderStages(); renderSay();
+  renderBoard(); renderTraits(); renderMiss(); renderCarry(); renderText(); renderStages(); renderPosPanel(); renderSay();
 }
 
 /* ============================================================
