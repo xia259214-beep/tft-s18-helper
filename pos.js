@@ -1,7 +1,7 @@
 /* ============================================================
    云顶助手 · 站位与拿牌共享模块
    POS[compId] = {
-     final : [名,row,col]  成型站位（row 0=前排 / row 1=后排，col 0-6 左→右）
+     final : [名,row,col]  成型站位（棋盘 4 排×7 列；row 0=前排贴对手 / row 1=后排沉底，col 0-6 左→右）
      early : [名,row,col]  前期（2-1 起）站位
      byLevel : [{lv, units:[名], note}]   几级拿什么牌
      carousel: 选秀（旋转木马）优先散件
@@ -333,31 +333,46 @@ const POS = {
 const POS_ICON = {"峡谷迅捷蟹":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_scuttlecrab/tft18_scuttlecrab_square.png","阿木木":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_amumu/tft18_amumu_square.png","茂凯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_maokai/tft18_maokai_square.png","塔里克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_taric/tft18_taric_square.png","苍蓝雕纹魔像":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sentinel/tft18_sentinel_square.png","德莱文":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_draven/tft18_draven_square.png","凯南":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kennen/tft18_kennen_square.png","艾翁":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ivern/hud/tft18_ivern_square.png","远古巨龙":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_elderdragon/hud/tft18_elderdragon_square.png","深红锋喙鸟":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_raptor/tft18_crimsonraptor_teamplanner_splash.png","韦鲁斯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_varus/tft18_varus_square.png","凯尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kayle/tft18_kayle_square.png","蕾欧娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_leona/tft18_leona_square.png","约里克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_yorick/tft18_yorick_square.png","瑟庄妮":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sejuani/tft18_sejuani_square.png","乐芙兰":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_leblanc/tft18_leblanc_square.png","芸阿娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_yunara/tft18_yunara_square.png","卡尔玛":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_karma/tft18_karma_square.png","瑟提":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sett/tft18_sett_square.png","阿狸":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ahri/tft18_ahri_square.png","提莫":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_teemo/tft18_teemo_square.png","易":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_masteryi/tft18_masteryi_square.png","艾希":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ashe/tft18_ashe_square.png","卡西奥佩娅":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_cassiopeia/tft18_cassiopeia_square.png","莫甘娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_morgana/tft18_morgana_square.png","奥恩":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ornn/tft18_ornn_square.png","洛":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_rakan/tft18_rakan_square.png","蔚":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_vi/tft18_vi_square.png","婕拉":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_zyra/tft18_zyra_square.png","奈德丽":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_nidalee/tft18_nidalee_square.png","维迦":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_veigar/tft18_veigar_square.png","慎":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_shen/tft18_shen_square.png","莉莉娅":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_lillia/tft18_lillia_square.png","克格莫":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kogmaw/tft18_kogmaw_square.png","希维尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sivir/tft18_sivir_square.png","暗影狼":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_murkwolf/tft18_murkwolf_square.png","赫卡里姆":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_hecarim/tft18_hecarim_square.png","黛安娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_diana/tft18_diana_square.png","绯红印记树怪":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_brambleback/tft18_brambleback_square.png","厄斐琉斯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_aphelios/tft18_aphelios_square.png","远古石甲虫":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_krug/tft18_krug_square.png","纳尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_gnar/tft18_gnar_square.png","绯红树怪":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_cinderling/tft18_cinderling_square.png","苍蓝哨戒":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_sentry/tft18_sentry_square.png","阿卡丽":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_akali/tft18_akali_square.png","拉露恩":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_alune/hud/tft18_alune_square.png","卡蜜尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_camille/tft18_camille_square.png","伊莉丝":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_elise/tft18_elise_square.png","阿利斯塔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_alistar/tft18_alistar_square.png","费德提克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_fiddlesticks/tft18_fiddlesticks_square.png","拉克丝 (永恒之森)":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_lux/tft18_lux_elderwood_square.png","霞":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_xayah/tft18_xayah_square.png","墨菲特":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_malphite/tft18_malphite_square.png","雷克塞":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_reksai/tft18_reksai_square.png","沃里克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_warwick/tft18_warwick_square.png","伊泽瑞尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_ezreal/tft18_ezreal_square.png","阿兹尔":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_azir/tft18_azir_square.png","卡兹克":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_khazix/tft18_khazix_square.png","拉克丝 (黑荆棘)":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_lux/tft18_lux_blackthorn_square.png","索拉卡":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_soraka/tft18_soraka_square.png","拉莫斯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_rammus/tft18_rammus_square.png","可酷伯":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_kobuko/tft18_kobuko_square.png","崔丝塔娜":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_tristana/tft18_tristana_square.png","魔沼蛙":"https://raw.communitydragon.org/latest/game/assets/characters/tft18_gromp/tft18_gromp_square.png"};
 const POS_COST = {"峡谷迅捷蟹":2,"阿木木":4,"茂凯":5,"塔里克":5,"苍蓝雕纹魔像":4,"德莱文":5,"凯南":5,"艾翁":5,"远古巨龙":5,"深红锋喙鸟":3,"韦鲁斯":1,"凯尔":2,"蕾欧娜":1,"约里克":1,"瑟庄妮":2,"乐芙兰":2,"芸阿娜":2,"卡尔玛":1,"瑟提":4,"阿狸":4,"提莫":2,"易":3,"艾希":5,"卡西奥佩娅":3,"莫甘娜":4,"奥恩":1,"洛":1,"蔚":3,"婕拉":4,"奈德丽":4,"维迦":1,"慎":2,"莉莉娅":4,"克格莫":3,"希维尔":4,"暗影狼":2,"赫卡里姆":3,"黛安娜":3,"绯红印记树怪":4,"厄斐琉斯":4,"远古石甲虫":3,"纳尔":5,"绯红树怪":1,"苍蓝哨戒":1,"阿卡丽":1,"拉露恩":5,"卡蜜尔":1,"伊莉丝":2,"阿利斯塔":2,"费德提克":3,"拉克丝 (永恒之森)":5,"霞":1,"墨菲特":4,"雷克塞":1,"沃里克":2,"伊泽瑞尔":4,"阿兹尔":3,"卡兹克":3,"拉克丝 (黑荆棘)":5,"索拉卡":4,"拉莫斯":3,"可酷伯":1,"崔丝塔娜":3,"魔沼蛙":2};
 
-/* ---------- hex 迷你站位图 ---------- */
+/* ---------- 站位图：标准棋盘 4 排 × 7 列 · 六边形格 ---------- */
 const T = k => (window.tftT ? window.tftT(k) : k);
 
-function hexBoardHTML(arr, dimNames){
+const HEX_COLS = 7, HEX_ROWS = 4;   // 云顶棋盘我方标准尺寸：4 排 7 列
+
+function hexCellHTML(name, dim){
+  if (!name) return '<span class="hxc hxe"><span class="hxc-in"></span></span>';
+  const cost = POS_COST[name] || 1;
+  const img = POS_ICON[name];
+  const body = img
+    ? `<img src="${img}" alt="${name}" loading="lazy" onerror="this.style.display='none'">`
+    : `<b>${String(name).slice(0, 1)}</b>`;
+  return `<span class="hxc c${cost}${dim ? ' dim' : ''}" title="${name}"><span class="hxc-in">${body}<i>${name}</i></span></span>`;
+}
+
+/* arr: [名, row, col]；row 0 = 前排（贴对手那排），row 1 = 后排
+   backRow 决定后排落在第几排：前期贴前（1 排），成型沉底（3 排） */
+function hexBoardHTML(arr, dimNames, backRow){
   dimNames = dimNames || new Set();
-  const rows = [0, 1].map(r => {
-    const cells = [];
-    for (let col = 0; col < 7; col++) {
-      const hit = arr.find(x => x[1] === r && x[2] === col);
-      if (hit) {
-        const [n] = hit;
-        const cost = POS_COST[n];
-        const img = POS_ICON[n];
-        const dim = dimNames.has(n) ? ' dim' : '';
-        const body = img
-          ? `<img src="${img}" alt="${n}" loading="lazy" onerror="this.style.display='none'">`
-          : `<b>${n[0]}</b>`;
-        cells.push(`<span class="hxu c${cost || 1}${dim}" title="${n}">${body}<i>${n}</i></span>`);
-      } else {
-        cells.push('<span class="hxe"></span>');
+  if (backRow === undefined || backRow === null) backRow = 3;
+  const grid = Array.from({ length: HEX_ROWS }, () => new Array(HEX_COLS).fill(null));
+
+  arr.forEach(([n, r, c]) => {
+    const row = r === 0 ? 0 : backRow;
+    let col = Math.max(0, Math.min(HEX_COLS - 1, c | 0));
+    if (grid[row][col]) {                       // 同格撞了往两边挪
+      for (let d = 1; d < HEX_COLS; d++) {
+        if (col - d >= 0 && !grid[row][col - d]) { col -= d; break; }
+        if (col + d < HEX_COLS && !grid[row][col + d]) { col += d; break; }
       }
     }
-    return `<div class="hxr${r === 1 ? ' shift' : ''}">${cells.join('')}</div>`;
+    grid[row][col] = { n, dim: dimNames.has(n) };
   });
-  return `<div class="hexmini">${rows.join('')}</div>`;
+
+  let out = '';
+  for (let r = 0; r < HEX_ROWS; r++) {
+    const cells = grid[r].map(cell => hexCellHTML(cell ? cell.n : null, cell && cell.dim)).join('');
+    out += `<div class="hxr${r % 2 ? ' odd' : ''}">${cells}</div>`;
+  }
+  return `<div class="hexmini">${out}</div>`;
 }
 
 /* ---------- 完整面板（board / manual 共用） ---------- */
@@ -379,8 +394,8 @@ function posPanelHTML(pos, comp){
   const blv = (pos.byLevel || []).slice().sort((a, b) => a.lv - b.lv).map(lvRow).join('');
   return `<div class="pospanel">
     <div class="posfigs">
-      <div class="posfig"><div class="posfig-t">${T('pos_early')}</div>${hexBoardHTML(pos.early)}</div>
-      <div class="posfig"><div class="posfig-t">${T('pos_final')}${dim.size ? `<span class="posfig-dim">${T('pos_dim')}</span>` : ''}</div>${hexBoardHTML(pos.final, dim)}</div>
+      <div class="posfig"><div class="posfig-t">${T('pos_early')}</div>${hexBoardHTML(pos.early, null, 1)}</div>
+      <div class="posfig"><div class="posfig-t">${T('pos_final')}${dim.size ? `<span class="posfig-dim">${T('pos_dim')}</span>` : ''}</div>${hexBoardHTML(pos.final, dim, 3)}</div>
     </div>
     <div class="poslv">
       <div class="poslv-t">${T('pos_bylevel')}</div>
@@ -397,38 +412,50 @@ function posPanelHTML(pos, comp){
 const css = `
 .pospanel{margin-top:4px}
 .posfigs{display:flex; gap:16px; flex-wrap:wrap}
-.posfig{min-width:230px}
+.posfig{min-width:0}
 .posfig-t{font-size:11.5px; color:#e8b04b; margin-bottom:7px; letter-spacing:.5px}
 .posfig-dim{color:#5c6478; margin-left:8px; letter-spacing:0}
 .posfig-dim::before{content:'· '}
-.hexmini{display:inline-block; background:linear-gradient(180deg, rgba(90,169,255,.05), transparent); border:1px solid rgba(255,255,255,.06); border-radius:10px; padding:10px 8px 6px 8px}
-.hxr{display:flex; gap:6px; margin-bottom:16px}
-.hxr.shift{padding-left:23px}
-.hxu{position:relative; width:40px; height:40px; border-radius:9px; background:#131b2c; border:1.5px solid var(--hx-cost,#3a4460);
-  display:flex; align-items:center; justify-content:center; overflow:visible}
-.hxu img{width:36px; height:36px; border-radius:7px; object-fit:cover; display:block}
-.hxu b{font-size:13px; color:#cbd6e6}
-.hxu i{position:absolute; bottom:-13px; left:50%; transform:translateX(-50%); font-style:normal; font-size:9px; color:#8a94ab; white-space:nowrap; max-width:64px; overflow:hidden; text-overflow:ellipsis}
-.hxu.dim{opacity:.45}
-.hxu.c1{--hx-cost:#9aa7bd}.hxu.c2{--hx-cost:#57c26b}.hxu.c3{--hx-cost:#4aa3e8}.hxu.c4{--hx-cost:#c07cf0}.hxu.c5{--hx-cost:#f0b544}
-.hxe{width:40px; height:40px; border-radius:9px; background:rgba(255,255,255,.035); border:1px dashed rgba(255,255,255,.07)}
+.hexmini{display:inline-block; padding:9px 11px 11px; border-radius:12px;
+  background:radial-gradient(120% 80% at 50% 0%, rgba(90,169,255,.09), transparent 72%), rgba(255,255,255,.018);
+  border:1px solid rgba(255,255,255,.07);
+  --hw:40px; --hh:46px; --hgap:3px; --hrow:4px}
+.hxr{display:flex; gap:var(--hgap)}
+.hxr + .hxr{margin-top:var(--hrow)}
+.hxr.odd{padding-left:calc((var(--hw) + var(--hgap)) / 2)}
+.hxc{position:relative; flex:0 0 auto; display:block; width:var(--hw); height:var(--hh);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  background:var(--hx-cost,#2b3548)}
+.hxc-in{position:absolute; inset:1.5px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); background:#0d1422}
+.hxc-in img{width:100%; height:100%; object-fit:cover; display:block}
+.hxc-in b{font-size:12px; color:#cbd6e6; font-weight:600}
+.hxc-in i{position:absolute; left:0; right:0; bottom:0; padding:8px 2px 2px; font-style:normal;
+  font-size:8px; line-height:1.15; text-align:center; color:#e2e9f5;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  background:linear-gradient(to top, rgba(5,9,16,.95) 58%, rgba(5,9,16,0))}
+.hxc.dim{opacity:.4}
+.hxc.hxe{background:rgba(255,255,255,.10)}
+.hxc.hxe .hxc-in{background:#0a1019}
+.hxc.c1{--hx-cost:#8b97ad}.hxc.c2{--hx-cost:#4fbb63}.hxc.c3{--hx-cost:#3f9ce2}.hxc.c4{--hx-cost:#bb72ef}.hxc.c5{--hx-cost:#f0b544}
 .poslv{margin-top:16px}
 .poslv-t,.poslv-t{font-size:11.5px; color:#e8b04b; letter-spacing:.5px; margin-bottom:7px}
 .plv-row{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-bottom:1px dashed rgba(255,255,255,.06); flex-wrap:wrap}
 .plv-lv{flex:0 0 30px; height:24px; border-radius:7px; background:#1a2233; border:1px solid #3a4460; color:#e8ecf4; font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:center}
 .plv-units{display:flex; gap:7px; flex-wrap:wrap; flex:0 0 auto; max-width:56%}
-.plv-units .hxu{width:34px; height:34px; border-radius:8px}
-.plv-units .hxu img{width:30px; height:30px}
+.hxu{position:relative; width:34px; height:34px; border-radius:8px; background:#131b2c;
+  border:1.5px solid var(--hx-cost,#3a4460); display:flex; align-items:center; justify-content:center; overflow:hidden}
+.hxu img{width:31px; height:31px; border-radius:6px; object-fit:cover; display:block}
+.hxu b{font-size:12px; color:#cbd6e6}
+.hxu.c1{--hx-cost:#8b97ad}.hxu.c2{--hx-cost:#4fbb63}.hxu.c3{--hx-cost:#3f9ce2}.hxu.c4{--hx-cost:#bb72ef}.hxu.c5{--hx-cost:#f0b544}
 .plv-units .hxu i{display:none}
 .plv-note{flex:1; min-width:180px; font-size:11.5px; color:#9aa6bc; line-height:1.55; padding-top:3px}
 .posmeta{margin-top:12px; font-size:12px; color:#c3ccdb; line-height:1.8}
 .posmeta b{color:#e8b04b; margin:0 6px 0 2px}
 @media (max-width:520px){
-  .posfigs{gap:10px}
-  .hxu,.hxe{width:34px; height:34px}
-  .hxu img{width:30px; height:30px}
-  .hxr.shift{padding-left:20px}
-  .hxr{gap:5px; margin-bottom:20px}
+  .posfigs{gap:12px}
+  .hexmini{--hw:36px; --hh:42px; --hgap:2.5px; --hrow:3px; padding:7px 9px 9px}
+  .hxc-in i{font-size:7px; padding-top:6px}
   .plv-units{max-width:100%}
   .plv-note{min-width:100%; padding-left:40px}
 }`;
