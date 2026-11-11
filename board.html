@@ -272,7 +272,7 @@
   .pl{display:flex; align-items:flex-start; gap:6px; font-size:11px; line-height:1.6; color:var(--dim);}
   .pl b{color:var(--txt); font-weight:600;}
   .pl .k{flex:0 0 auto; padding:1px 6px; border-radius:5px; font-size:9.5px; font-weight:700; letter-spacing:.3px;}
-  .pl .k.pop{background:rgba(120,160,255,.14); color:#9fc0ff; border:1px solid rgba(120,160,255,.28);}
+  .pl .k.lv{background:rgba(120,160,255,.14); color:#9fc0ff; border:1px solid rgba(120,160,255,.28);}
   .pl .k.save{background:rgba(90,200,120,.14); color:#7fe0a1; border:1px solid rgba(90,200,120,.28);}
   .pl .k.spend{background:rgba(230,90,80,.16); color:#ff9b8a; border:1px solid rgba(230,90,80,.3);}
   .pl .k.eq{background:rgba(212,165,66,.14); color:var(--gold); border:1px solid rgba(212,165,66,.3);}
@@ -1980,7 +1980,7 @@ function renderStages(){
       <div class="stagewrap"><div class="stagetag ${s.cls}">${s.tag}</div><div class="stagewhen">${s.when}</div></div>
       <div class="stageunits" style="flex-direction:row; flex-wrap:wrap">${avs}
         <div class="stageplan">
-          <div class="pl"><span class="k pop">人口</span><span>${s.p.pop}</span></div>
+          <div class="pl"><span class="k lv">人口</span><span>${s.p.pop}</span></div>
           <div class="pl"><span class="k ${s.p.spend?'spend':'save'}">${s.p.spend?'花钱':'存钱'}</span><span>${s.p.gold}</span></div>
           <div class="pl"><span class="k eq">装备</span>${eqHTML}</div>
           <div class="pl"><span class="k" style="background:rgba(255,255,255,.05); color:var(--faint); border:1px solid var(--line)">打法</span><span>${s.p.act}</span></div>
