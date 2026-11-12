@@ -27,7 +27,7 @@
       idx_foot2:'阵容数据基于统计站实测（tftcodex.com，2026-11-12 拉取），版本更新后需重新校准。',
 
       bd_board:'作战台',
-      bd_ver:'S18 自然之力 · 18.5/18.6',
+      bd_ver:'S18 自然之力 · Patch 18.6',
       bd_tip:'开局不知道走什么 → 先看「开局引导」',
       tab_guide:'开局引导', tab_new:'新', tab_lib:'阵容库 · 棋盘', tab_stats:'胜率 · 强度榜', tab_dex:'装备 · 图鉴',
       g_hand:'我的手牌', g_hand_sub:'点下面的英雄加进来，再点一次移除',
@@ -126,7 +126,7 @@
       idx_foot2:'Comp stats measured from ranked samples (tftcodex.com, pulled 2026-11-12); recalibrated after every patch.',
 
       bd_board:'Battle Desk',
-      bd_ver:'S18 Natural Forces · 18.5/18.6',
+      bd_ver:'S18 Natural Forces · Patch 18.6',
       bd_tip:'Not sure what to run → start with the Draft Guide',
       tab_guide:'Draft Guide', tab_new:'New', tab_lib:'Comps · Board', tab_stats:'Win Rates', tab_dex:'Items · Index',
       g_hand:'My Units', g_hand_sub:'Tap a hero below to add, tap again to remove',
@@ -225,7 +225,7 @@
       idx_foot2:'構築データはランク戦統計の実測値（tftcodex.com、2026-11-12 取得）。パッチごとに再校正されます。',
 
       bd_board:'バトルデスク',
-      bd_ver:'S18 自然の力 · 18.5/18.6',
+      bd_ver:'S18 自然の力 · Patch 18.6',
       bd_tip:'何を回すか迷ったら → まず「序盤ガイド」',
       tab_guide:'序盤ガイド', tab_new:'新', tab_lib:'構築 · ボード', tab_stats:'勝率 · 強さ榜', tab_dex:'アイテム · 図鑑',
       g_hand:'手持ちユニット', g_hand_sub:'下のユニットをタップで追加、もう一度タップで解除',
@@ -324,7 +324,7 @@
       idx_foot2:'덱 데이터는 랭크 통계 실측값(tftcodex.com, 2026-11-12 수집)이며 패치 후 재보정됩니다.',
 
       bd_board:'작전대',
-      bd_ver:'S18 자연의 힘 · 18.5/18.6',
+      bd_ver:'S18 자연의 힘 · Patch 18.6',
       bd_tip:'무엇을 갈지 모르겠으면 → 먼저 \'초반 가이드\'',
       tab_guide:'초반 가이드', tab_new:'신', tab_lib:'덱 · 보드', tab_stats:'승률 · 티어표', tab_dex:'아이템 · 도감',
       g_hand:'내 유닛', g_hand_sub:'아래 영웅을 탭해 추가, 한 번 더 탭하면 해제',

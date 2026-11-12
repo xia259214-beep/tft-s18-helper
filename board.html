@@ -196,9 +196,11 @@
     background:radial-gradient(circle at 50% 0%, rgba(90,169,255,.07), transparent 62%), linear-gradient(180deg, #0d1524, #0a1018);
     border:1px solid var(--line); border-radius:14px; padding:22px 16px 16px; position:relative;
   }
-  /* 六边形贴边排布：同排格子紧挨；前后排之间只留一道缝 */
+  /* 完整棋盘：固定 7 列蜂窝，空位画灰格；前后排错半格（像游戏内棋盘） */
+  #board{--sw:72px;}
   .zone{display:flex; justify-content:center; gap:2px; flex-wrap:wrap;}
-  .zone.front{margin-bottom:8px; position:relative;}
+  .zone.front{margin-bottom:8px; position:relative; transform:translateX(calc(var(--sw) * -0.25));}
+  .zone.back{transform:translateX(calc(var(--sw) * 0.25));}
   .zone.front::after{
     content:''; position:absolute; left:8%; right:8%; bottom:-8px; height:1px;
     background:linear-gradient(90deg, transparent, rgba(245,185,66,.22), transparent);
@@ -216,12 +218,17 @@
   .boardsum .hint{color:#5a6578;}
   @media (max-width:520px){ .boardsum .hint{display:none;} }
 
-  .slot{width:72px; text-align:center; position:relative; transition:.18s; cursor:pointer; --hex:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
+  .slot{width:var(--sw,72px); text-align:center; position:relative; transition:.18s; cursor:pointer; --hex:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
   .slot:hover{transform:translateY(-3px);}
   .slot:hover::after{content:'点我标记缺牌'; position:absolute; bottom:-19px; left:50%; transform:translateX(-50%);
     font-size:9px; color:var(--faint); white-space:nowrap; z-index:5;}
+  /* 空位灰格：不占交互，只是把棋盘填完整 */
+  .slot.empty{pointer-events:none;}
+  .slot.empty .avwrap{background:linear-gradient(180deg,#1a2331,#121926); filter:none;}
+  .slot.empty .hexin{background:#0d1420;}
+  .slot.empty .hexin::after{content:''; position:absolute; inset:0; margin:auto; width:8px; height:8px; border-radius:50%; background:#223049;}
   /* 六边形棋子：外层 hex 当费用色描边，内层 hex 装头像（借鉴 tactics.tools / 游戏内质感） */
-  .avwrap{position:relative; width:70px; height:79px; margin:0 auto; clip-path:var(--hex);
+  .avwrap{position:relative; width:calc(var(--sw,72px) - 2px); height:calc((var(--sw,72px) - 2px) * 1.13); margin:0 auto; clip-path:var(--hex);
     background:var(--cc, #3a4460);
     background:linear-gradient(180deg, var(--cc, #3a4460), color-mix(in srgb, var(--cc, #3a4460) 55%, #000) );
     filter:drop-shadow(0 4px 7px rgba(0,0,0,.5));}
@@ -244,6 +251,14 @@
   .slot[data-cost="3"] .costtag{border-color:var(--c3); color:var(--c3);}
   .slot[data-cost="4"] .costtag{border-color:var(--c4); color:var(--c4);}
   .slot[data-cost="5"] .costtag{border-color:var(--c5); color:var(--c5);}
+  @media (max-width:620px){
+    /* 一行 7 格必须正好放下（实测容器约 100vw-72px） */
+    #board{--sw:min(calc((100vw - 72px) / 7 - 2px), 58px);}
+    .it{width:15px; height:15px; font-size:8.5px;}
+    .stars i{font-size:11px;}
+    .uname{font-size:10px;}
+    .costtag{width:16px; height:16px; font-size:9px;}
+  }
   .uname{font-size:11px; margin-top:2px; color:#c3ccdb; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .slot.carry .uname{color:var(--gold); font-weight:600;}
 
@@ -2349,6 +2364,23 @@ function renderBoard(){
     </div>`;
   };
 
+  const gridRow = m => {
+    const n = Math.max(7, Object.keys(m).length);
+    let html = '';
+    for (let ci = 0; ci < n; ci++) {
+      const x = m[ci];
+      html += x ? slot(x)
+        : '<div class="slot empty"><div class="avwrap"><div class="hexin"></div></div></div>';
+    }
+    return html;
+  };
+  const spread = list => {
+    const m = {};
+    const start = Math.max(0, Math.floor((7 - list.length) / 2));
+    list.forEach((x, k) => { m[start + k] = x; });
+    return m;
+  };
+
   const pg = compProgress(c);
   const pc = (window.TFT_PATCH && TFT_PATCH.compChanges) ? TFT_PATCH.compChanges(c) : {ups:[],dns:[]};
   const patchHTML = (pc.ups.length || pc.dns.length)
@@ -2363,8 +2395,8 @@ function renderBoard(){
     </div>`;
 
   $('board').innerHTML = sumHTML + `
-    <div class="zone front"><span class="zlabel">前排</span>${front.map(slot).join('')}</div>
-    <div class="zone back"><span class="zlabel">后排</span>${back.map(slot).join('')}</div>`;
+    <div class="zone front"><span class="zlabel">前排</span>${gridRow(spread(front))}</div>
+    <div class="zone back"><span class="zlabel">后排</span>${gridRow(spread(back))}</div>`;
 
   $('board').querySelectorAll('.slot').forEach(el=>{
     el.addEventListener('click', ()=> toggleMiss(+el.dataset.i, el));
@@ -2743,6 +2775,14 @@ document.querySelectorAll('.tabs button').forEach(b=>{
    ============================================================ */
 renderHand(); renderPool(); renderAdvice();
 renderSelector(); renderAll();
+
+/* 首次见到增削角标的一次性提示：绿↑=增强 红↓=削弱，点角标看数值 */
+try {
+  if (!localStorage.getItem('tft_patch_hint')) {
+    localStorage.setItem('tft_patch_hint', '1');
+    setTimeout(()=>toast('棋子角标：绿↑=增强 红↓=削弱', '点一下角标，看具体改了什么数值'), 1600);
+  }
+} catch(e){}
 
 $('resetBtn').addEventListener('click', ()=>{
   missed[COMPS[cur].id] = new Set();
