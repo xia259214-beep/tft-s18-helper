@@ -111,6 +111,37 @@
   .tierchip.B{background:var(--faint); color:#0a1524;}
   .tierchip.C{background:#5a6070; color:#e8edf5;}
   .stattable .dash{color:var(--faint);}
+  /* ===== 最强王者实时榜 ===== */
+  .rankbar button.kingbtn{border-color:rgba(212,165,66,.45); color:#e8b04b; display:inline-flex; align-items:center; gap:5px}
+  .rankbar button.kingbtn i{font-style:normal; font-size:9.5px; opacity:.62; font-weight:400}
+  .kbar{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .kmeta{font-size:11.5px; color:var(--faint); line-height:1.6}
+  .kscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:4px}
+  .kingtable{width:100%; border-collapse:collapse; font-size:12.5px; min-width:600px}
+  .kingtable th{font-size:10.5px; color:var(--faint); text-align:left; padding:6px 8px; letter-spacing:.5px; font-weight:600; white-space:nowrap}
+  .kingtable td{padding:7px 8px; border-top:1px solid var(--line); white-space:nowrap; text-align:left; vertical-align:middle}
+  .kingtable th.r, .kingtable td.r{text-align:right}
+  .kingtable tbody tr:hover{background:rgba(212,165,66,.07)}
+  .kingtable .knum{color:var(--faint); font-variant-numeric:tabular-nums; width:38px}
+  .kingtable tbody tr:nth-child(1) .knum{color:#e8b04b; font-weight:700}
+  .kingtable tbody tr:nth-child(2) .knum{color:#c9d4e6; font-weight:700}
+  .kingtable tbody tr:nth-child(3) .knum{color:#c08a5a; font-weight:700}
+  .kingtable .kpid b{font-weight:600; color:var(--text)}
+  .kingtable .kpid span{color:var(--faint); font-size:11px; margin-left:2px}
+  .kingtable .kreg{color:var(--dim); font-size:11.5px}
+  .kingtable .klp{color:#e8b04b; font-weight:600; font-variant-numeric:tabular-nums; text-align:right}
+  .kingtable .knum2{font-variant-numeric:tabular-nums; width:64px}
+  .kingtable .kpu{display:flex; gap:3px}
+  .kingtable .kpu img{width:24px; height:24px; border-radius:6px; object-fit:cover; background:#1a2335; border:1px solid #26314a}
+  .kingtable .dash{color:var(--faint)}
+  .knote{font-size:10.5px; color:var(--faint); margin-top:8px; line-height:1.65}
+  @media (max-width:640px){
+    .kingtable{font-size:11.5px; min-width:540px}
+    .kingtable th{padding:5px 5px; font-size:9.5px}
+    .kingtable td{padding:6px 5px}
+    .kingtable .kpu img{width:21px; height:21px}
+    .kingtable .knum2{width:52px}
+  }
   @media (max-width:520px){
     .stattable{min-width:0; font-size:11.5px;}
     .stattable th{font-size:9.5px; padding:4px 4px;}
@@ -520,6 +551,7 @@
     <div class="card">
       <h2><span data-i18n="lb_rank">阵容强度榜</span> <span class="sub" data-i18n="lb_rank_sub">切换段位看该分段实测 · 名次越低越强 · 点任意行载入棋盘</span></h2>
       <div class="rankbar" id="rankBar"></div>
+      <div id="statWrap">
       <div style="overflow-x:auto">
         <table class="stattable" id="statTable">
           <thead><tr><th data-i18n="th_comp">阵容</th><th data-i18n="th_tier">档位</th><th data-i18n="th_avg">平均名次</th><th data-i18n="th_top4">前四率</th><th data-i18n="th_win">吃鸡率</th><th data-i18n="th_win_all" title="全服大盘＝铂金+ 口径（统计源最宽分段），不随上方段位切换">全服吃鸡率</th><th class="col-games" data-i18n="th_play">使用率</th></tr></thead>
@@ -527,6 +559,20 @@
         </table>
       </div>
       <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（铂金+/翡翠+/钻石+/大师+/宗师+，由低到高，均含最强王者样本），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-12，Patch 18.6）；统计源不提供铂金以下（黄金/白银/青铜/黑铁）分段数据；未匹配到的阵容显示 — 或回落 tftcodex 数据。版本改动详情见「棋子更新」页。</div>
+      </div><!-- /statWrap -->
+
+      <!-- 最强王者实时胜点榜 -->
+      <div id="kingPanel" style="display:none">
+        <div class="kbar"><div class="kmeta" id="kingMeta"></div></div>
+        <div class="rankbar" id="kingRegTabs" style="margin-top:8px"></div>
+        <div class="kscroll">
+          <table class="kingtable">
+            <thead><tr><th class="r">#</th><th>玩家 ID</th><th>区域</th><th class="r">胜点</th><th class="r">今日场次</th><th class="r">昨日场次</th><th class="r">版本累计</th><th>近两天常用棋子</th></tr></thead>
+            <tbody id="kingBody"></tbody>
+          </table>
+        </div>
+        <div class="knote">数据源 tactics.tools 王者排行榜（全球前 300 名，源站共 1000 名，每 12 小时抓取一次，北京时间 09:00 / 21:00 各一次）。「今日/昨日场次」由本工具按两次快照差分统计，首日无历史显示 —；「近两天常用棋子」取该玩家本版本使用率最高的棋子。国服（腾讯服）未公开王者榜，故不含国服；榜单为「最强王者」分段玩家，按胜点（LP）从高到低排列。</div>
+      </div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -623,6 +669,7 @@
 <script src="i18n.js"></script>
 <script src="pos.js"></script>
 <script src="stats.js"></script>
+<script src="leaderboard.js"></script>
 <script src="patch.js"></script>
 <script src="auth.js"></script>
 <script>
@@ -2153,7 +2200,7 @@ function statSegHeader(){
 }
 document.addEventListener('DOMContentLoaded', statSegHeader);
 document.addEventListener('tftlangchange', statSegHeader);
-const RANK_ORDER = ['plat','emerald','dia','master','grand'];
+const RANK_ORDER = ['plat','emerald','dia','master','grand','challenger'];
 let statRank = (localStorage.getItem('tft_statrank') || 'plat');
 if (!RANK_ORDER.includes(statRank)) statRank = 'plat';
 let statReg = 'all';
@@ -2176,14 +2223,53 @@ function compOfGroup(gid){
   return id ? COMPS.findIndex(c => c.id === id) : -1;
 }
 
+function escT(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
 function renderRankBar(){
   const S = window.TFT_STATS;
   if (!S || !$('rankBar')) return;
+  const K = window.TFT_LEADER;
   $('rankBar').innerHTML = S.ranks.map(r =>
-    `<button data-r="${r.k}" class="${r.k===statRank?'on':''}">${r.name}</button>`).join('');
+    `<button data-r="${r.k}" class="${r.k===statRank?'on':''}">${r.name}</button>`).join('')
+    + `<button data-r="challenger" class="kingbtn ${statRank==='challenger'?'on':''}">最强王者${K?`<i>${K.kept} 名</i>`:''}</button>`;
+}
+
+/* 段位条与王者榜互斥显示 */
+function syncStatsView(){
+  const isKing = statRank === 'challenger';
+  const w = $('statWrap'), k = $('kingPanel');
+  if (w) w.style.display = isKing ? 'none' : '';
+  if (k) k.style.display = isKing ? 'block' : 'none';
+  if (isKing) renderKing();
+}
+
+/* ===== 最强王者实时胜点榜 ===== */
+let kingReg = 'all';
+function renderKing(){
+  const K = window.TFT_LEADER;
+  if (!K || !$('kingBody')) return;
+  const tabs = [{k:'all', name:'全部', c:K.kept}].concat(K.regions.slice(0,8));
+  if ($('kingRegTabs')) $('kingRegTabs').innerHTML = tabs.map(t=>
+    `<button data-k="${t.k}" class="${t.k===kingReg?'on':''}">${t.name}<i style="font-style:normal;opacity:.58;margin-left:4px;font-size:9.5px">${t.c}</i></button>`).join('');
+  const list = (kingReg==='all' ? K.entries : K.entries.filter(e=>e.reg===kingReg)).slice(0,120);
+  $('kingBody').innerHTML = list.map(e=>{
+    const rn = K.regions.find(x=>x.k===e.reg);
+    return `<tr>
+      <td class="knum">${e.r}</td>
+      <td class="kpid"><b>${escT(e.id)}</b><span>#${escT(e.tag)}</span></td>
+      <td class="kreg">${rn ? rn.name : e.reg}</td>
+      <td class="klp">${e.lp!=null ? e.lp+' LP' : '—'}</td>
+      <td class="r knum2">${e.t==null ? '<span class="dash">—</span>' : e.t}</td>
+      <td class="r knum2">${e.y==null ? '<span class="dash">—</span>' : e.y}</td>
+      <td class="r knum2" title="本版本（Patch 18.6）累计对局数">${e.g!=null ? e.g : '<span class="dash">—</span>'}</td>
+      <td><div class="kpu">${(e.u||[]).map(u=>`<img loading="lazy" src="https://ap.tft.tools/img/gg17/face/${u.i}.jpg" alt="${escT(u.n)}" title="${escT(u.n)}" onerror="this.style.visibility='hidden'">`).join('')}</div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" style="color:var(--faint);padding:16px 8px">该区域暂无数据</td></tr>';
+  $('kingMeta').innerHTML = `实时胜点榜 · 显示前 ${list.length} 名 / 源站共 ${K.total} 名 · 更新于 ${K.updated}（北京时间）· 每 12 小时刷新`;
 }
 
 function renderStatTable(){
+  if (statRank === 'challenger') return;   /* 王者档显示实时胜点榜，不渲染阵容表 */
   const S = window.TFT_STATS;
   statSegHeader();
   const rows = COMPS.map((c,i)=>{
@@ -2265,7 +2351,13 @@ if ($('rankBar')) {
   $('rankBar').addEventListener('click', e=>{
     const b = e.target.closest('button[data-r]'); if (!b) return;
     statRank = b.dataset.r; localStorage.setItem('tft_statrank', statRank);
-    renderRankBar(); renderStatTable(); renderRegList();
+    renderRankBar(); syncStatsView(); renderStatTable(); renderRegList();
+  });
+}
+if ($('kingRegTabs')) {
+  $('kingRegTabs').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    kingReg = b.dataset.k; renderKing();
   });
 }
 if ($('regTabs')) {
@@ -2293,7 +2385,7 @@ $('statBody').addEventListener('click', e=>{
   segTab('lib');
   document.getElementById('boardTitle').scrollIntoView({behavior:'smooth', block:'start'});
 });
-renderRankBar(); renderStatTable(); renderRegTabs(); renderRegList();
+renderRankBar(); syncStatsView(); renderStatTable(); renderRegTabs(); renderRegList();
 
 function renderSelector(){
   $('selector').innerHTML = COMPS.map((c,i)=>{    const main = c.units.find(u=>u.carry) || c.units[0];
@@ -2732,6 +2824,38 @@ function segTab(name){
 document.querySelectorAll('.tabs button').forEach(b=>{
   b.addEventListener('click', ()=> segTab(b.dataset.tab));
 });
+
+/* ============================================================
+   手机手势：左右滑动切换页签（像手机 App 一样）
+   起手若落在可横滚容器/段位条/输入框上，则不拦截，交给原元素
+   ============================================================ */
+(function(){
+  const ORDER = ['guide','lib','stats','dex'];
+  let sx = 0, sy = 0, active = false, blocked = false;
+  document.addEventListener('touchstart', e=>{
+    if (e.touches.length !== 1) { active = false; return; }
+    const t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; active = true;
+    blocked = !!(e.target.closest && e.target.closest('.kscroll, .hscroll, .rankbar, .tabs, input, textarea, select'));
+  }, {passive:true});
+  document.addEventListener('touchend', e=>{
+    if (!active) return;
+    active = false;
+    if (blocked) return;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const onBtn = document.querySelector('.tabs button.on');
+    let i = ORDER.indexOf(onBtn && onBtn.dataset.tab);
+    if (i < 0) i = 0;
+    const ni = dx < 0 ? i + 1 : i - 1;      /* 左滑 → 下一屏，右滑 → 上一屏 */
+    if (ni < 0 || ni >= ORDER.length) return;
+    segTab(ORDER[ni]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, {passive:true});
+})();
+
 
 /* ============================================================
    初始化
