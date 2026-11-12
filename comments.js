@@ -264,6 +264,13 @@
       await fetchAll();
       status.textContent = '';
       render();
+      /* 主页「玩家留言」卡片带 #cb 锚点进来，加载完滚到留言板 */
+      if (/^#cb/.test(location.hash || '')) {
+        setTimeout(() => {
+          const r = $('#cbRoot');
+          if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
     } catch (e) {
       status.innerHTML = '留言板需要登录后使用，点右上角登录/注册即可。<br><span style="opacity:.6">' + esc(e.message || '') + '</span>';
     }

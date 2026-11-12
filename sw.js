@@ -1,8 +1,8 @@
 /* 云顶助手 离线缓存：静态资源网络优先、缓存兜底；云端接口与英雄头像 CDN 一律不拦 */
-const CACHE = 'tft-helper-v34';
+const CACHE = 'tft-helper-v35';
 const ASSETS = [
   './', './index.html', './board.html', './patchnote.html', './install.html',
-  './nav.js', './auth.js', './install.js', './stats.js', './leaderboard.js', './hashlib.js', './comments.js', './app-manifest.json', './app-icon-192.png', './app-icon-512.png', './apple-touch-icon.png', './apple-touch-icon-180.png'
+  './nav.js', './auth.js', './install.js', './stats.js', './leaderboard.js', './hashlib.js', './comments.js', './compscloud.js', './pos.js', './patch.js', './i18n.js', './app-manifest.json', './app-icon-192.png', './app-icon-512.png', './apple-touch-icon.png', './apple-touch-icon-180.png'
 ];
 
 self.addEventListener('install', e => {
