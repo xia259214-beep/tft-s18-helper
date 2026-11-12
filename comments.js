@@ -264,10 +264,10 @@
       await fetchAll();
       status.textContent = '';
       render();
-      /* 主页「玩家留言」卡片带 #cb 锚点进来，加载完滚到留言板 */
-      if (/^#cb/.test(location.hash || '')) {
+      /* 从棋子更新页 / 旧链接带 #guestbook|#cb 进来，加载完滚到留言板 */
+      if (/^#(cb|guestbook)/.test(location.hash || '')) {
         setTimeout(() => {
-          const r = $('#cbRoot');
+          const r = $('#guestbook') || $('#cbRoot');
           if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 120);
       }

@@ -70,6 +70,21 @@
     background:rgba(240,181,68,.07); letter-spacing:.5px;
   }
   .grid{display:grid; gap:16px;}
+  .panel{
+    position:relative; overflow:hidden; padding:22px 22px 14px; border-radius:22px;
+    background:linear-gradient(168deg, rgba(36,44,64,.78) 0%, rgba(22,28,40,.66) 58%, rgba(17,22,33,.72) 100%);
+    border:1px solid var(--line);
+    backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 14px 40px rgba(0,0,0,.4), 0 2px 8px rgba(0,0,0,.3);
+  }
+  .panel::before{
+    content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02) 22%, transparent 45%);
+    -webkit-mask:linear-gradient(#fff,#fff) content-box, linear-gradient(#fff,#fff);
+    -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
+  }
+  .panel h2{font-size:17px; font-weight:800; letter-spacing:.3px;}
+  .panel .psub{display:block; color:var(--dim); font-size:12px; line-height:1.7; margin:6px 0 12px;}
   a.card{
     position:relative; overflow:hidden;
     display:flex; align-items:center; gap:18px; text-decoration:none;
@@ -135,6 +150,7 @@
   @media (max-width:520px){
     h1{font-size:24px; letter-spacing:4px;}
     a.card{padding:16px;}
+    .panel{padding:16px 14px 10px; border-radius:18px;}
     .ico{flex:0 0 44px; height:44px; font-size:24px;}
     .getapp{padding:12px 14px;}
     .getapp .ga-txt b{font-size:13.5px;}
@@ -176,21 +192,38 @@
       </div>
       <span class="tag t2" data-i18n="idx_tag2">看版本</span>
     </a>
-    <a class="card" href="patchnote.html#cb">
-      <div class="ico c3">💬</div>
-      <div>
-        <h2>玩家留言</h2>
-        <p>发现棋子数据不对、有好阵容想分享、或者想给作者提意见 —— 都在这版留，带图带阵容都行，分最新榜和最热榜。</p>
+    <section class="panel" id="guestbook">
+      <h2>玩家留言</h2>
+      <span class="psub">聊打法、晒战绩、发现数据不对、有好阵容想分享 —— 就在这说 · 需登录后发帖 · 图片最多 4 张</span>
+      <div id="cbRoot">
+        <div id="cbStatus"></div>
+        <div class="cbbar">
+          <button id="cbTabNew" class="on">最新</button>
+          <button id="cbTabHot">最热</button>
+          <span class="cbcount" id="cbCount"></span>
+        </div>
+        <div class="cbcomposer">
+          <textarea id="cbInput" maxlength="500" placeholder="说点什么…（500 字内）"></textarea>
+          <div id="cbPick"></div>
+          <div class="cbtools">
+            <span id="cbReplyTag">回复中 ×</span>
+            <button id="cbImgBtn">📷 添加图片</button>
+            <button id="cbSend">发布</button>
+          </div>
+          <input type="file" id="cbFile" accept="image/*" multiple style="display:none">
+        </div>
+        <div id="cbList" style="margin-top:12px"></div>
       </div>
-      <span class="tag t3">去留言</span>
-    </a>
+    </section>
   </div>
   <footer>
     <span data-i18n="idx_foot1">棋子头像为游戏内官方形象（含野怪），联网时从 Riot CDN 实时加载，游戏更新头像自动跟进。</span><br>
-    <span data-i18n="idx_foot2">阵容数据基于统计站实测（tftcodex.com，2026-11-11 拉取），版本更新后需重新校准。</span>
+    <span data-i18n="idx_foot2">阵容数据基于统计站实测（tftcodex.com，2026-11-12 拉取），版本更新后需重新校准。</span>
   </footer>
 </div>
+<div id="cbToast"></div>
 <script src="auth.js"></script>
+<script src="comments.js"></script>
 <script src="install.js"></script>
 </body>
 </html>
