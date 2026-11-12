@@ -47,6 +47,11 @@
   }
   .wrap{max-width:1280px; margin:0 auto;}
   header{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
+  .backbtn{flex:0 0 36px; width:36px; height:36px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.13); color:#d7e0ec; font-size:17px; line-height:1;
+    text-decoration:none; transition:background .18s, border-color .18s, transform .12s; user-select:none; -webkit-tap-highlight-color:transparent;}
+  .backbtn:hover{background:rgba(212,165,66,.14); border-color:rgba(212,165,66,.5); color:#e8b04b;}
+  .backbtn:active{transform:scale(.92);}
   h1{font-size:20px; font-weight:600;}
   h1 em{color:var(--gold); font-style:normal;}
   .ver{font-size:11px; color:var(--faint); padding:2px 8px; border:1px solid var(--line); border-radius:20px;}
@@ -121,6 +126,7 @@
   .kingtable th{font-size:10.5px; color:var(--faint); text-align:left; padding:6px 8px; letter-spacing:.5px; font-weight:600; white-space:nowrap}
   .kingtable td{padding:7px 8px; border-top:1px solid var(--line); white-space:nowrap; text-align:left; vertical-align:middle}
   .kingtable th.r, .kingtable td.r{text-align:right}
+  .kingtable tbody tr{content-visibility:auto; contain-intrinsic-size:auto 40px}   /* 120 行滚动时只渲染可视区 */
   .kingtable tbody tr:hover{background:rgba(212,165,66,.07)}
   .kingtable .knum{color:var(--faint); font-variant-numeric:tabular-nums; width:38px}
   .kingtable tbody tr:nth-child(1) .knum{color:#e8b04b; font-weight:700}
@@ -431,6 +437,7 @@
 <body>
 <div class="wrap">
   <header>
+    <a class="backbtn" href="./index.html" title="返回主页" aria-label="返回主页">←</a>
     <h1>云顶<em data-i18n="bd_board">作战台</em></h1>
     <span class="ver" data-i18n="bd_ver">S18 自然之力 · 18.5/18.6</span>
     <span class="tip" data-i18n="bd_tip">开局不知道走什么 → 先看「开局引导」</span>
@@ -670,6 +677,7 @@
 <script src="pos.js"></script>
 <script src="stats.js"></script>
 <script src="leaderboard.js"></script>
+<script src="hashlib.js"></script>
 <script src="patch.js"></script>
 <script src="auth.js"></script>
 <script>
@@ -1892,9 +1900,6 @@ function renderHand(){
       <div class="hn">${p.n}</div><span class="x">×</span>
     </div>`;
   }).join('');
-  box.querySelectorAll('.hchip').forEach(el=>{
-    el.addEventListener('click', ()=>{ hand.delete(el.dataset.k); renderHand(); renderPool(); renderAdvice(); });
-  });
 }
 
 /* ---------- 截屏 / 拍照 / 本地文件 识别棋子（云端多模态 LLM） ---------- */
@@ -1975,6 +1980,117 @@ function snapFileToDataURL(file){
 }
 
 let snapBusy = false;
+
+/* ============================================================
+   第一路识别：本地感知哈希滑窗匹配（离线/免登录/毫秒级）
+   原理：把截图缩放后按多尺度滑窗切块，每块算 aHash+dHash，
+         与 hashlib.js 的 141 条指纹（游戏内脸图+头像）算汉明距离，
+         命中次数多的棋子名作为结果。识别不出再走云端 LLM 兜底。
+   ============================================================ */
+function loadHashLib(){
+  const lib = window.TFT_HASHLIB || [];
+  return lib.map(x=>({ n:x.n, t:x.t, a:x.h[0], d:x.h[1] }));
+}
+function hammingHex(h1, h2){
+  let dist = 0;
+  for(let i = 0; i < h1.length; i++){
+    let v = (h1.charCodeAt(i) ^ h2.charCodeAt(i)) & 15;
+    while(v){ dist += v & 1; v >>= 1; }
+  }
+  return dist;
+}
+async function localRecognize(file){
+  const lib = loadHashLib();
+  if(!lib.length || !file) return { names: [], votes: {} };
+  const img = await new Promise((res, rej)=>{
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = ()=>{ URL.revokeObjectURL(url); res(im); };
+    im.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error('图片读取失败')); };
+    im.src = url;
+  });
+  const MAX = 1280;
+  const sc = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(img.naturalWidth * sc));
+  cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  /* 预计算全图灰度（一次 getImageData，后续滑窗纯内存采样，避免几千次 drawImage） */
+  const raw = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  const GW = cv.width;
+  const gray = new Float32Array(GW * cv.height);
+  for(let i = 0, j = 0; i < gray.length; i++, j += 4)
+    gray[i] = raw[j] * 0.299 + raw[j+1] * 0.587 + raw[j+2] * 0.114;
+  /* 每块裁掉六边形边框与底部名字条：左右各 8%，上 6%，下 20% */
+  const CL = .08, CR = .08, CT = .06, CB = .18;
+  function blockAHash(bx, by, bs){
+    const x0 = bx + bs*CL, y0 = by + bs*CT, bw = bs*(1-CL-CR), bh = bs*(1-CT-CB);
+    const g = new Float32Array(256);
+    for(let ty = 0; ty < 16; ty++){
+      const sy = Math.min(cv.height-1, Math.round(y0 + ty/15*bh));
+      for(let tx = 0; tx < 16; tx++)
+        g[ty*16+tx] = gray[sy*GW + Math.min(GW-1, Math.round(x0 + tx/15*bw))];
+    }
+    const mean = g.reduce((a,b)=>a+b, 0) / 256;
+    let hex = '';
+    for(let i = 0; i < 256; i += 4){
+      let v = 0;
+      for(let j = 0; j < 4; j++) v = (v<<1) | (g[i+j] > mean ? 1 : 0);
+      hex += v.toString(16);
+    }
+    return hex;
+  }
+  function blockDHash(bx, by, bs){
+    const x0 = bx + bs*CL, y0 = by + bs*CT, bw = bs*(1-CL-CR), bh = bs*(1-CT-CB);
+    const g = new Float32Array(72);
+    for(let ty = 0; ty < 8; ty++){
+      const sy = Math.min(cv.height-1, Math.round(y0 + ty/7*bh));
+      for(let tx = 0; tx < 9; tx++)
+        g[ty*9+tx] = gray[sy*GW + Math.min(GW-1, Math.round(x0 + tx/8*bw))];
+    }
+    let hex = '';
+    for(let i = 0; i < 64; i += 4){
+      let v = 0;
+      for(let j = 0; j < 4; j++){
+        const idx = i+j, y = Math.floor(idx/8), x = idx%8;
+        v = (v<<1) | (g[y*9+x] > g[y*9+x+1] ? 1 : 0);
+      }
+      hex += v.toString(16);
+    }
+    return hex;
+  }
+  const votes = {};
+  const A_MAX = 48, D_MAX = 22;   /* 汉明距离阈值：aHash 256bit / dHash 64bit */
+  for(const s of [44, 60, 80, 104, 132, 164]){
+    const step = Math.max(8, Math.round(s/2));
+    for(let y = 0; y + s <= cv.height; y += step){
+      for(let x = 0; x + s <= cv.width; x += step){
+        const ah = blockAHash(x, y, s);
+        const dh = blockDHash(x, y, s);
+        let best = null;
+        for(const ref of lib){
+          const da = hammingHex(ah, ref.a);
+          if(da > A_MAX) continue;
+          const dd = hammingHex(dh, ref.d);
+          if(dd > D_MAX) continue;
+          const score = da/A_MAX + dd/D_MAX;
+          if(!best || score < best.score) best = { n: ref.n, score };
+        }
+        if(best){
+          const v = votes[best.n] || (votes[best.n] = { cnt:0, best: 9 });
+          v.cnt++; if(best.score < v.best) v.best = best.score;
+        }
+      }
+    }
+  }
+  const names = Object.entries(votes)
+    .filter(([,v]) => v.cnt >= 2 && v.best < 1.0)
+    .sort((a,b) => b[1].cnt - a[1].cnt)
+    .slice(0, 8).map(([n]) => n);
+  return { names, votes };
+}
+
 async function recognizeSnap(file){
   if(snapBusy || !file) return;
   snapBusy = true;
@@ -1982,6 +2098,21 @@ async function recognizeSnap(file){
   toast(TT('snap_reading'), TT('snap_reading_sub'));
   try{
     const dataURL = await snapFileToDataURL(file);
+    let added = [], missed = [];
+    /* 第一路：本地感知哈希（免登录、不花钱）；命中≥2 个才直接采信 */
+    let local = null;
+    try{ local = await localRecognize(file); }catch(e){ console.warn('local recog fail', e); }
+    if(local && local.names.length >= 2){
+      local.names.forEach(nm=>{
+        const p = poolMap.get(nm);
+        if(p && !hand.has(p.key)){ hand.add(p.key); added.push(p.n); }
+        else if(p) added.push(p.n);   /* 已在手牌也计入提示 */
+      });
+      if(added.length){ renderHand(); renderPool(); renderAdvice(); }
+      toast(TT('snap_done') + '（本地识别）', added.slice(0,8).join('、') || '这些已在手牌里');
+      return;
+    }
+    /* 第二路：云端多模态 LLM 兜底（原逻辑） */
     if(!(window.Auth && Auth.cloudReady)) throw new Error(TT('snap_needlogin'));
     const cloud = await Auth.cloudReady();
     const names = POOL.map(p=>p.n).join('、');
@@ -2010,7 +2141,6 @@ async function recognizeSnap(file){
     if(!m) throw new Error(TT('snap_nofind'));
     let arr;
     try { arr = JSON.parse(m[0]); } catch(e){ throw new Error(TT('snap_nofind')); }
-    const added = [], missed = [];
     (Array.isArray(arr) ? arr : []).forEach(n=>{
       if(typeof n !== 'string' || !n.trim()) return;
       const nm = n.trim();
@@ -2033,7 +2163,8 @@ async function recognizeSnap(file){
 $('snapGal').addEventListener('change', e=> recognizeSnap(e.target.files && e.target.files[0]));
 $('snapCam').addEventListener('change', e=> recognizeSnap(e.target.files && e.target.files[0]));
 
-function renderPool(){
+/* 英雄池：DOM 只构建一次（性能优化），后续只更新选中态 */
+function initPool(){
   const groups = [1,2,3,4,5].map(c=>({c, items:POOL.filter(p=>p.c===c)})).filter(g=>g.items.length);
   $('poolBox').innerHTML = groups.map(g=>`
     <div class="poolgroup">
@@ -2045,12 +2176,10 @@ function renderPool(){
         </div>`).join('')}
       </div>
     </div>`).join('');
+}
+function renderPool(){
   $('poolBox').querySelectorAll('.pchip').forEach(el=>{
-    el.addEventListener('click', ()=>{
-      const k = el.dataset.k;
-      hand.has(k) ? hand.delete(k) : hand.add(k);
-      renderHand(); renderPool(); renderAdvice();
-    });
+    el.classList.toggle('picked', hand.has(el.dataset.k));
   });
 }
 
@@ -2387,7 +2516,8 @@ $('statBody').addEventListener('click', e=>{
 });
 renderRankBar(); syncStatsView(); renderStatTable(); renderRegTabs(); renderRegList();
 
-function renderSelector(){
+/* 阵容选择卡：DOM 只构建一次（性能优化，选人时只切 class） */
+function initSelector(){
   $('selector').innerHTML = COMPS.map((c,i)=>{    const main = c.units.find(u=>u.carry) || c.units[0];
     return `<div class="selcard ${i===cur?'on':''}" data-i="${i}">
       <span class="bd ${c.tier}">${c.tier}</span>
@@ -2396,13 +2526,10 @@ function renderSelector(){
       <div class="mt">${c.avg ? c.avg.toFixed(2)+' 名' : c.style}</div>
     </div>`;
   }).join('');
+}
+function renderSelector(){
   $('selector').querySelectorAll('.selcard').forEach(el=>{
-    el.addEventListener('click', ()=>{
-      cur = +el.dataset.i;
-      if(!missed[COMPS[cur].id]) missed[COMPS[cur].id] = new Set();
-      lastAction = null;
-      renderSelector(); renderAll();
-    });
+    el.classList.toggle('on', +el.dataset.i === cur);
   });
 }
 
@@ -2452,31 +2579,6 @@ function renderBoard(){
   $('board').innerHTML = sumHTML + `
     <div class="zone front"><span class="zlabel">前排</span>${front.map(slot).join('')}</div>
     <div class="zone back"><span class="zlabel">后排</span>${back.map(slot).join('')}</div>`;
-
-  $('board').querySelectorAll('.slot').forEach(el=>{
-    el.addEventListener('click', ()=> toggleMiss(+el.dataset.i, el));
-  });
-  /* 点星星：一颗一颗往上加（0→1→2→3→回到 0），别冒泡触发「标记缺牌」 */
-  $('board').querySelectorAll('.stars').forEach(box=>{
-    box.addEventListener('click', (ev)=>{
-      ev.stopPropagation();
-      const i = +box.dataset.i;
-      const u = c.units[i];
-      const nowS = starOf(c, i);
-      const next = nowS >= 3 ? 0 : nowS + 1;
-      setStar(c, i, next);
-      lastAction = { compId:c.id, unitIdx:i, removed:next > 0, diff:[], star:next };
-      renderAll();
-      const tgt = targetStar(u);
-      if(next === 0){
-        toast(`「${u.n}」清零`, `这颗的目标是 ${'★'.repeat(tgt)}，重新往上点就行`);
-      } else if(next >= tgt){
-        toast(`「${u.n}」${'★'.repeat(next)} 已达标`, tgt < next ? '超出目标，不用再追了' : '这个位置可以不用再找了');
-      } else {
-        toast(`「${u.n}」标成 ${'★'.repeat(next)}`, `还差 ${CARD_COUNT[tgt] - CARD_COUNT[next]} 张升到 ${'★'.repeat(tgt)}`);
-      }
-    });
-  });
 }
 
 /* 计算点掉某个棋子前后的羁绊差 */
@@ -2850,7 +2952,11 @@ document.querySelectorAll('.tabs button').forEach(b=>{
     let i = ORDER.indexOf(onBtn && onBtn.dataset.tab);
     if (i < 0) i = 0;
     const ni = dx < 0 ? i + 1 : i - 1;      /* 左滑 → 下一屏，右滑 → 上一屏 */
-    if (ni < 0 || ni >= ORDER.length) return;
+    if (ni < 0 || ni >= ORDER.length) {
+      /* 已经在最边缘还继续往外滑 = 手机 App 的退出手势：返回主页 */
+      if (dx > 0 || dx < 0) location.href = './index.html';
+      return;
+    }
     segTab(ORDER[ni]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, {passive:true});
@@ -2860,8 +2966,54 @@ document.querySelectorAll('.tabs button').forEach(b=>{
 /* ============================================================
    初始化
    ============================================================ */
-renderHand(); renderPool(); renderAdvice();
-renderSelector(); renderAll();
+initSelector(); initPool(); renderHand(); renderAdvice();
+renderAll();
+
+/* ===== 事件委托：绑一次，渲染不再重绑（性能优化） ===== */
+$('selector').addEventListener('click', e=>{
+  const el = e.target.closest('.selcard'); if(!el) return;
+  cur = +el.dataset.i;
+  if(!missed[COMPS[cur].id]) missed[COMPS[cur].id] = new Set();
+  lastAction = null;
+  renderSelector(); renderAll();
+});
+$('poolBox').addEventListener('click', e=>{
+  const el = e.target.closest('.pchip'); if(!el) return;
+  const k = el.dataset.k;
+  hand.has(k) ? hand.delete(k) : hand.add(k);
+  renderHand(); renderPool(); renderAdvice();
+});
+$('handBox').addEventListener('click', e=>{
+  const el = e.target.closest('.hchip'); if(!el) return;
+  hand.delete(el.dataset.k);
+  renderHand(); renderPool(); renderAdvice();
+});
+$('board').addEventListener('click', e=>{
+  const starBox = e.target.closest('.stars');
+  if (starBox){
+    e.stopPropagation();
+    const c = COMPS[cur]; if(!c) return;
+    const i = +starBox.dataset.i;
+    if (i < 0 || i >= c.units.length) return;
+    const u = c.units[i];
+    const nowS = starOf(c, i);
+    const next = nowS >= 3 ? 0 : nowS + 1;
+    setStar(c, i, next);
+    lastAction = { compId:c.id, unitIdx:i, removed:next > 0, diff:[], star:next };
+    renderAll();
+    const tgt = targetStar(u);
+    if(next === 0){
+      toast(`「${u.n}」清零`, `这颗的目标是 ${'★'.repeat(tgt)}，重新往上点就行`);
+    } else if(next >= tgt){
+      toast(`「${u.n}」${'★'.repeat(next)} 已达标`, tgt < next ? '超出目标，不用再追了' : '这个位置可以不用再找了');
+    } else {
+      toast(`「${u.n}」标成 ${'★'.repeat(next)}`, `还差 ${CARD_COUNT[tgt] - CARD_COUNT[next]} 张升到 ${'★'.repeat(tgt)}`);
+    }
+    return;
+  }
+  const slot = e.target.closest('.slot');
+  if (slot) toggleMiss(+slot.dataset.i, slot);
+});
 
 $('resetBtn').addEventListener('click', ()=>{
   missed[COMPS[cur].id] = new Set();

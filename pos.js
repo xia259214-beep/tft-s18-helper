@@ -594,6 +594,7 @@ function hexBoardHTML(arr, dimNames, backRow, comp){
 
   let out = '';
   for (let r = 0; r < HEX_ROWS; r++) {
+    if (r === 2) out += '<div class="hexsep" title="分隔线：上两排=前排贴对手 · 下两排=你的后排"></div>';
     const rowHasItems = grid[r].some(cell => cell && itemMap[cell.n]);
     const cells = grid[r].map(cell => hexCellHTML(cell ? cell.n : null, cell && cell.dim, cell && itemMap[cell.n])).join('');
     out += `<div class="hxr${r % 2 ? ' odd' : ''}${r === 2 ? ' mid' : ''}${rowHasItems ? ' hasitems' : ''}">${cells}</div>`;
@@ -645,10 +646,12 @@ const css = `
 .hexmini{display:inline-block; padding:9px 11px 11px; border-radius:12px;
   background:radial-gradient(120% 80% at 50% 0%, rgba(90,169,255,.09), transparent 72%), rgba(255,255,255,.018);
   border:1px solid rgba(255,255,255,.07);
-  --hw:52px; --hh:60px; --hgap:3px; --hrow:4px; --hmid:16px}
+  --hw:60px; --hh:69px; --hgap:4px; --hrow:5px; --hmid:10px}
 .hxr{display:flex; gap:var(--hgap)}
 .hxr + .hxr{margin-top:var(--hrow)}
-.hxr.mid{margin-top:var(--hmid)}   /* 前两排贴一块、后两排贴一块，中间留一道缝 */
+.hxr.mid{margin-top:var(--hmid)}   /* 前两排贴一块、后两排贴一块，中间隔一条分隔线 */
+.hexsep{height:1px; margin:8px 0 12px;
+  background:linear-gradient(to right, transparent 4%, rgba(232,176,75,.55) 50%, transparent 96%)}
 .hxr.hasitems{margin-bottom:15px}   /* 这排挂了装备小图标，给下一排让位 */
 .hxr.odd{padding-left:calc((var(--hw) + var(--hgap)) / 2)}
 .hxc{position:relative; flex:0 0 auto; display:block; width:var(--hw); height:var(--hh);
@@ -690,7 +693,7 @@ const css = `
 @media (max-width:520px){
   .posfigs{gap:12px}
   /* 一行 7 格必须正好放下：视口 - 页面留白 - 卡片内边距 */
-  .hexmini{--hw:min(calc((100vw - 116px) / 7 - 3px), 48px); --hh:calc(var(--hw) * 1.15); --hgap:2.5px; --hrow:3px; padding:7px 9px 9px}
+  .hexmini{--hw:min(calc((100vw - 88px) / 7 - 2px), 54px); --hh:calc(var(--hw) * 1.15); --hgap:2.5px; --hrow:3px; padding:7px 9px 9px}
   .hxc-in i{font-size:8.5px; padding-top:7px}
   .hxit{width:14px; height:14px}
   .plv-units{max-width:100%}

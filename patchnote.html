@@ -148,11 +148,34 @@
   <div class="secdesc">按强度档位与铂金+平均名次排序。每套阵容：完整棋子构成 + 铂金+/翡翠+/钻石+/大师+/宗师+ 五个分段的平均名次、前四率、吃鸡率、使用率。数据源 tactics.tools（铂金以下分段无公开统计）。</div>
   <div id="metaList"></div>
 
+  <h2 class="sec">玩家留言板</h2>
+  <div class="secdesc">聊打法、晒战绩、发截图都行。需要登录后使用；图片最多 4 张，会自动压缩。</div>
+  <div id="cbRoot">
+    <div id="cbStatus"></div>
+    <div class="cbbar">
+      <button id="cbTabNew" class="on">最新</button>
+      <button id="cbTabHot">最热</button>
+      <span class="cbcount" id="cbCount"></span>
+    </div>
+    <div class="cbcomposer">
+      <textarea id="cbInput" maxlength="500" placeholder="说点什么…（500 字内）"></textarea>
+      <div id="cbPick"></div>
+      <div class="cbtools">
+        <span id="cbReplyTag">回复中 ×</span>
+        <button id="cbImgBtn">📷 添加图片</button>
+        <button id="cbSend">发布</button>
+      </div>
+      <input type="file" id="cbFile" accept="image/*" multiple style="display:none">
+    </div>
+    <div id="cbList" style="margin-top:12px"></div>
+  </div>
+
   <div class="note">数值以游戏内实际为准 · 版本更替后由助手重新校准发布</div>
 </div>
 
 <script src="pos.js"></script>
 <script src="stats.js"></script>
+<script src="comments.js"></script>
 <script src="patch.js"></script>
 <script>
 (function(){
@@ -294,5 +317,6 @@
 </script>
 <script src="auth.js"></script>
 <script src="install.js"></script>
+<div id="cbToast"></div>
 </body>
 </html>
