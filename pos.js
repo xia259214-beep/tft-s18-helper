@@ -596,7 +596,7 @@ function hexBoardHTML(arr, dimNames, backRow, comp){
   for (let r = 0; r < HEX_ROWS; r++) {
     const rowHasItems = grid[r].some(cell => cell && itemMap[cell.n]);
     const cells = grid[r].map(cell => hexCellHTML(cell ? cell.n : null, cell && cell.dim, cell && itemMap[cell.n])).join('');
-    out += `<div class="hxr${r % 2 ? ' odd' : ''}${rowHasItems ? ' hasitems' : ''}">${cells}</div>`;
+    out += `<div class="hxr${r % 2 ? ' odd' : ''}${r === 2 ? ' mid' : ''}${rowHasItems ? ' hasitems' : ''}">${cells}</div>`;
   }
   return `<div class="hexmini">${out}</div>`;
 }
@@ -645,9 +645,10 @@ const css = `
 .hexmini{display:inline-block; padding:9px 11px 11px; border-radius:12px;
   background:radial-gradient(120% 80% at 50% 0%, rgba(90,169,255,.09), transparent 72%), rgba(255,255,255,.018);
   border:1px solid rgba(255,255,255,.07);
-  --hw:40px; --hh:46px; --hgap:3px; --hrow:4px}
+  --hw:52px; --hh:60px; --hgap:3px; --hrow:4px; --hmid:16px}
 .hxr{display:flex; gap:var(--hgap)}
 .hxr + .hxr{margin-top:var(--hrow)}
+.hxr.mid{margin-top:var(--hmid)}   /* 前两排贴一块、后两排贴一块，中间留一道缝 */
 .hxr.hasitems{margin-bottom:15px}   /* 这排挂了装备小图标，给下一排让位 */
 .hxr.odd{padding-left:calc((var(--hw) + var(--hgap)) / 2)}
 .hxc{position:relative; flex:0 0 auto; display:block; width:var(--hw); height:var(--hh);
@@ -657,8 +658,8 @@ const css = `
   clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); background:#0d1422}
 .hxc-in img{width:100%; height:100%; object-fit:cover; display:block}
 .hxc-in b{font-size:12px; color:#cbd6e6; font-weight:600}
-.hxc-in i{position:absolute; left:0; right:0; bottom:0; padding:8px 2px 2px; font-style:normal;
-  font-size:8px; line-height:1.15; text-align:center; color:#e2e9f5;
+.hxc-in i{position:absolute; left:0; right:0; bottom:0; padding:9px 2px 3px; font-style:normal;
+  font-size:9.5px; line-height:1.15; text-align:center; color:#e2e9f5;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   background:linear-gradient(to top, rgba(5,9,16,.95) 58%, rgba(5,9,16,0))}
 .hxc.dim{opacity:.4}
@@ -669,7 +670,7 @@ const css = `
 .hxcell{position:relative; flex:0 0 auto; width:var(--hw); height:var(--hh)}
 .hxcell .hxc{position:absolute; inset:0; width:100%; height:100%}
 .hxits{position:absolute; left:50%; bottom:-11px; transform:translateX(-50%); display:flex; gap:2px; z-index:3}
-.hxit{width:13px; height:13px; border-radius:3px; overflow:hidden; background:#0a0f18;
+.hxit{width:16px; height:16px; border-radius:4px; overflow:hidden; background:#0a0f18;
   border:1px solid rgba(255,255,255,.45); box-shadow:0 1px 3px rgba(0,0,0,.65); display:block}
 .hxit img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
 .poslv{margin-top:16px}
@@ -688,8 +689,10 @@ const css = `
 .posmeta b{color:#e8b04b; margin:0 6px 0 2px}
 @media (max-width:520px){
   .posfigs{gap:12px}
-  .hexmini{--hw:36px; --hh:42px; --hgap:2.5px; --hrow:3px; padding:7px 9px 9px}
-  .hxc-in i{font-size:7px; padding-top:6px}
+  /* 一行 7 格必须正好放下：视口 - 页面留白 - 卡片内边距 */
+  .hexmini{--hw:min(calc((100vw - 116px) / 7 - 3px), 48px); --hh:calc(var(--hw) * 1.15); --hgap:2.5px; --hrow:3px; padding:7px 9px 9px}
+  .hxc-in i{font-size:8.5px; padding-top:7px}
+  .hxit{width:14px; height:14px}
   .plv-units{max-width:100%}
   .plv-note{min-width:100%; padding-left:40px}
 }`;

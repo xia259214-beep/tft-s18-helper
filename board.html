@@ -37,9 +37,13 @@
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
-    background:radial-gradient(1000px 480px at 78% -6%, #17253c 0%, #080b12 60%);
-    color:var(--txt); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    background:
+      radial-gradient(1000px 480px at 82% -8%, rgba(90,169,255,.07), transparent 60%),
+      radial-gradient(800px 420px at 0% 0%, rgba(245,185,66,.045), transparent 55%),
+      #080b12;
+    color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     min-height:100vh; padding:18px 16px 60px; font-size:13.5px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:1280px; margin:0 auto;}
   header{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
@@ -196,11 +200,9 @@
     background:radial-gradient(circle at 50% 0%, rgba(90,169,255,.07), transparent 62%), linear-gradient(180deg, #0d1524, #0a1018);
     border:1px solid var(--line); border-radius:14px; padding:22px 16px 16px; position:relative;
   }
-  /* 完整棋盘：固定 7 列蜂窝，空位画灰格；前后排错半格（像游戏内棋盘） */
-  #board{--sw:72px;}
+  /* 棋盘排布：同排格子紧挨，前后排之间留一道缝 */
   .zone{display:flex; justify-content:center; gap:2px; flex-wrap:wrap;}
-  .zone.front{margin-bottom:8px; position:relative; transform:translateX(calc(var(--sw) * -0.25));}
-  .zone.back{transform:translateX(calc(var(--sw) * 0.25));}
+  .zone.front{margin-bottom:8px; position:relative;}
   .zone.front::after{
     content:''; position:absolute; left:8%; right:8%; bottom:-8px; height:1px;
     background:linear-gradient(90deg, transparent, rgba(245,185,66,.22), transparent);
@@ -218,17 +220,10 @@
   .boardsum .hint{color:#5a6578;}
   @media (max-width:520px){ .boardsum .hint{display:none;} }
 
-  .slot{width:var(--sw,72px); text-align:center; position:relative; transition:.18s; cursor:pointer; --hex:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
+  .slot{width:72px; text-align:center; position:relative; transition:.18s; cursor:pointer; --hex:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
   .slot:hover{transform:translateY(-3px);}
-  .slot:hover::after{content:'点我标记缺牌'; position:absolute; bottom:-19px; left:50%; transform:translateX(-50%);
-    font-size:9px; color:var(--faint); white-space:nowrap; z-index:5;}
-  /* 空位灰格：不占交互，只是把棋盘填完整 */
-  .slot.empty{pointer-events:none;}
-  .slot.empty .avwrap{background:linear-gradient(180deg,#1a2331,#121926); filter:none;}
-  .slot.empty .hexin{background:#0d1420;}
-  .slot.empty .hexin::after{content:''; position:absolute; inset:0; margin:auto; width:8px; height:8px; border-radius:50%; background:#223049;}
   /* 六边形棋子：外层 hex 当费用色描边，内层 hex 装头像（借鉴 tactics.tools / 游戏内质感） */
-  .avwrap{position:relative; width:calc(var(--sw,72px) - 2px); height:calc((var(--sw,72px) - 2px) * 1.13); margin:0 auto; clip-path:var(--hex);
+  .avwrap{position:relative; width:70px; height:79px; margin:0 auto; clip-path:var(--hex);
     background:var(--cc, #3a4460);
     background:linear-gradient(180deg, var(--cc, #3a4460), color-mix(in srgb, var(--cc, #3a4460) 55%, #000) );
     filter:drop-shadow(0 4px 7px rgba(0,0,0,.5));}
@@ -252,8 +247,6 @@
   .slot[data-cost="4"] .costtag{border-color:var(--c4); color:var(--c4);}
   .slot[data-cost="5"] .costtag{border-color:var(--c5); color:var(--c5);}
   @media (max-width:620px){
-    /* 一行 7 格必须正好放下（实测容器约 100vw-72px） */
-    #board{--sw:min(calc((100vw - 72px) / 7 - 2px), 58px);}
     .it{width:15px; height:15px; font-size:8.5px;}
     .stars i{font-size:11px;}
     .uname{font-size:10px;}
@@ -274,9 +267,7 @@
   .stars i.on{color:#ffd76a; text-shadow:0 0 7px rgba(255,205,70,.8);}
   .stars i:active{transform:scale(1.25);}
   .needtag{font-size:9.5px; color:#d68f2a; margin-top:1px; line-height:1.2; letter-spacing:.2px;}
-  /* 版本增强/削弱角标（patch.js 提供 .pbadge 样式；这里补容器定位） */
   .savatar,.hcard{position:relative;}
-  .slot .pbadge{top:0px; right:-3px;}
   .slot.ok3 .avwrap{--cc:#ffd76a; filter:drop-shadow(0 0 12px rgba(255,205,70,.7)) drop-shadow(0 4px 7px rgba(0,0,0,.5));}
 
   .it{
@@ -535,8 +526,7 @@
           <tbody id="statBody"></tbody>
         </table>
       </div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（大师+/钻石+/翡翠+/铂金+），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-12，Patch 18.6）；未匹配到的阵容显示 — 或回落 tftcodex 数据。</div>
-      <div style="font-size:11.5px; margin-top:6px" id="patchSum"></div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（大师+/钻石+/翡翠+/铂金+），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-12，Patch 18.6）；未匹配到的阵容显示 — 或回落 tftcodex 数据。版本改动详情见「棋子更新」页。</div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -2191,8 +2181,6 @@ function renderRankBar(){
   if (!S || !$('rankBar')) return;
   $('rankBar').innerHTML = S.ranks.map(r =>
     `<button data-r="${r.k}" class="${r.k===statRank?'on':''}">${r.name}</button>`).join('');
-  const ps = document.getElementById('patchSum');
-  if (ps && window.TFT_PATCH) ps.innerHTML = TFT_PATCH.summaryHTML();
 }
 
 function renderStatTable(){
@@ -2201,14 +2189,11 @@ function renderStatTable(){
   const rows = COMPS.map((c,i)=>{
     const g = statGroup(c.id);
     const d = g ? (g.s[statRank] || null) : null;
-    const pc = (window.TFT_PATCH && TFT_PATCH.compChanges) ? TFT_PATCH.compChanges(c) : {ups:[],dns:[]};
-    const pmark = (pc.ups.length || pc.dns.length)
-      ? `<span class="pmini" title="版本增强/削弱棋子数">${pc.ups.length?`<b class="up">↑${pc.ups.length}</b>`:''}${pc.dns.length?`<b class="dn">↓${pc.dns.length}</b>`:''}</span>` : '';
-    return { c, i, g, d, pmark };
+    return { c, i, g, d };
   });
   const val = o => o.d ? o.d.place : (o.c.avg || 99);
   const order = rows.slice().sort((a,b)=>val(a)-val(b));
-  $('statBody').innerHTML = order.map(({c,i,g,d,pmark},r)=>{
+  $('statBody').innerHTML = order.map(({c,i,g,d},r)=>{
     const tier = (g && g.tier) || c.tier;
     const avg   = d ? d.place.toFixed(2) : (c.avg ? c.avg.toFixed(2) : null);
     const top4  = d ? d.top4 : c.top4;
@@ -2218,7 +2203,7 @@ function renderStatTable(){
     const wa    = g ? (((g.s.plat || g.s.emerald || {}).win) || null) : null;
     return `
     <tr data-i="${i}">
-      <td><span class="rk">${r+1}</span> ${c.name}${pmark}${thin?'<span class="thinmark" title="样本偏少">*</span>':''}</td>
+      <td><span class="rk">${r+1}</span> ${c.name}${thin?'<span class="thinmark" title="样本偏少">*</span>':''}</td>
       <td><span class="tierchip ${tier}">${tier}</span></td>
       <td class="${avg?'':'dash'}">${avg||'—'}</td>
       <td class="${top4?'':'dash'}">${top4?top4.toFixed(1)+'%':'—'}</td>
@@ -2356,7 +2341,6 @@ function renderBoard(){
         <div class="hexin">${imgHTML(u)}</div>
         <span class="costtag">${u.c}</span>
       </div>
-      ${TFT_PATCH.badge(u.n)}
       <div class="stars" data-i="${i}">${starHTML}</div>
       <div class="uname" data-hero="${u.n}" style="cursor:pointer" title="${u.n}｜点开看羁绊和装备">${u.n}</div>
       <div class="items">${items}</div>
@@ -2364,39 +2348,18 @@ function renderBoard(){
     </div>`;
   };
 
-  const gridRow = m => {
-    const n = Math.max(7, Object.keys(m).length);
-    let html = '';
-    for (let ci = 0; ci < n; ci++) {
-      const x = m[ci];
-      html += x ? slot(x)
-        : '<div class="slot empty"><div class="avwrap"><div class="hexin"></div></div></div>';
-    }
-    return html;
-  };
-  const spread = list => {
-    const m = {};
-    const start = Math.max(0, Math.floor((7 - list.length) / 2));
-    list.forEach((x, k) => { m[start + k] = x; });
-    return m;
-  };
-
   const pg = compProgress(c);
-  const pc = (window.TFT_PATCH && TFT_PATCH.compChanges) ? TFT_PATCH.compChanges(c) : {ups:[],dns:[]};
-  const patchHTML = (pc.ups.length || pc.dns.length)
-    ? `<span class="dot">·</span><span class="patchline" onclick="TFT_PATCH.showComp(event,'${c.id}')" title="点开看这套阵容相关的一切版本改动">版本变动 ${pc.ups.length?`<b class="up">↑${pc.ups.length}</b>`:''}${pc.dns.length?`<b class="dn">↓${pc.dns.length}</b>`:''} 点看</span>`
-    : '';
   const sumHTML = `<div class="boardsum">
       <span>已标 <b class="${pg.marked>=pg.total?'ok':''}">${pg.marked}/${pg.total}</b> 位</span>
       <span class="dot">·</span>
       <span>${pg.marked === 0
         ? '<span class="hint">点棋子下的 ★ 一颗一颗往上点，标你实际拿到的星级</span>'
-        : (pg.cards > 0 ? `还差 <b class="warn">${pg.cards}</b> 张牌` : '已标位置星级达标')}</span>${patchHTML}
+        : (pg.cards > 0 ? `还差 <b class="warn">${pg.cards}</b> 张牌` : '已标位置星级达标')}</span>
     </div>`;
 
   $('board').innerHTML = sumHTML + `
-    <div class="zone front"><span class="zlabel">前排</span>${gridRow(spread(front))}</div>
-    <div class="zone back"><span class="zlabel">后排</span>${gridRow(spread(back))}</div>`;
+    <div class="zone front"><span class="zlabel">前排</span>${front.map(slot).join('')}</div>
+    <div class="zone back"><span class="zlabel">后排</span>${back.map(slot).join('')}</div>`;
 
   $('board').querySelectorAll('.slot').forEach(el=>{
     el.addEventListener('click', ()=> toggleMiss(+el.dataset.i, el));
@@ -2697,7 +2660,7 @@ function renderStages(){
   const row = s => {
     const avs = s.list.map(u=>`
       <div class="savatar" data-hero="${u.n}" title="${u.n}｜${COST_NAME[u.c]}｜${u.r}">
-        ${imgHTML(u)}${TFT_PATCH.badge(u.n)}
+        ${imgHTML(u)}
         <div class="sn">${u.n}</div>
       </div>`).join('');
     const eqName = its[s.eq];
@@ -2775,14 +2738,6 @@ document.querySelectorAll('.tabs button').forEach(b=>{
    ============================================================ */
 renderHand(); renderPool(); renderAdvice();
 renderSelector(); renderAll();
-
-/* 首次见到增削角标的一次性提示：绿↑=增强 红↓=削弱，点角标看数值 */
-try {
-  if (!localStorage.getItem('tft_patch_hint')) {
-    localStorage.setItem('tft_patch_hint', '1');
-    setTimeout(()=>toast('棋子角标：绿↑=增强 红↓=削弱', '点一下角标，看具体改了什么数值'), 1600);
-  }
-} catch(e){}
 
 $('resetBtn').addEventListener('click', ()=>{
   missed[COMPS[cur].id] = new Set();
@@ -3035,7 +2990,7 @@ function renderHeroes(){
       <div class="gl"><i style="background:${COST_COLOR[c]}"></i>${COST_NAME[c]} · ${g.length} 个</div>
       <div class="herogrid">${g.map(p=>`
         <div class="hcard" data-hero="${p.n}" data-cost="${p.c}" title="${p.n}｜${[...p.traits].join('·')}">
-          ${imgHTML(p)}${TFT_PATCH.badge(p.n)}
+          ${imgHTML(p)}
           <div class="hn">${p.n}</div>
           ${p.in.length?`<div class="hin">${p.in.length} 套在用</div>`:'<div class="hin" style="color:var(--faint)">打工牌</div>'}
         </div>`).join('')}</div></div>`;
