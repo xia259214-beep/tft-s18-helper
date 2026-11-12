@@ -14,27 +14,36 @@
     oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
     publishableKey: 'wbpk_UqlwTlB9IcnTvgEVE0lAdH_VmvW6qc8a6FKk12573AgxtFzwcCa8NRE'
   };
-  const SDK_URL = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+  /* SDK 优先用本站自托管副本（国内最稳），失败再降级外部 CDN */
+  const SDK_URLS = [
+    './cloud-sdk.js',
+    'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js',
+    'https://unpkg.com/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js'
+  ];
   const TABLE = 'tft_profiles';
 
-  /* ---------- SDK 动态加载 ---------- */
+  /* ---------- SDK 动态加载（带 CDN 降级链） ---------- */
   let cloudPromise = null;
+  function injectScript(url) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('load-fail: ' + url));
+      document.head.appendChild(s);
+      setTimeout(() => { if (!window.WorkBuddyCloud) reject(new Error('timeout: ' + url)); }, 12000);
+    });
+  }
   function loadCloud() {
     if (cloudPromise) return cloudPromise;
-    cloudPromise = new Promise((resolve, reject) => {
-      if (window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud) {
-        resolve(makeCloud());
-        return;
+    cloudPromise = (async () => {
+      if (window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud) return makeCloud();
+      for (let i = 0; i < SDK_URLS.length; i++) {
+        try { await injectScript(SDK_URLS[i]); } catch (e) { continue; }
+        if (window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud) return makeCloud();
       }
-      const s = document.createElement('script');
-      s.src = SDK_URL;
-      s.onload = () => {
-        try { resolve(makeCloud()); } catch (e) { reject(e); }
-      };
-      s.onerror = () => reject(new Error('云服务脚本加载失败，请检查网络后刷新'));
-      document.head.appendChild(s);
-      setTimeout(() => { if (!window.WorkBuddyCloud) reject(new Error('云服务连接超时，请检查网络后刷新')); }, 20000);
-    });
+      throw new Error('云服务脚本加载失败，请检查网络后刷新');
+    })();
     return cloudPromise;
   }
   function makeCloud() {
