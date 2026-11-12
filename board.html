@@ -526,7 +526,7 @@
           <tbody id="statBody"></tbody>
         </table>
       </div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（大师+/钻石+/翡翠+/铂金+/宗师+，均含最强王者样本），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-12，Patch 18.6）；统计源不提供铂金以下（黄金/白银/青铜/黑铁）分段数据；未匹配到的阵容显示 — 或回落 tftcodex 数据。版本改动详情见「棋子更新」页。</div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（铂金+/翡翠+/钻石+/大师+/宗师+，由低到高，均含最强王者样本），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-12，Patch 18.6）；统计源不提供铂金以下（黄金/白银/青铜/黑铁）分段数据；未匹配到的阵容显示 — 或回落 tftcodex 数据。版本改动详情见「棋子更新」页。</div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -2153,9 +2153,9 @@ function statSegHeader(){
 }
 document.addEventListener('DOMContentLoaded', statSegHeader);
 document.addEventListener('tftlangchange', statSegHeader);
-const RANK_ORDER = ['master','dia','emerald','plat','grand'];
-let statRank = (localStorage.getItem('tft_statrank') || 'dia');
-if (!RANK_ORDER.includes(statRank)) statRank = 'dia';
+const RANK_ORDER = ['plat','emerald','dia','master','grand'];
+let statRank = (localStorage.getItem('tft_statrank') || 'plat');
+if (!RANK_ORDER.includes(statRank)) statRank = 'plat';
 let statReg = 'all';
 
 function statGroup(compId){

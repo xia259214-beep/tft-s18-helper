@@ -13,11 +13,12 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PATCH = 16220;           // 18.6
+/* 段位顺序按真实天梯升序排列：铂金+ → 翡翠+ → 钻石+ → 大师+ → 宗师+ */
 const RANKS = [
-  { code: 0, k: 'master',  name: '大师+' },
-  { code: 1, k: 'dia',     name: '钻石+' },
-  { code: 2, k: 'emerald', name: '翡翠+' },
   { code: 3, k: 'plat',    name: '铂金+' },
+  { code: 2, k: 'emerald', name: '翡翠+' },
+  { code: 1, k: 'dia',     name: '钻石+' },
+  { code: 0, k: 'master',  name: '大师+' },
   { code: 4, k: 'grand',   name: '宗师+' },
 ];
 const REGIONS = ['kr', 'euw1', 'na1', 'oc1'];
@@ -89,12 +90,14 @@ for (const r of RANKS) {
   console.log(`${d.groups.length} 组 / 总局数 ${d.count}`);
 }
 
-/* 单位集合匹配：stats 组 units(8 个中文名) vs API 各 comps 的单位集合 */
+/* 单位集合匹配：stats 组 units(8 个中文名) vs API 各 comps 的单位集合
+   评分用「交集 / 较小集合大小」（包容度），比 jaccard 宽容：API 变体常换 2-3 个挂件，
+   jaccard 会掉到 0.5 以下而误判为无此阵容 */
 function norm(units) { return units.map(u => UNIT_MAP[u] || u); }
-function jaccard(a, b) {
+function score(a, b) {
   const A = new Set(a), B = new Set(b);
   let inter = 0; for (const x of A) if (B.has(x)) inter++;
-  return inter / (A.size + B.size - inter);
+  return inter / Math.min(A.size, B.size);
 }
 /* 每个段位独立做贪心唯一匹配：组数随段位变化(26/29/31/31/26)，索引不通用 */
 function compSets(groups) {
@@ -105,11 +108,11 @@ function compSets(groups) {
   });
   return out;
 }
-function matchRank(rankKey, statsGroups) {
+function matchRank(rankKey, statsGroups, sigOf) {
   const sets = compSets(data[rankKey].groups);
   const pairs = [];
   statsGroups.forEach((g, si) => sets.forEach(e => {
-    const j = jaccard(g.units, e.set);
+    const j = score(sigOf(g), e.set);
     if (j >= 0.6) pairs.push({ si, gi: e.gi, j });
   }));
   pairs.sort((a, b) => b.j - a.j);
@@ -121,9 +124,22 @@ function matchRank(rankKey, statsGroups) {
   }
   return { res, nGroups: sets.length ? new Set(sets.map(e => e.gi)).size : 0 };
 }
+/* 两段式：先用铂金+（样本最全）锚定每套阵容；其余段位拿锚定的基准单位去对，
+   保证五档指向同一套打法，不会因 stats 里的旧 unit 清单漂移而错配 */
 const matches = {};   // matches[rankKey][statsId] = gi
+const basePlat = matchRank('plat', oldGroups, g => g.units).res;
+matches.plat = basePlat;
+const anchor = {};    // statsId -> 铂金+ 命中组里最大 comp 的单位集
+for (const g of oldGroups) {
+  const gi = basePlat[g.id]?.gi;
+  if (gi === undefined) continue;
+  const gr = data.plat.groups[gi];
+  const comps = [...(gr.full?.comps || []), ...(gr.children || []).flatMap(c => c.full?.comps || [])]
+    .slice().sort((a, b) => b.count - a.count);
+  if (comps[0]) anchor[g.id] = norm(comps[0].units);
+}
 for (const r of RANKS) {
-  const { res } = matchRank(r.k, oldGroups);
+  const res = r.k === 'plat' ? basePlat : matchRank(r.k, oldGroups, g => anchor[g.id] || g.units).res;
   matches[r.k] = res;
   const miss = oldGroups.filter(g => !(g.id in res)).map(g => g.id);
   console.log(`段位 ${r.name}: 匹配 ${Object.keys(res).length}/${oldGroups.length}${miss.length ? '  缺失: ' + miss.join(',') : ''}`);
@@ -131,7 +147,7 @@ for (const r of RANKS) {
 /* 用铂金+ 主匹配做诊断输出 */
 for (const g of oldGroups) {
   const m = matches.plat[g.id];
-  console.log(`${g.id.padEnd(28)} -> plat group#${m ? m.gi : '—'}  jaccard=${m ? m.j.toFixed(2) : 'x'}`);
+  console.log(`${g.id.padEnd(28)} -> plat group#${m ? m.gi : '—'}  score=${m ? m.j.toFixed(2) : 'x'}`);
 }
 
 /* 组装新 stats.js */
@@ -178,7 +194,7 @@ fs.writeFileSync(path.join(ROOT, 'stats.js'),
   `   来源 tactics.tools team-compositions API · 版本 18.6 · ${updated}\n` +
   `   重新生成: node tools/genstats.mjs\n` +
   `   s[段位] = {play 使用率% / place 平均名次 / top4 前四率% / win 吃鸡率% / games 样本 / reg 分服[kr,euw1,na1,oc1]=[使用率,平均名次]}\n` +
-  `   段位: 大师+/钻石+/翡翠+/铂金+/宗师+（及以上口径，源站无铂金以下数据）\n` +
+  `   段位: 铂金+/翡翠+/钻石+/大师+/宗师+（由低到高，均为及以上口径，源站无铂金以下数据）\n` +
   `   ============================================================ */\n` +
   `window.TFT_STATS = ` + JSON.stringify(doc) + `;\n`);
 console.log(`\n✅ stats.js 已生成: ${outGroups.length} 组 × ${Object.keys(RANKS).length} 段位, 更新日期 ${updated}`);

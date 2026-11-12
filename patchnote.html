@@ -145,7 +145,7 @@
   <div id="itemCards"></div>
 
   <h2 class="sec">阵容理解 · 全球服 Meta 详单</h2>
-  <div class="secdesc">按强度档位与铂金+平均名次排序。每套阵容：完整棋子构成 + 大师+/钻石+/翡翠+/铂金+/宗师+ 五个分段的平均名次、前四率、吃鸡率、使用率。数据源 tactics.tools（铂金以下分段无公开统计）。</div>
+  <div class="secdesc">按强度档位与铂金+平均名次排序。每套阵容：完整棋子构成 + 铂金+/翡翠+/钻石+/大师+/宗师+ 五个分段的平均名次、前四率、吃鸡率、使用率。数据源 tactics.tools（铂金以下分段无公开统计）。</div>
   <div id="metaList"></div>
 
   <div class="note">数值以游戏内实际为准 · 版本更替后由助手重新校准发布</div>
@@ -157,7 +157,7 @@
 <script>
 (function(){
   const P = window.TFT_PATCH, S = window.TFT_STATS, ICON = window.TFT_POS.POS_ICON;
-  const RANKS = [['master','大师+'],['dia','钻石+'],['emerald','翡翠+'],['plat','铂金+'],['grand','宗师+']];
+  const RANKS = [['plat','铂金+'],['emerald','翡翠+'],['dia','钻石+'],['master','大师+'],['grand','宗师+']];
   const TIER_ORDER = {S:0, A:1, B:2, C:3};
   const esc = s => String(s).replace(/</g,'&lt;');
   const icon = n => ICON[n]
