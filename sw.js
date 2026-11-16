@@ -1,5 +1,5 @@
 /* 云顶助手 离线缓存：静态资源网络优先、缓存兜底；云端接口与英雄头像 CDN 一律不拦 */
-const CACHE = 'tft-helper-v40';
+const CACHE = 'tft-helper-v41';
 const ASSETS = [
   './', './index.html', './board.html', './patchnote.html', './install.html',
   './nav.js', './auth.js', './cloud-sdk.js', './install.js', './stats.js', './leaderboard.js', './hashlib.js', './comments.js', './compscloud.js', './pos.js', './patch.js', './i18n.js', './app-manifest.json', './app-icon-192.png', './app-icon-512.png', './apple-touch-icon.png', './apple-touch-icon-180.png'
