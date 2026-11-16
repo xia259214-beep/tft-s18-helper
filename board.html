@@ -361,10 +361,44 @@
   .panel-block:last-child{margin-bottom:0;}
   .carrybox{display:flex; gap:11px; align-items:center; background:var(--panel2); border-radius:10px; padding:10px 12px; border:1px solid rgba(245,185,66,.22);}
   .carrybox img, .carrybox .ph{width:46px; height:46px; border-radius:50%; border:2px solid var(--gold); object-fit:cover; flex-shrink:0;}
+  .carrybox .info img{width:18px; height:18px; border-radius:4px; border:1px solid rgba(255,255,255,.45); box-shadow:0 1px 3px rgba(0,0,0,.65);}
   .carrybox .ph{display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; background:var(--panel3);}
   .carrybox .info{flex:1; min-width:0;}
   .carrybox .info b{font-size:13.5px; color:var(--gold); display:block;}
   .carrybox .info span{font-size:11px; color:var(--faint);}
+
+  /* ---- 主C / 副C / 主T / 副T 角色卡 ---- */
+  .roleline{display:flex; align-items:center; gap:8px; background:var(--panel2); border-radius:9px;
+    padding:6px 9px; margin-top:7px; border:1px solid rgba(255,255,255,.07); border-left:3px solid var(--rl,#4b86d6);}
+  .roleline .rtag{flex:0 0 auto; font-size:10px; font-weight:700; letter-spacing:.5px; padding:2px 6px;
+    border-radius:5px; color:#fff; background:var(--rl,#4b86d6); line-height:1.3;}
+  .roleline .rface{flex:0 0 auto; width:30px; height:30px; border-radius:50%; overflow:hidden; border:1.5px solid var(--rl,#4b86d6);}
+  .roleline .rface img{width:100%; height:100%; object-fit:cover; display:block;}
+  .roleline .rname{font-size:12px; color:#e2e9f5; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .roleline .rcost{font-size:10px; color:var(--faint); flex:0 0 auto;}
+  .roleline .rits{display:flex; gap:2px; margin-left:auto;}
+  .roleline .rits .it{width:15px !important; height:15px !important;}
+  .roleline.gone{opacity:.45;}
+  .roleline.gone .rname{text-decoration:line-through;}
+  .roleline.r-subC{--rl:#8b63e8;}
+  .roleline.r-mainT{--rl:#3f9ce2;}
+  .roleline.r-subT{--rl:#5c8ecf;}
+
+  /* ---- 天赋（英雄强化符文） ---- */
+  .augcard{background:var(--panel2); border-radius:9px; padding:8px 10px; margin-top:7px;
+    border:1px solid rgba(255,255,255,.07); border-left:3px solid var(--ac,#8b97ad);}
+  .augcard .augtop{display:flex; align-items:center; gap:7px;}
+  .augserv{flex:0 0 auto; font-size:10px; font-weight:700; padding:2px 6px; border-radius:5px; color:#10141d; background:var(--gold); letter-spacing:.5px;}
+  .augname{font-size:12.5px; color:#f2e8d5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .augtier{margin-left:auto; flex:0 0 auto; font-size:10px; color:var(--faint);}
+  .augdesc{margin-top:4px; font-size:11px; color:#9aa6bc; line-height:1.55;}
+  .augcard.t-sv{--ac:#8b97ad;}
+  .augcard.t-gd{--ac:#e0a01f;}
+  .augcard.t-pr{--ac:#bb72ef;}
+  .aughint{margin-top:7px; font-size:10.5px; color:var(--faint); line-height:1.5;}
+  .roleshead{display:flex; align-items:center; gap:6px; margin:10px 0 0;}
+  .roleshead i{flex:1; height:1px; background:rgba(255,255,255,.08);}
+  .roleshead span{font-size:10px; color:var(--faint); letter-spacing:1px;}
 
   .traitrow{display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:12px;}
   .traitrow .tn{width:82px; color:var(--dim); flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -525,6 +559,13 @@
         <div class="panel-block">
           <h2 data-i18n="op_carry">主 C</h2>
           <div class="carrybox" id="carryBox"></div>
+          <div class="roleshead" id="rolesHead" style="display:none"><span>其 余 核 心 与 坦 位</span><i></i></div>
+          <div id="rolesMore"></div>
+        </div>
+
+        <div class="panel-block" id="augBlock" style="display:none">
+          <h2>天赋 · 强化符文</h2>
+          <div id="augBox"></div>
         </div>
 
         <div class="panel-block">
@@ -674,6 +715,7 @@
 <div class="toast" id="toast"><span class="ic">💬</span><span id="toastTxt"></span></div>
 
 <script src="i18n.js"></script>
+<script src="augments.js"></script>
 <script src="pos.js"></script>
 <script src="stats.js"></script>
 <script src="leaderboard.js"></script>
@@ -2916,13 +2958,53 @@ function renderMiss(){
 }
 
 /* ===== 主 C / 文本 / 阵容码 ===== */
+/* 角色归类：主C(carry) / 副C / 主T / 副T —— 数据有显式标注就用，缺了按装备和费用兜底推导 */
+function pickRoles(c){
+  const us = c.units.filter(u=>!u.syn);
+  const mainC = us.find(u=>u.carry) || us.find(u=>u.r && u.r.includes('主 C')) || null;
+  let mainT = us.find(u=>u.r && u.r.startsWith('主坦')) || null;
+  let subT  = us.find(u=>u.r && u.r.startsWith('副坦')) || null;
+  let subC  = us.find(u=>u!==mainC && u.r && u.r.includes('副 C')) || null;
+  const power = (u, onlyDef) => (u.it||[]).filter(i=>!onlyDef || i.k==='def').length*10 + u.c;
+  if(!mainT || !subT){
+    const fronts = us.filter(u=>u.row===0 && u!==mainC && u!==mainT && u!==subT)
+                     .sort((a,b)=>power(b,true)-power(a,true));
+    if(!mainT) mainT = fronts.shift() || null;
+    if(!subT)  subT  = fronts.shift() || null;
+  }
+  if(!subC){
+    const backs = us.filter(u=>u.row===1 && u!==mainC)
+                    .sort((a,b)=>power(b,false)-power(a,false));
+    subC = backs[0] || null;
+  }
+  return {mainC, subC, mainT, subT};
+}
+
+function roleLine(cls, tag, u, ms){
+  if(!u) return '';
+  const gone = ms.has(COMPS[cur].units.indexOf(u));
+  const items = (u.it||[]).map(i=>`<span class="it ${i.k}" data-item="${i.n}" title="${i.n}｜点开看合成路径" style="width:15px;height:15px">${itImgHTML(i.n)}</span>`).join('');
+  return `<div class="roleline ${cls}${gone?' gone':''}" data-hero="${u.n}">
+    <span class="rtag">${tag}</span>
+    <span class="rface">${imgHTML(u)}</span>
+    <span class="rname">${u.n}${gone?' · 缺':''}</span>
+    <span class="rcost">${u.c}费</span>
+    <span class="rits">${items}</span>
+  </div>`;
+}
+
 function renderCarry(){
   const c = COMPS[cur];
-  const u = c.units.find(x=>x.carry);
-  if(!u){ $('carryBox').innerHTML = '<span style="color:var(--faint);font-size:12px">这套没有单点主 C</span>'; return; }
   const ms = missed[c.id] || new Set();
-  const idx = c.units.indexOf(u);
-  const gone = ms.has(idx);
+  const R = pickRoles(c);
+  const u = R.mainC;
+  const head = $('rolesHead'), more = $('rolesMore');
+  if(!u){
+    $('carryBox').innerHTML = '<span style="color:var(--faint);font-size:12px">这套没有单点主 C</span>';
+    head.style.display='none'; more.innerHTML='';
+    return;
+  }
+  const gone = ms.has(c.units.indexOf(u));
   const items = u.it.map(i=>`<span class="it ${i.k}" data-item="${i.n}" title="${i.n}｜点开看合成路径" style="width:18px;height:18px">${itImgHTML(i.n)}</span>`).join('');
   $('carryBox').innerHTML = `
     <div style="${gone?'filter:grayscale(1) brightness(.6)':''}">${imgHTML(u)}</div>
@@ -2931,6 +3013,35 @@ function renderCarry(){
       <span>${u.c} 费 · ${u.r}</span>
       <div style="display:flex;gap:3px;margin-top:4px">${items}</div>
     </div>`;
+  const lines =
+    roleLine('r-subC','副 C', R.subC, ms) +
+    roleLine('r-mainT','主 T', R.mainT, ms) +
+    roleLine('r-subT','副 T', R.subT, ms);
+  more.innerHTML = lines;
+  head.style.display = lines ? 'flex' : 'none';
+  renderAugs(R);
+}
+
+/* ---------- 天赋（自然之力天赋） ---------- */
+function renderAugs(R){
+  const block = $('augBlock'), box = $('augBox');
+  const c = COMPS[cur];
+  const picks = window.TFT_AUG_PICKS && TFT_AUG_PICKS[c.id];
+  if(!picks || !window.TFT_AUGS){ block.style.display='none'; return; }
+  const augs = picks.map(k => TFT_AUGS[k]).filter(Boolean);
+  if(!augs.length){ block.style.display='none'; return; }
+  block.style.display='';
+  const labels = ['主选', '次选', '次选'];
+  const cards = augs.map((a,i)=>`
+    <div class="augcard">
+      <div class="augtop">
+        <span class="augserv">${labels[i]||'备选'}</span>
+        <b class="augname">${a.n}</b>
+      </div>
+      ${a.d?`<div class="augdesc">${a.d}</div>`:''}
+    </div>`).join('');
+  box.innerHTML = cards +
+    `<div class="aughint">天赋每局随机三选一，上面是这套最值得拿的方向；同名天赋会出现银/金/彩三档，游戏内数值为准。</div>`;
 }
 
 /* ===== 阶段经济 / 装备节奏：按运营风格归档 ===== */

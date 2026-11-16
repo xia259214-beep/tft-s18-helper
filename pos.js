@@ -594,12 +594,32 @@ function hexBoardHTML(arr, dimNames, backRow, comp){
 
   let out = '';
   for (let r = 0; r < HEX_ROWS; r++) {
-    if (r === 2) out += '<div class="hexsep" title="分隔线：上两排=前排贴对手 · 下两排=你的后排"></div>';
     const rowHasItems = grid[r].some(cell => cell && itemMap[cell.n]);
     const cells = grid[r].map(cell => hexCellHTML(cell ? cell.n : null, cell && cell.dim, cell && itemMap[cell.n])).join('');
-    out += `<div class="hxr${r % 2 ? ' odd' : ''}${r === 2 ? ' mid' : ''}${rowHasItems ? ' hasitems' : ''}">${cells}</div>`;
+    out += `<div class="hxr${r % 2 ? ' odd' : ''}${rowHasItems ? ' hasitems' : ''}">${cells}</div>`;
   }
   return `<div class="hexmini">${out}</div>`;
+}
+
+/* ---------- 中期站位：优先用 pos.mid，否则从 byLevel 的 6~7 级拿牌自动推导 ---------- */
+function midArrangement(pos, comp){
+  if (pos.mid && pos.mid.length) return pos.mid;
+  const lv = (pos.byLevel || []).filter(b => b.lv <= 7).sort((a, b) => b.lv - a.lv)[0];
+  if (!lv) return null;
+  const compRow = {};
+  (comp && comp.units ? comp.units : []).forEach(u => { compRow[u.n] = u.row; });
+  const front = [], back = [];
+  lv.units.forEach(n => {
+    const r = compRow[n];
+    if (r === 0) front.push(n);
+    else if (r === 1) back.push(n);
+    else (POS_COST[n] >= 3 ? back : front).push(n);   // 打工牌按费用猜前后排
+  });
+  const place = (arr, row) => arr.map((nm, i) => {
+    const col = Math.round(3 + (i - (arr.length - 1) / 2) * 1.8);
+    return [nm, row, Math.max(0, Math.min(HEX_COLS - 1, col))];
+  });
+  return [...place(front, 0), ...place(back, 1)];
 }
 
 /* ---------- 完整面板（board / manual 共用） ---------- */
@@ -619,9 +639,11 @@ function posPanelHTML(pos, comp){
     </div>`;
   };
   const blv = (pos.byLevel || []).slice().sort((a, b) => a.lv - b.lv).map(lvRow).join('');
+  const mid = midArrangement(pos, comp);
   return `<div class="pospanel">
     <div class="posfigs">
       <div class="posfig"><div class="posfig-t">${T('pos_early')}</div>${hexBoardHTML(pos.early, null, 1)}</div>
+      ${mid ? `<div class="posfig"><div class="posfig-t">${T('pos_mid')}</div>${hexBoardHTML(mid, null, 3)}</div>` : ''}
       <div class="posfig"><div class="posfig-t">${T('pos_final')}${dim.size ? `<span class="posfig-dim">${T('pos_dim')}</span>` : ''}</div>${hexBoardHTML(pos.final, dim, 3, comp)}</div>
     </div>
     <div class="poslv">
@@ -649,9 +671,6 @@ const css = `
   --hw:60px; --hh:69px; --hgap:4px; --hrow:5px; --hmid:10px}
 .hxr{display:flex; gap:var(--hgap)}
 .hxr + .hxr{margin-top:var(--hrow)}
-.hxr.mid{margin-top:var(--hmid)}   /* 前两排贴一块、后两排贴一块，中间隔一条分隔线 */
-.hexsep{height:1px; margin:8px 0 12px;
-  background:linear-gradient(to right, transparent 4%, rgba(232,176,75,.55) 50%, transparent 96%)}
 .hxr.hasitems{margin-bottom:15px}   /* 这排挂了装备小图标，给下一排让位 */
 .hxr.odd{padding-left:calc((var(--hw) + var(--hgap)) / 2)}
 .hxc{position:relative; flex:0 0 auto; display:block; width:var(--hw); height:var(--hh);
