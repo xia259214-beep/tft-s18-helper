@@ -131,6 +131,7 @@
           watchOauthWindow(w);
           return;
         }
+        /* 弹窗被拦截 → 整页跳过去兜底，扫完会回到本页继续走回调 */
       }
       location.href = url;
     } catch (e) {
@@ -169,8 +170,13 @@
       if (q.get('provider_id') === 'custom-oauth') r = await cloud.auth.handleOAuthCallback();
       else r = await cloud.auth.handleWechatWebCallback();
     } catch (e) { r = null; }
-    /* 清掉地址栏里的回调参数，刷新后不会重复处理 */
-    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    /* 清掉地址栏里的回调参数，刷新后不会重复处理；sharecode 必须保留，否则分享门禁会把页面拦下 */
+    try {
+      const keep = new URLSearchParams(location.search);
+      ['code', 'state', 'provider_id', 'provider'].forEach(k => keep.delete(k));
+      const qs = keep.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    } catch (e) {}
     return !!(r && r.data);
   }
 
@@ -281,12 +287,15 @@
   /* ---------- 门禁界面 ---------- */
   const CSS = `
   #authGate{position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
     background:
       radial-gradient(1100px 560px at 50% -8%, rgba(90,169,255,.10), transparent 62%),
       radial-gradient(900px 480px at 100% 100%, rgba(245,185,66,.05), transparent 55%),
       #0a0e16;
     padding:20px;}
   #authGate.hide{opacity:0; pointer-events:none; transition:opacity .35s;}
+  /* 卡片用 margin:auto：窗口够高时垂直居中，不够高时顶到起点且容器可滚动，绝不出屏 */
+  #authGate .authcard{margin:auto;}
   .authcard{width:100%; max-width:392px; background:rgba(22,28,40,.72); border:1px solid rgba(255,255,255,.10);
     border-radius:24px; padding:32px 28px 24px; box-shadow:0 32px 90px rgba(0,0,0,.55);
     backdrop-filter:blur(22px) saturate(150%); -webkit-backdrop-filter:blur(22px) saturate(150%);
@@ -344,6 +353,20 @@
     font-size:11.5px; cursor:pointer; font-family:inherit; transition:.15s;}
   #userChip button:hover{color:#ff7b72; background:rgba(255,255,255,.10);}
   @media (max-width:520px){ .authcard{padding:24px 20px 18px;} }
+  /* 小屏 / 小窗口（笔记本半屏、手机横屏）：压缩留白，保证整卡尽量一屏放下 */
+  @media (max-height:760px){
+    #authGate{padding:12px;}
+    .authcard{padding:22px 24px 16px;}
+    .authbrand{margin-bottom:14px;}
+    .authbrand h1{font-size:20px;}
+    .authtabs{margin-bottom:14px;}
+    .authfield{margin-bottom:10px;}
+    .authnote{margin-top:10px; padding-top:10px;}
+  }
+  @media (max-height:600px){
+    .authcard{padding:16px 18px 12px;}
+    .authhint, .authnote{font-size:10.5px; line-height:1.5;}
+  }
   `;
 
   function injectCss() {
@@ -394,7 +417,6 @@
         <button class="authbtn" id="authGo">登录</button>
         <div class="oauthrow">
           <button type="button" id="btnWechat">💬 <span data-i18n="a_wechat">微信一键登录</span></button>
-          <button type="button" id="btnGoogle"><b style="color:#4285F4">G</b> <span data-i18n="a_google">Google 一键登录</span></button>
         </div>
         <div class="authdiv"><span data-i18n="a_or">或用邮箱</span></div>
         <div class="autherr" id="authErr"></div>
@@ -416,7 +438,6 @@
     const err = $('authErr');
     const go = $('authGo');
     $('btnWechat').onclick = () => oauthSignIn('wechat');
-    $('btnGoogle').onclick = () => oauthSignIn('google');
 
     /* 语言切换时，门禁页上的动态文字跟着换 */
     let curLinks = [];
@@ -462,7 +483,7 @@
       $('links').innerHTML = links.map(l => `<a data-go="${l[1]}">${T(l[0])}</a>`).join('');
       $('links').querySelectorAll('a').forEach(a => { a.onclick = () => setMode(a.dataset.go); });
     }
-    setMode('reg');   // 门禁页出现 = 还没登录 = 大概率是第一次来，默认落在注册
+    setMode('login-pwd');   // 门禁默认落在「登录」：老用户直接进，新用户点一下「注册」
     $('tabs').querySelectorAll('button').forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
 
     let countdown = 0, cdTimer = null;
