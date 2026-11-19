@@ -12,7 +12,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PATCH = 16220;           // 18.6
+const PATCH = 16230;           // 18.7
 /* 段位顺序按真实天梯升序排列：铂金+ → 翡翠+ → 钻石+ → 大师+ → 宗师+ */
 const RANKS = [
   { code: 3, k: 'plat',    name: '铂金+' },
@@ -185,13 +185,13 @@ const ranksMeta = RANKS.map(r => ({
 }));
 
 const doc = {
-  patch: '18.6', src: 'tactics.tools', updated,
+  patch: '18.7', src: 'tactics.tools', updated,
   ranks: ranksMeta, regions: regionsMeta, groups: outGroups, map: oldMap,
 };
 fs.writeFileSync(path.join(ROOT, 'stats.js'),
   `/* ============================================================\n` +
   `   云顶助手 · 分服分段时间数据（自动生成，勿手改）\n` +
-  `   来源 tactics.tools team-compositions API · 版本 18.6 · ${updated}\n` +
+  `   来源 tactics.tools team-compositions API · 版本 18.7 · ${updated}\n` +
   `   重新生成: node tools/genstats.mjs\n` +
   `   s[段位] = {play 使用率% / place 平均名次 / top4 前四率% / win 吃鸡率% / games 样本 / reg 分服[kr,euw1,na1,oc1]=[使用率,平均名次]}\n` +
   `   段位: 铂金+/翡翠+/钻石+/大师+/宗师+（由低到高，均为及以上口径，源站无铂金以下数据）\n` +
