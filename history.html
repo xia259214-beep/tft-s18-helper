@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<script src="nav.js"></script>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#070a11">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的对局 · 云顶助手</title>
+<link rel="manifest" href="app-manifest.json?v=3">
+<link rel="icon" type="image/png" href="app-icon-192.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/history.css">
+</head>
+<body class="has-bnav">
+<div class="hist-wrap">
+  <header class="hist-top">
+    <a class="backbtn" href="./index.html" title="返回主页" aria-label="返回主页">←</a>
+    <div class="hist-title">
+      <h1>我的对局</h1>
+      <span>记录每一局，找出真正拖后腿的环节</span>
+    </div>
+    <button class="btn ghost hist-add" type="button" id="jumpForm">记一局</button>
+  </header>
+
+  <section class="hist-hero" id="summary"></section>
+
+  <div class="hist-layout">
+  <section class="card hist-form" id="formCard">
+    <h2>记录这局 <span class="sub">30 秒填完，复盘才有依据</span></h2>
+    <form id="mForm" autocomplete="off">
+      <label class="fld">
+        <span>玩的阵容</span>
+        <select id="mComp" required></select>
+      </label>
+
+      <div class="frow">
+        <label class="fld">
+          <span>名次</span>
+          <select id="mPlace">
+            <option value="1">1 · 吃鸡</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4 · 前四</option>
+            <option value="5" selected>5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label class="fld">
+          <span>淘汰阶段</span>
+          <select id="mStage"></select>
+        </label>
+        <label class="fld">
+          <span>剩余血量</span>
+          <input id="mHp" type="number" inputmode="numeric" min="0" max="100" placeholder="选填">
+        </label>
+      </div>
+
+      <div class="fld">
+        <span>这局主要问题（可多选）</span>
+        <div class="mistakes" id="mTags"></div>
+      </div>
+
+      <label class="fld">
+        <span>一句话复盘</span>
+        <textarea id="mNote" maxlength="300" placeholder="例：4-2 硬 D 导致经济崩，应该先上 8 再搜"></textarea>
+      </label>
+
+      <div class="factions">
+        <button class="btn primary" type="submit">保存这局</button>
+        <button class="btn ghost" type="button" id="mClear">清空全部记录</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="hist-results">
+  <section class="card">
+    <h2>分阵容表现 <span class="sub">按场次排序</span></h2>
+    <div class="hcomp" id="byComp"></div>
+  </section>
+
+  <section class="card hist-recent">
+    <h2>最近记录 <span class="sub" id="listCount"></span></h2>
+    <div id="list"></div>
+  </section>
+  </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/pages/history.js"></script>
+<script src="update.js"></script>
+</body>
+</html>

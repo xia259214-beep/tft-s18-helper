@@ -3,7 +3,10 @@
   if (!('serviceWorker' in navigator)) return;
 
   if (location.protocol === 'https:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    window.addEventListener('load', () => {
+      if (window.TFTUpdate && window.TFTUpdate.register) window.TFTUpdate.register();
+      else navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
   }
 
   // 已经是独立应用形态，不再打扰
@@ -124,7 +127,9 @@
         'background:linear-gradient(120deg,#f6d67c,#f0b544);color:#241a04;font-size:13px;font-weight:700;font-family:inherit;}',
         '#pwaInstallBar .pskip{border:0;background:transparent;color:#5c6478;font-size:17px;cursor:pointer;padding:2px 4px;font-family:inherit;}',
         '@keyframes pwaIn{from{opacity:0;transform:translate(-50%,14px);}to{opacity:1;transform:translate(-50%,0);}}',
+        '@media (max-width:899px){body.has-bnav #pwaInstallBar{bottom:calc(74px + env(safe-area-inset-bottom));}}',
         '@media (max-width:560px){#pwaInstallBar{width:calc(100% - 20px);bottom:12px;gap:9px;}',
+        'body.has-bnav #pwaInstallBar{bottom:calc(72px + env(safe-area-inset-bottom));}',
         '#pwaInstallBar .ptxt span{font-size:11px;}}'
       ].join('');
       document.head.appendChild(st);

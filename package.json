@@ -1,0 +1,13 @@
+{
+  "name": "tft-s18-helper",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "云顶助手 S18 · 纯静态 PWA",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "validate": "node tools/validate-data.mjs --strict",
+    "check:data": "node tools/validate-data.mjs --strict",
+    "update:data": "node tools/update-all.mjs"
+  }
+}

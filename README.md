@@ -43,32 +43,47 @@
 |---|---|
 | 直接使用 | 打开 <https://tft-s18-helper.app.workbuddy.host/?sharecode=WMGGSW3OBW> |
 | 装成 App | 手机浏览器打开 → 「添加到主屏幕」 |
-| 本地运行 | 双击 `index.html`，或 `python -m http.server` 后访问 |
+| 本地运行 | `node tools/serve.mjs` 后访问 <http://127.0.0.1:5173> |
 
-不需要构建、不需要依赖安装，所有页面开箱即用。
+> 新版使用 ES Modules，**不能再用 `file://` 双击打开**（浏览器会拦截模块加载）。本地调试请用上面的 Node 静态服务器，零依赖。
+
+### 数据维护
+
+```bash
+node tools/update-all.mjs          # 一键刷新统计 / 榜单 / 天赋，并校验、生成离线清单
+node tools/validate-data.mjs --strict   # 数据闸门：阵容 / 站位 / 装备 / 天赋一致性
+node tools/build-assets.mjs        # 重新生成 sw.js 缓存清单与版本号
+```
 
 ## 📁 项目结构
 
 ```
-├── index.html          # 首页：三大功能导航入口
-├── board.html          # 作战台：开局引导 + 实时棋盘（主页面）
-├── manual.html         # 作战手册：阵容 / 海克斯 / 运营决策表
-├── econ.html           # 经济规划器：利息、D 牌时机、8 回合推演
+├── index.html          # 首页：功能导航 + 留言板
+├── board.html          # 作战台：开局引导 + 实时棋盘（页面壳）
+├── history.html        # 我的对局：记录 / 汇总 / 复盘
+├── manual.html         # 作战手册：8 套精讲 + 海克斯 / 运营决策表
+├── econ.html           # 经济规划器
 ├── install.html        # PWA 安装引导页
-├── auth.js             # 分享码 / 访问授权逻辑
-├── i18n.js             # 多语言支持
-├── nav.js              # 页面导航
-├── install.js          # PWA 安装逻辑
-├── app-manifest.json   # PWA 应用清单
-└── *.png / *.ico       # 应用图标
+├── css/                # tokens / base / components + 各页面样式
+├── js/
+│   ├── core/           # 配置、分享码
+│   ├── data/           # 统一数据源（阵容 / 站位 / 单位 / 装备 / 统计 / 天赋）
+│   ├── services/       # 推荐适配、装备、海克斯、对局记录、存储
+│   ├── components/     # 底部导航等跨页组件
+│   └── pages/          # board / history 页面逻辑（ES Modules）
+├── tools/              # 数据抓取、校验、静态服务器、SW 生成
+├── auth.js … nav.js    # 账号 / 留言 / 分享码等既有基础设施
+├── sw.js               # 自动生成的离线缓存
+└── app-manifest.json   # PWA 应用清单
 ```
 
 ## 🛠 部署
 
 任意静态托管均可直接部署，无需构建：
 
-- **GitHub Pages**：本仓库已开启，推送 `main` 分支即自动更新
-- 其他平台（Vercel / Netlify / 自己的服务器）：把整个目录原样丢上去就行
+- **GitHub Pages**：推送 `main` 分支即自动更新
+- 其他平台（Vercel / Netlify / 自己的服务器）：把整个目录原样丢上去
+- 部署前建议跑一次 `node tools/validate-data.mjs --strict` 和 `node tools/build-assets.mjs`
 
 ## 📄 许可
 

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "20261127175029-10004",
+    "scope": "all",
+    "status": "success",
+    "startedAt": "2026-11-27T17:50:29.522Z",
+    "steps": [
+      {
+        "key": "stats",
+        "name": "分服分段统计",
+        "status": "success",
+        "startedAt": "2026-11-27T17:50:29.528Z",
+        "finishedAt": "2026-11-27T17:50:37.769Z",
+        "durationMs": 8241
+      },
+      {
+        "key": "leader",
+        "name": "王者榜",
+        "status": "success",
+        "startedAt": "2026-11-27T17:50:37.790Z",
+        "finishedAt": "2026-11-27T17:50:43.504Z",
+        "durationMs": 5714
+      },
+      {
+        "key": "augments",
+        "name": "天赋",
+        "status": "success",
+        "startedAt": "2026-11-27T17:50:43.504Z",
+        "finishedAt": "2026-11-27T17:50:43.892Z",
+        "durationMs": 388
+      },
+      {
+        "key": "hash",
+        "name": "阵容哈希",
+        "status": "success",
+        "startedAt": "2026-11-27T17:50:43.892Z",
+        "finishedAt": "2026-11-27T17:51:21.695Z",
+        "durationMs": 37803
+      },
+      {
+        "key": "extract",
+        "name": "抽取统一数据",
+        "status": "success",
+        "startedAt": "2026-11-27T17:51:21.695Z",
+        "finishedAt": "2026-11-27T17:51:21.834Z",
+        "durationMs": 139
+      },
+      {
+        "key": "validate",
+        "name": "数据校验",
+        "status": "success",
+        "startedAt": "2026-11-27T17:51:21.835Z",
+        "finishedAt": "2026-11-27T17:51:21.986Z",
+        "durationMs": 151
+      },
+      {
+        "key": "assets",
+        "name": "生成离线清单与发布状态",
+        "status": "success",
+        "startedAt": "2026-11-27T17:51:21.987Z",
+        "finishedAt": "2026-11-27T17:51:22.130Z",
+        "durationMs": 143
+      }
+    ],
+    "finishedAt": "2026-11-27T17:51:22.131Z"
+  },
+  {
+    "id": "20261127174816-11716",
+    "scope": "unknown",
+    "status": "failed",
+    "startedAt": "2026-11-27T17:48:16.842Z",
+    "steps": [],
+    "finishedAt": "2026-11-27T17:48:16.847Z",
+    "error": "未知 --only 目标，可用：stats、leader、augments、hash",
+    "rolledBack": true
+  }
+]

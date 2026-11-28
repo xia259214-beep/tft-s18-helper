@@ -28,6 +28,8 @@
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>云顶经济规划器</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
 <style>
   :root{
     --bg:#0b0f18; --panel:#131a28; --panel2:#1a2436; --line:rgba(255,255,255,.08);
@@ -36,23 +38,27 @@
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
-    background:radial-gradient(1200px 600px at 80% -10%, #1b2740 0%, var(--bg) 55%);
+    background:
+      linear-gradient(120deg,rgba(4,9,13,.94),rgba(6,13,17,.86) 55%,rgba(4,9,13,.94)),
+      var(--app-backdrop) center/cover no-repeat,
+      var(--bg);
     color:var(--txt); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
-    min-height:100vh; padding:24px 20px 60px; font-size:14px; line-height:1.6;
+    min-height:100vh; padding:24px 0 60px; font-size:14px; line-height:1.6;
   }
-  .wrap{max-width:1180px; margin:0 auto;}
+  .wrap{width:100%; margin:0; padding-inline:clamp(14px,2.4vw,42px);}
   header{display:flex; align-items:baseline; gap:14px; margin-bottom:22px; flex-wrap:wrap;}
-  h1{font-size:22px; font-weight:600; letter-spacing:.5px;}
+  h1{font-size:clamp(22px,1.7vw,29px); font-weight:600; letter-spacing:.5px;}
   h1 span{color:var(--gold);}
   .sub{color:var(--dim); font-size:12.5px;}
-  .grid{display:grid; grid-template-columns:340px 1fr; gap:18px; align-items:start;}
-  @media(max-width:900px){ .grid{grid-template-columns:1fr;} }
-  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px;}
+  .grid{display:grid; grid-template-columns:minmax(300px,380px) minmax(0,1fr); gap:clamp(18px,1.8vw,28px); align-items:start;}
+  .grid > *{min-width:0;}
+  @media(max-width:900px){ .grid{grid-template-columns:minmax(0,1fr);} }
+  .card{min-width:0; overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:clamp(16px,1.4vw,22px);}
   .card h2{font-size:13px; font-weight:600; color:var(--dim); letter-spacing:1.5px; margin-bottom:14px; text-transform:uppercase;}
   .field{margin-bottom:13px;}
   .field label{display:block; font-size:12.5px; color:var(--dim); margin-bottom:5px;}
   .field input, .field select{
-    width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:9px;
+    width:100%; min-height:44px; background:var(--panel2); border:1px solid var(--line); border-radius:9px;
     padding:9px 11px; color:var(--txt); font-size:14px; font-family:inherit; outline:none;
     transition:border-color .15s;
   }
@@ -89,7 +95,7 @@
   .adv.warn{border-left-color:var(--gold); background:rgba(245,185,66,.07);}
   .adv.good{border-left-color:var(--teal); background:rgba(77,212,192,.06);}
   .adv b{color:var(--txt);}
-  .adv .t{color:var(--dim); font-size:12.5px; margin-top:2px;}
+  .adv .t{max-width:90ch; color:var(--dim); font-size:12.5px; margin-top:2px;}
   details{margin-top:16px; border-top:1px solid var(--line); padding-top:12px;}
   summary{cursor:pointer; color:var(--dim); font-size:12.5px; outline:none;}
   summary:hover{color:var(--gold);}
@@ -99,9 +105,13 @@
   .param .p input{width:100%; background:transparent; border:none; color:var(--txt); font-size:13px; outline:none;
     font-family:inherit; padding:1px 0;}
   .mtop{margin-top:18px;}
-  .foot{margin-top:20px; font-size:11.5px; color:#5a6779; line-height:1.8;}
+  .foot{max-width:90ch; margin-top:20px; font-size:11.5px; color:#5a6779; line-height:1.8;}
   .badge{display:inline-block; padding:1px 7px; border-radius:5px; background:rgba(90,169,255,.14);
     color:var(--blue); font-size:11px; margin-left:6px;}
+  @media(max-width:899px){
+    summary{min-height:44px;padding-block:10px;}
+    .param .p input{min-height:44px;}
+  }
 </style>
 </head>
 <body>
@@ -450,5 +460,6 @@ document.querySelectorAll('#paramXP input').forEach(inp=>{
 calc();
 </script>
 <script src="install.js"></script>
+<script src="update.js"></script>
 </body>
 </html>

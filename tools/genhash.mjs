@@ -23,9 +23,11 @@ for (const m of gs.matchAll(/'(DA_[A-Za-z0-9_]+)'\s*:\s*'([^']+)'/g)) {
 }
 console.log('API 单位映射:', apiMap.length, '条');
 
-/* 2. 从 board.html 提取 中文名 → tileIcon URL */
-const html = fs.readFileSync(path.join(APP, 'board.html'), 'utf8');
-const iconBlock = html.match(/const TFT_ICON = \{[\s\S]*?\};/)[0];
+/* 2. 从棋盘页模块提取 中文名 → tileIcon URL */
+const boardModule = fs.readFileSync(path.join(APP, 'js', 'pages', 'board.js'), 'utf8');
+const iconMatch = boardModule.match(/const TFT_ICON = \{[\s\S]*?\};/);
+if (!iconMatch) throw new Error('未在 js/pages/board.js 找到 TFT_ICON 映射');
+const iconBlock = iconMatch[0];
 const tileMap = [];
 for (const m of iconBlock.matchAll(/'([^']+)':\s*'([^']+)'/g)) {
   tileMap.push({ n: m[1], url: m[2] });
