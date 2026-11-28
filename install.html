@@ -27,45 +27,52 @@
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>装到手机桌面 · 云顶助手</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
 <style>
   :root{
-    --bg:#0d1117; --panel:#161b27; --panel2:#1c2333; --line:#2a3247;
-    --gold:#f0b544; --dim:#9aa5bd; --txt:#e8ecf4; --grn:#4ade80;
+    /* 本地变量映射到主题 tokens（tokens.css）；森境/曜金/云白随全站切换 */
+    --panel:var(--surface-1); --panel2:var(--surface-2); --line:var(--line-2);
+    --dim:var(--text-2); --txt:var(--text-1); --grn:#4ade80;
   }
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
   body{
-    background:radial-gradient(1000px 520px at 50% -180px,#1a2236,var(--bg));
+    background:
+      linear-gradient(120deg,var(--backdrop-veil)),
+      var(--app-backdrop) center/cover no-repeat,
+      var(--bg);
     color:var(--txt);
     font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    min-height:100vh; padding:22px 16px 40px;
+    min-height:100vh; padding:22px 0 40px;
   }
-  .wrap{max-width:600px; margin:0 auto;}
+  .wrap{width:100%; margin:0; padding-inline:clamp(14px,2.4vw,42px);}
   .back{
     display:inline-flex; align-items:center; gap:6px; color:var(--dim);
-    text-decoration:none; font-size:13px; margin-bottom:16px;
+    min-height:44px; text-decoration:none; font-size:13px; margin-bottom:16px;
     border:1px solid var(--line); border-radius:999px; padding:6px 14px;
     background:rgba(255,255,255,.02);
   }
   h1{
-    font-size:23px; font-weight:800; letter-spacing:1px; line-height:1.35;
+    font-size:clamp(23px,1.8vw,30px); font-weight:800; letter-spacing:1px; line-height:1.35;
   }
   h1 span{color:var(--gold);}
-  .sub{color:var(--dim); font-size:13px; margin-top:8px; line-height:1.7;}
+  .sub{max-width:90ch; color:var(--dim); font-size:13px; margin-top:8px; line-height:1.7;}
 
   .tabs{display:flex; gap:8px; margin:20px 0 16px;}
   .tab{
-    flex:1; text-align:center; padding:10px 6px; border-radius:12px; cursor:pointer;
+    flex:1; min-height:44px; text-align:center; padding:10px 6px; border-radius:12px; cursor:pointer;
     border:1px solid var(--line); background:var(--panel); color:var(--dim);
     font-size:13.5px; font-weight:600; font-family:inherit; transition:.15s;
   }
   .tab.on{
     color:#241a04; border-color:transparent;
-    background:linear-gradient(120deg,#f6d67c,#f0b544);
-    box-shadow:0 6px 20px rgba(240,181,68,.25);
+    background:linear-gradient(120deg,var(--gold-l),var(--gold));
+    box-shadow:0 6px 20px color-mix(in srgb, var(--gold) 25%, transparent);
   }
 
   .pane{display:none;}
   .pane.on{display:block; animation:fade .22s ease;}
+  .pane > *{min-width:0;}
   @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 
   .step{
@@ -76,15 +83,15 @@
   .num{
     flex:0 0 26px; height:26px; border-radius:8px; display:flex; align-items:center;
     justify-content:center; font-size:13px; font-weight:800;
-    background:rgba(240,181,68,.14); color:var(--gold); border:1px solid rgba(240,181,68,.3);
+    background:color-mix(in srgb, var(--gold) 14%, transparent); color:var(--gold); border:1px solid color-mix(in srgb, var(--gold) 30%, transparent);
   }
   .step .txt{flex:1; min-width:0;}
   .step b{display:block; font-size:14.5px; margin-bottom:5px;}
-  .step p{color:var(--dim); font-size:12.5px; line-height:1.7;}
+  .step p{max-width:70ch; color:var(--dim); font-size:12.5px; line-height:1.7;}
   .k{
     display:inline-block; padding:1px 7px; margin:0 2px; border-radius:5px;
-    background:rgba(240,181,68,.13); color:#f5d888; font-size:12px;
-    border:1px solid rgba(240,181,68,.25); white-space:nowrap;
+    background:color-mix(in srgb, var(--gold) 13%, transparent); color:var(--gold-l); font-size:12px;
+    border:1px solid color-mix(in srgb, var(--gold) 25%, transparent); white-space:nowrap;
   }
   .k b{display:inline; font-size:12px;}
   .note{
@@ -104,8 +111,8 @@
   }
   .btn.main{
     border:0; color:#241a04;
-    background:linear-gradient(120deg,#f6d67c,#f0b544);
-    box-shadow:0 8px 24px rgba(240,181,68,.22);
+    background:linear-gradient(120deg,var(--gold-l),var(--gold));
+    box-shadow:0 8px 24px color-mix(in srgb, var(--gold) 22%, transparent);
   }
   .btn:active{transform:scale(.98);}
 
@@ -115,9 +122,25 @@
     color:#a8efc4; font-size:13.5px; line-height:1.7;
   }
   .done.on{display:block;}
+  .install-health{margin-top:26px;padding-top:24px;border-top:1px solid var(--line);}
+  .health-head{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .health-head h2{font-size:16px;}
+  .health-check{min-height:40px;padding:8px 14px;border:1px solid color-mix(in srgb, var(--gold) 35%, transparent);border-radius:10px;background:color-mix(in srgb, var(--gold) 10%, transparent);color:var(--gold);font:700 12px inherit;cursor:pointer;}
+  .health-check:disabled{opacity:.6;cursor:wait;}
+  .health-note{margin-top:10px;color:var(--dim);font-size:12px;line-height:1.7;}
+  .health-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px;}
+  .health-grid dt{color:#69758c;font-size:10.5px;}
+  .health-grid dd{margin-top:6px;color:#d6deeb;font-size:12px;line-height:1.55;}
+  @media (max-width:680px){.health-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
   .icn{font-size:17px; vertical-align:-2px;}
-  footer{margin-top:26px; text-align:center; color:#5b657e; font-size:11.5px; line-height:1.9;}
+  footer{max-width:90ch; margin:26px auto 0; text-align:center; color:#5b657e; font-size:11.5px; line-height:1.9;}
+  @media (min-width:800px){
+    .pane.on{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
+    .pane .step{margin-bottom:0;}
+    .pane .note{grid-column:1 / -1; margin-top:0;}
+    .actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
   @media (max-width:420px){
     h1{font-size:20px;}
     .step{padding:13px 13px;}
@@ -243,6 +266,18 @@
   </div>
   <div class="done" id="done">链接已复制。粘贴到 Safari / Chrome 地址栏打开，再按步骤添加即可。</div>
 
+  <section class="install-health" aria-label="当前设备与运行状态">
+    <div class="health-head"><h2>当前设备与运行状态</h2><button class="health-check" type="button" id="sysCheck">检查更新</button></div>
+    <p class="health-note" id="sysStateDetail" role="status" aria-live="polite">正在读取系统状态…</p>
+    <dl class="health-grid">
+      <div><dt>识别设备</dt><dd id="installDevice">检测中</dd></div>
+      <div><dt>网络</dt><dd id="installNetwork">检测中</dd></div>
+      <div><dt>离线引擎</dt><dd id="installSW">检测中</dd></div>
+      <div><dt>数据版本</dt><dd id="installData">检测中</dd></div>
+    </dl>
+    <p class="note warn" id="sysError" hidden></p>
+  </section>
+
   <footer>
     装好后每次从桌面图标进入，登录状态会保留，不用重复登录。<br>
     如果哪天图标打不开，删掉重新添加一次即可。
@@ -302,5 +337,6 @@
   }
 })();
 </script>
+<script src="update.js"></script>
 </body>
 </html>

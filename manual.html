@@ -28,6 +28,8 @@
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>云顶作战手册 · S18 自然之力</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
 <style>
   :root{
     --bg:#0a0e16; --panel:#121926; --panel2:#192233; --panel3:#1f2b3f;
@@ -37,29 +39,32 @@
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
-    background:radial-gradient(1100px 520px at 82% -8%, #1a2942 0%, #0a0e16 58%);
+    background:
+      linear-gradient(120deg,rgba(4,9,13,.94),rgba(6,13,17,.86) 55%,rgba(4,9,13,.94)),
+      var(--app-backdrop) center/cover no-repeat,
+      var(--bg);
     color:var(--txt); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
-    min-height:100vh; padding:22px 18px 70px; font-size:13.5px; line-height:1.62;
+    min-height:100vh; padding:22px 0 70px; font-size:13.5px; line-height:1.62;
   }
-  .wrap{max-width:1240px; margin:0 auto;}
+  .wrap{width:100%; margin:0; padding-inline:clamp(14px,2.4vw,42px);}
   header{display:flex; align-items:baseline; gap:13px; margin-bottom:6px; flex-wrap:wrap;}
-  h1{font-size:21px; font-weight:600; letter-spacing:.4px;}
+  h1{font-size:clamp(21px,1.7vw,28px); font-weight:600; letter-spacing:.4px;}
   h1 em{color:var(--gold); font-style:normal;}
   .ver{font-size:11.5px; color:var(--faint); padding:2px 8px; border:1px solid var(--line); border-radius:20px;}
-  .tagline{color:var(--dim); font-size:12.5px; margin-bottom:16px;}
+  .tagline{max-width:90ch; color:var(--dim); font-size:12.5px; margin-bottom:16px;}
 
   /* tabs */
   nav{display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:0;}
   nav button{
     background:none; border:none; border-bottom:2px solid transparent; color:var(--dim);
-    font-family:inherit; font-size:13.5px; padding:9px 15px 11px; cursor:pointer; transition:.15s;
+    min-height:44px; font-family:inherit; font-size:13.5px; padding:9px 15px 11px; cursor:pointer; transition:.15s;
   }
   nav button:hover{color:var(--txt);}
   nav button.on{color:var(--gold); border-bottom-color:var(--gold); font-weight:600;}
   section{display:none;} section.on{display:block; animation:fade .22s ease;}
   @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
 
-  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:17px;}
+  .card{min-width:0; overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:clamp(16px,1.4vw,22px);}
   .card h2{font-size:12px; font-weight:600; color:var(--dim); letter-spacing:1.4px; margin-bottom:13px; text-transform:uppercase;}
   .hint{font-size:11.5px; color:var(--faint); margin-top:5px; line-height:1.6;}
 
@@ -117,7 +122,7 @@
 
   .blk{margin-top:15px;}
   .blk h4{font-size:12px; color:var(--gold); letter-spacing:.8px; margin-bottom:7px; font-weight:600;}
-  .blk p{font-size:12.5px; color:#c3ccdb; line-height:1.75;}
+  .blk p{max-width:90ch; font-size:12.5px; color:#c3ccdb; line-height:1.75;}
   .adv{display:flex; gap:9px; padding:9px 12px; border-radius:9px; background:var(--panel2);
        border-left:3px solid var(--dim); margin-bottom:7px; font-size:12.5px; align-items:flex-start;}
   .adv.danger{border-left-color:var(--red); background:rgba(255,107,107,.07);}
@@ -132,12 +137,14 @@
   .pill.mid{background:rgba(245,185,66,.1); color:var(--gold); border-color:rgba(245,185,66,.22);}
 
   /* ===== 经济规划 ===== */
-  .grid2{display:grid; grid-template-columns:330px 1fr; gap:16px; align-items:start;}
-  @media(max-width:920px){ .grid2{grid-template-columns:1fr;} }
+  .grid2{display:grid; grid-template-columns:minmax(280px,340px) minmax(0,1fr); gap:clamp(16px,1.6vw,26px); align-items:start;}
+  .grid2.comp-workspace{grid-template-columns:minmax(240px,310px) minmax(0,1fr);}
+  .grid2 > *{min-width:0;}
+  @media(max-width:920px){ .grid2,.grid2.comp-workspace{grid-template-columns:minmax(0,1fr);} }
   .field{margin-bottom:12px;}
   .field label{display:block; font-size:12px; color:var(--dim); margin-bottom:4px;}
   .field input, .field select{
-    width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:8px;
+    width:100%; min-height:44px; background:var(--panel2); border:1px solid var(--line); border-radius:8px;
     padding:8px 10px; color:var(--txt); font-size:13.5px; font-family:inherit; outline:none; transition:border-color .15s;
   }
   .field input:focus, .field select:focus{border-color:var(--gold);}
@@ -183,16 +190,20 @@
   }
   .step .bd{flex:1;}
   .step .bd b{font-size:13.5px; display:block; margin-bottom:3px;}
-  .step .bd span{font-size:12.5px; color:#b9c4d4; line-height:1.75;}
+  .step .bd span{display:block; max-width:90ch; font-size:12.5px; color:#b9c4d4; line-height:1.75;}
 
-  .foot{margin-top:22px; font-size:11px; color:#4e5c70; line-height:1.85; border-top:1px solid var(--line); padding-top:12px;}
+  .foot{max-width:90ch; margin-top:22px; font-size:11px; color:#4e5c70; line-height:1.85; border-top:1px solid var(--line); padding-top:12px;}
+  @media(max-width:899px){
+    button,summary{min-height:44px;}
+    .codebox button{min-width:44px;}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>云顶<em data-i18n="mn_manual">作战手册</em></h1>
-    <span class="ver" data-i18n="bd_ver">S18 自然之力 · 18.6</span>
+    <span class="ver" data-i18n="bd_ver">S18 自然之力 · 阵容 18.6 / 统计 18.7</span>
   </header>
   <div class="tagline" data-i18n="mn_tagline">阵容怎么拿、海克斯怎么选、拿错了怎么救、什么时候该收手</div>
 
@@ -205,7 +216,12 @@
 
   <!-- ========== 阵容库 ========== -->
   <section id="tab-comps" class="on">
-    <div class="grid2" style="grid-template-columns:300px 1fr;">
+    <div class="card" style="margin-bottom:12px;padding:12px 14px;border-color:color-mix(in srgb, var(--gold) 28%, transparent);background:color-mix(in srgb, var(--gold) 6%, transparent);display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <b style="color:var(--gold)">数据说明</b>
+      <span style="color:var(--dim);font-size:12px">本页保留 8 套精讲（运营细节更全）；完整 36 套阵容、实时胜率与站位，以作战台为准。</span>
+      <a href="./board.html#lib" style="margin-left:auto;display:inline-flex;align-items:center;min-height:32px;padding:5px 12px;font-size:12px;text-decoration:none;border-radius:8px;color:var(--accent-ink);font-weight:700;background:linear-gradient(150deg,var(--gold-l),var(--gold) 55%,var(--gold-d))">去作战台看 36 套</a>
+    </div>
+    <div class="grid2 comp-workspace">
       <div>
         <div class="complist" id="compList"></div>
         <div class="hint">按平均名次排序（越低越好）。名次和局数取自第三方统计站 Diamond+ 口径，随版本浮动，当参考不当答案。</div>
@@ -333,7 +349,7 @@
   </section>
 
   <div class="foot">
-    <span data-i18n="mn_foot1">数据来源：国服 18.6 版本游戏内数据文件；第三方统计站 tftcodex.com Diamond+ 排位样本（2026-11-20，近 3 天）。</span>
+    <span data-i18n="mn_foot1">阵容内容来自国服 18.6 游戏内文件；强度统计来自 tactics.tools Patch 18.7（2026-11-28）。</span>
     <span data-i18n="mn_foot2">阵容强度会随热更新变动。</span><b data-i18n="mn_foot3">阵容码</b><span data-i18n="mn_foot4">可粘贴进游戏内「队伍规划器」一键导入，导入后按站位图手动摆位。</span>
   </div>
 </div>
@@ -844,5 +860,6 @@ document.querySelectorAll('#paramXP input').forEach(inp=>{
 calcEcon();
 </script>
 <script src="install.js"></script>
+<script src="update.js"></script>
 </body>
 </html>

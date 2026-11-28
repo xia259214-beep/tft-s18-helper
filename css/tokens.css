@@ -1,0 +1,143 @@
+/* 云顶助手 · 设计令牌（全站唯一色值来源）
+   规则：页面 CSS 不直接写品牌色与费用色，一律引用这里。
+
+   三套主题（S18 UI 视觉重设计，与设计稿同名同值）：
+     forest   森境 01/NATURAL   —— 默认。墨绿底 + 玉青 accent，落子有据。
+     obsidian 曜金 02/PRESTIGE  —— 旧的藏蓝底 + 金 accent（改版前的全站观感）。
+     cloud    云白 03/MINIMAL   —— 瓷白浅色底 + 深青 accent。
+   切换：html[data-theme="obsidian|cloud"]；无属性 = forest。
+   持久化与恢复见 nav.js 顶部。品牌 accent 统一走 --gold 家族
+   （历史命名沿用，森境下它是玉青绿），费用色 --cost-* 三主题共用。 */
+:root{
+  color-scheme: dark;
+
+  /* 底色层次（森境 forest） */
+  --bg:#0c1512;
+  --surface-1:#111d19;
+  --surface-2:#16241f;
+  --surface-3:#1b2b25;
+  --surface-4:#223629;
+  --line:rgba(218,241,229,.10);
+  --line-2:rgba(218,241,229,.20);
+
+  /* 品牌 accent（森境 = 玉青；历史命名 --gold 沿用） */
+  --gold:#63d4af;
+  --gold-l:#c9f9e4;
+  --gold-d:#2fae87;
+  --gold-soft:rgba(154,239,208,.12);
+  --gold-line:rgba(154,239,208,.36);
+  --accent-ink:#09241b;
+  --teal:#4dd4c0;
+  --red:#ff6b6b;
+  --blue:#5aa9ff;
+  --purple:#a78bfa;
+  --green:#5ec269;
+
+  /* 文字 */
+  --text-1:#edf5f0;
+  --text-2:#8da49a;
+  --text-3:#5f756a;
+
+  /* 主题化杂项（选区 / 背景纱 / 按钮 env glow） */
+  --sel:rgba(154,239,208,.26);
+  --backdrop-veil:linear-gradient(115deg,rgba(4,17,14,.96),rgba(5,14,12,.86) 52%,rgba(4,17,14,.94));
+  --btn-glow:rgba(99,212,175,.24);
+  --btn-glow-h:rgba(99,212,175,.34);
+
+  /* 费用色（三主题共用） */
+  --cost-1:#8b98ad;
+  --cost-2:#4fbb63;
+  --cost-3:#3f9ce2;
+  --cost-4:#bb72ef;
+  --cost-5:#f0b544;
+
+  /* 间距（4 基数） */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-7:32px; --sp-8:40px;
+
+  /* 圆角 */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
+
+  /* 阴影 */
+  --sh-1:0 8px 24px rgba(0,0,0,.35);
+  --sh-2:0 18px 48px rgba(0,0,0,.5);
+  --sh-gold:0 0 0 1px var(--gold-line), 0 8px 28px var(--btn-glow);
+
+  /* 动效 */
+  --t-fast:120ms; --t-base:180ms; --t-slow:260ms;
+  --t-breathe:6s; --t-kenburns:26s;
+  --ease:cubic-bezier(.2,.8,.3,1);
+  --ease-soft:cubic-bezier(.45,0,.2,1);
+
+  /* 层级 */
+  --z-nav:80; --z-fab:90; --z-sheet:200; --z-toast:300;
+
+  /* 全屏应用壳 */
+  --page-pad:clamp(14px, 2.4vw, 42px);
+  --app-backdrop:url("../cover.jpg");
+
+  /* 安全区 */
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-t:env(safe-area-inset-top, 0px);
+}
+
+/* ---------- 曜金 obsidian：改版前的藏蓝底 + 金 accent ---------- */
+html[data-theme="obsidian"]{
+  color-scheme: dark;
+
+  --bg:#070a11;
+  --surface-1:#0b111c;
+  --surface-2:#111825;
+  --surface-3:#182133;
+  --surface-4:#202c40;
+  --line:rgba(255,255,255,.07);
+  --line-2:rgba(255,255,255,.14);
+
+  --gold:#f0b544;
+  --gold-l:#ffe0a3;
+  --gold-d:#d99f33;
+  --gold-soft:rgba(240,181,68,.14);
+  --gold-line:rgba(240,181,68,.38);
+  --accent-ink:#231803;
+
+  --text-1:#e9eef7;
+  --text-2:#8b98ad;
+  --text-3:#5d6b80;
+
+  --sel:rgba(240,181,68,.28);
+  --backdrop-veil:linear-gradient(115deg,rgba(4,9,12,.96),rgba(5,12,15,.86) 52%,rgba(4,9,12,.94));
+  --btn-glow:rgba(240,181,68,.24);
+  --btn-glow-h:rgba(240,181,68,.34);
+}
+
+/* ---------- 云白 cloud：瓷白浅色底 + 深青 accent ---------- */
+html[data-theme="cloud"]{
+  color-scheme: light;
+
+  --bg:#edf1eb;
+  --surface-1:#f7f9f4;
+  --surface-2:#e5ebe3;
+  --surface-3:#dde5dc;
+  --surface-4:#d3ded4;
+  --line:rgba(25,54,42,.13);
+  --line-2:rgba(25,54,42,.24);
+
+  --gold:#147764;
+  --gold-l:#2f9d85;
+  --gold-d:#0f5e50;
+  --gold-soft:rgba(20,119,100,.10);
+  --gold-line:rgba(20,119,100,.36);
+  --accent-ink:#f3fffa;
+
+  --text-1:#17251f;
+  --text-2:#4c5f56;
+  --text-3:#687b72;
+
+  --sel:rgba(20,119,100,.18);
+  --backdrop-veil:linear-gradient(115deg,rgba(236,241,233,.97),rgba(233,238,230,.90) 52%,rgba(236,241,233,.95));
+  --btn-glow:rgba(20,119,100,.20);
+  --btn-glow-h:rgba(20,119,100,.30);
+
+  --sh-1:0 8px 24px rgba(25,54,42,.14);
+  --sh-2:0 18px 48px rgba(25,54,42,.18);
+}

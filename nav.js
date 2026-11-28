@@ -1,3 +1,18 @@
+/* 云顶助手：主题恢复（S18 UI 视觉重设计）
+   三套主题 forest(森境·默认) / obsidian(曜金) / cloud(云白)，
+   index 的风格坞写入 localStorage['yds18-theme']，这里在所有页面
+   渲染前恢复，避免闪到默认色。tokens.css 里定义各主题变量。 */
+(function(){
+  try {
+    var t = localStorage.getItem('yds18-theme');
+    if (t === 'obsidian' || t === 'cloud') {
+      document.documentElement.setAttribute('data-theme', t);
+    } else if (t === 'forest') {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  } catch(e){}
+})();
+
 /* 云顶助手：分享码守护
    这个站点必须带 ?sharecode= 才能访问（缺了会显示「链接不完整」）。
    本脚本保证：进入任意页面后，站内跳转、刷新、加到主屏幕都不会丢这个参数。 */
@@ -29,7 +44,7 @@
     try { tried = sessionStorage.getItem(guard) === '1'; } catch(e){}
     if (!tried) {
       try { sessionStorage.setItem(guard, '1'); } catch(e){}
-      location.replace(location.pathname + '?sharecode=' + DEFAULT_CODE);
+      location.replace(location.pathname + location.search + (location.search ? '&' : '?') + 'sharecode=' + DEFAULT_CODE + location.hash);
       return;
     }
     code = DEFAULT_CODE;
@@ -91,8 +106,8 @@
     st.id = 'tftFabStyle';
     st.textContent =
       '#tftFab{position:fixed;right:14px;bottom:18px;z-index:95;display:flex;flex-direction:column;gap:10px}'
-      + '#tftFab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,181,68,.42);'
-      + 'background:rgba(24,31,45,.9);color:#f0b544;font-size:19px;line-height:1;font-family:inherit;'
+      + '#tftFab button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-line);'
+      + 'background:var(--surface-2);color:var(--gold);font-size:19px;line-height:1;font-family:inherit;'
       + 'display:flex;align-items:center;justify-content:center;cursor:pointer;'
       + 'backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 22px rgba(0,0,0,.5);'
       + 'transition:transform .15s,opacity .2s}'
@@ -100,7 +115,7 @@
       + '#tftFab .fab-top{opacity:0;pointer-events:none;transform:translateY(8px)}'
       + '#tftFab .fab-top.on{opacity:1;pointer-events:auto;transform:none}'
       + '#tftFab .fab-home{font-size:17px}'
-      + '@media (max-width:520px){#tftFab{right:11px;gap:8px}#tftFab button{width:43px;height:43px}}';
+      + '@media (max-width:520px){#tftFab{right:11px;gap:8px}#tftFab button{width:44px;height:44px}}';
     document.head.appendChild(st);
 
     var fab = document.createElement('div');
