@@ -12,8 +12,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const port = Number(args.find(a => /^\d+$/.test(a)) || 5173);
-const host = args.includes('--host') ? '0.0.0.0' : '127.0.0.1';
+/* 优先级：命令行端口 > PORT 环境变量（发布沙箱） > 默认 5173；
+   设置了 PORT 或 --host 时绑定 0.0.0.0（云发布要求），纯本地默认仍走 127.0.0.1 */
+const port = Number(args.find(a => /^\d+$/.test(a)) || process.env.PORT || 5173);
+const host = (args.includes('--host') || process.env.PORT) ? '0.0.0.0' : '127.0.0.1';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

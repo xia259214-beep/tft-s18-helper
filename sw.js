@@ -1,7 +1,7 @@
 /* 云顶助手 离线缓存（自动生成，勿手改）
    生成命令：node tools/build-assets.mjs
    策略：静态资源网络优先、缓存兜底；云端接口与第三方 CDN 不拦 */
-const CACHE = 'tft-helper-vd90bf59d';
+const CACHE = 'tft-helper-v04cd314f';
 const ASSETS = [
   "./",
   "app-icon-192.png",

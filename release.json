@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "build": "d90bf59d",
+  "build": "04cd314f",
   "season": "S18",
   "patch": "18.7",
   "dataUpdated": "2026-11-28",
   "source": "tactics.tools",
-  "builtAt": "2026-11-28T14:15:51.050Z",
+  "builtAt": "2026-11-28T14:51:26.939Z",
   "counts": {
     "compositions": 36,
     "plans": 31,
