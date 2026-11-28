@@ -1,0 +1,63 @@
+/* ============================================================
+   云顶助手 · 视觉增强层（visual-boost）
+   目的：在不改动任何现有 CSS/JS/数据 的前提下，为真实应用叠加
+        「更饱满、更有游戏感」的视觉质感。零侵入，可随时移除本
+        文件与各页面的 <link> 即可完全回退。
+   全部引用 tokens.css 现有变量（--cost-* / --gold* / --cc 等），
+   因此三套主题（森境 / 曜金 / 云白）自动生效，不写死品牌色。
+   仅在 board.html / index.html 末尾引入，优先级高于原样式。
+   ============================================================ */
+
+/* ---------- 1. 棋子品级常驻光晕（最直观的游戏感提升） ----------
+   普通棋子按费用色(--cc)发微光；主C(.carry)/三星(.ok3)/未获取(.missed)
+   保持原有专属光效，不覆盖。 */
+.slot:not(.carry):not(.ok3):not(.missed) .avwrap{
+  filter:
+    drop-shadow(0 0 7px color-mix(in srgb, var(--cc,#79e2c2) 45%, transparent))
+    drop-shadow(0 3px 6px rgba(0,0,0,.40));
+}
+.slot:not(.carry):not(.ok3):not(.missed):hover .avwrap{
+  filter:
+    brightness(1.14)
+    drop-shadow(0 0 13px color-mix(in srgb, var(--cc,#79e2c2) 68%, transparent))
+    drop-shadow(0 4px 8px rgba(0,0,0,.50));
+}
+
+/* ---------- 2. 棋盘背景质感：径向光 + 细网格，摆脱平底 ---------- */
+.board{
+  background-color:rgba(6,14,20,.72);
+  background-image:
+    radial-gradient(circle at 50% 0, rgba(77,212,192,.14), transparent 58%),
+    linear-gradient(rgba(121,226,194,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(121,226,194,.045) 1px, transparent 1px);
+  background-size:auto, 34px 34px, 34px 34px;
+}
+
+/* ---------- 3. 阵容主卡：顶部渐变光带，提升精致度 ---------- */
+.comp-hero::before{
+  content:''; position:absolute; left:0; right:0; top:0; height:3px;
+  background:linear-gradient(90deg, var(--c5), var(--gold), var(--teal));
+  opacity:.55; pointer-events:none;
+}
+
+/* ---------- 4. 主按钮：悬停扫光（高级感），保留原渐变与发光 ---------- */
+.btn.primary{ position:relative; overflow:hidden; }
+.btn.primary::after{
+  content:''; position:absolute; top:0; left:-60%; width:40%; height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+  transform:skewX(-20deg); transition:left .6s; pointer-events:none;
+}
+.btn.primary:hover::after{ left:130%; }
+
+/* ---------- 5. 统计大数字：轻微 accent 光，聚焦视线 ---------- */
+.comp-metrics dd{ text-shadow:0 0 18px var(--btn-glow); }
+
+/* ---------- 6. 通用小卡片：细边框光，统一游戏化质感 ---------- */
+.card{ border-color:var(--line); }
+.card:hover{ border-color:var(--gold-line); }
+
+/* 尊重系统「减少动态效果」设置 */
+@media (prefers-reduced-motion:reduce){
+  .btn.primary::after{ transition:none; }
+  .btn.primary:hover::after{ left:-60%; }
+}
