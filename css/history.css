@@ -10,13 +10,13 @@
 .hist-top .backbtn{
   flex:0 0 40px; width:40px; height:40px; border-radius:50%;
   display:inline-flex; align-items:center; justify-content:center;
-  background:rgba(255,255,255,.055); border:1px solid var(--line-2);
+  background:var(--surface-3); border:1px solid var(--line-2);
   color:var(--text-1); font-size:17px; text-decoration:none;
 }
 .hist-title{ flex:1; min-width:0; }
 .hist-title h1{
   font-size:20px; font-weight:800; letter-spacing:.04em; margin:0;
-  background:linear-gradient(100deg,#fff3d0,#f7cf7a 36%,var(--gold) 64%,#ffe6b3);
+  background:linear-gradient(100deg,var(--gold-l),var(--gold-text) 36%,var(--gold) 64%,var(--gold-text));
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .hist-title span{ display:block; font-size:11.5px; color:var(--text-3); margin-top:3px; }
@@ -79,13 +79,13 @@
 .mistakes label{
   display:inline-flex; align-items:center; gap:6px;
   min-height:40px; padding:6px 12px; border-radius:var(--r-pill);
-  border:1px solid var(--line-2); background:rgba(255,255,255,.035);
+  border:1px solid var(--line-2); background:var(--surface-3);
   font-size:12px; color:var(--text-2); cursor:pointer; transition:.15s;
 }
 .mistakes input{ width:14px; height:14px; min-height:0; flex:0 0 14px; margin:0; padding:0; accent-color:var(--gold); }
 .mistakes label{ white-space:nowrap; }
 .mistakes label:has(input:checked){
-  border-color:var(--gold-line); background:var(--gold-soft); color:var(--gold-l);
+  border-color:var(--gold-line); background:var(--gold-soft); color:var(--gold-text);
 }
 
 .factions{ display:flex; gap:10px; margin-top:4px; }
@@ -105,8 +105,8 @@
 }
 .hplace.p1{ background:linear-gradient(150deg,var(--gold-l),var(--gold)); color:var(--accent-ink); }
 .hplace.p2{ background:color-mix(in srgb, var(--gold) 18%, transparent); color:var(--gold); border:1px solid var(--gold-line); }
-.hplace.p3{ background:rgba(90,169,255,.16); color:#9cc7ff; border:1px solid rgba(90,169,255,.3); }
-.hplace.p4{ background:rgba(94,194,105,.14); color:#8fe19a; border:1px solid rgba(94,194,105,.3); }
+.hplace.p3{ background:color-mix(in srgb, var(--blue) 16%, transparent); color:var(--blue); border:1px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+.hplace.p4{ background:color-mix(in srgb, var(--green) 14%, transparent); color:var(--green); border:1px solid color-mix(in srgb, var(--green) 30%, transparent); }
 .hplace small{ font-size:8px; font-weight:600; margin-top:2px; opacity:.8; }
 .hmain{ flex:1; min-width:0; }
 .hmain b{ display:block; font-size:13.5px; font-weight:700; }
@@ -114,14 +114,14 @@
 .htags{ display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
 .htags i{
   font-style:normal; font-size:9.5px; padding:1px 6px; border-radius:4px;
-  background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.25); color:#ffb3b3;
+  background:color-mix(in srgb, var(--red) 10%, transparent); border:1px solid color-mix(in srgb, var(--red) 25%, transparent); color:var(--red);
 }
 .hdel{
   flex:0 0 40px; width:40px; height:40px; border-radius:50%;
   border:1px solid var(--line); background:none; color:var(--text-3);
   font-size:13px; cursor:pointer;
 }
-.hdel:hover{ color:var(--red); border-color:rgba(255,107,107,.4); }
+.hdel:hover{ color:var(--red); border-color:color-mix(in srgb, var(--red) 40%, transparent); }
 .hempty{ padding:26px 8px; text-align:center; color:var(--text-3); font-size:12.5px; line-height:1.8; }
 
 /* 分阵容表现 */
@@ -129,7 +129,7 @@
 .hcomp .hcrow{ display:flex; align-items:center; gap:8px; padding:6px 0; font-size:11.5px; }
 .hcomp .hcname{ flex:0 0 108px; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .hcomp .hcbar{ flex:1; height:6px; border-radius:3px; background:var(--surface-4); overflow:hidden; }
-.hcomp .hcbar i{ display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#e0a01f,#ffd782); }
+.hcomp .hcbar i{ display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,var(--gold),var(--gold-l)); }
 .hcomp .hcnum{ flex:0 0 auto; color:var(--text-3); font-variant-numeric:tabular-nums; }
 
 @media (min-width:1080px){

@@ -7,11 +7,11 @@
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   min-height:44px; padding:10px 18px;
   border-radius:var(--r-md); border:1px solid var(--line-2);
-  background:rgba(255,255,255,.05); color:var(--text-1);
+  background:var(--surface-3); color:var(--text-1);
   font-size:14px; font-weight:700; letter-spacing:.02em; text-decoration:none;
   cursor:pointer; transition:transform var(--t-base) var(--ease), background var(--t-base), border-color var(--t-base);
 }
-.btn:hover{ transform:translateY(-1px); background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.26); }
+.btn:hover{ transform:translateY(-1px); background:var(--surface-4); border-color:var(--line-2); }
 .btn:active{ transform:scale(.98); }
 .btn.primary{
   border-color:transparent; color:var(--accent-ink);
@@ -25,8 +25,8 @@
   position:fixed; left:0; right:0; bottom:0; z-index:var(--z-nav);
   display:none; grid-template-columns:repeat(var(--bnav-n,4),1fr);
   padding:0 6px var(--safe-b);
-  background:rgba(6,14,18,.92);
-  border-top:1px solid rgba(121,226,194,.16);
+  background:color-mix(in srgb, var(--surface-1) 92%, transparent);
+  border-top:1px solid var(--line-2);
   box-shadow:0 -10px 30px rgba(0,0,0,.45);
   -webkit-backdrop-filter:blur(16px);
   backdrop-filter:blur(16px);
@@ -75,7 +75,7 @@
 .sheet .sheet-x{
   position:absolute; top:12px; right:12px;
   width:34px; height:34px; border-radius:50%;
-  border:1px solid var(--line-2); background:rgba(255,255,255,.06); color:var(--text-2);
+  border:1px solid var(--line-2); background:var(--surface-3); color:var(--text-2);
   font-size:15px; cursor:pointer;
 }
 @media (min-width:900px){
@@ -88,7 +88,7 @@
   position:fixed; left:50%; bottom:calc(86px + var(--safe-b)); z-index:var(--z-toast);
   transform:translate(-50%,12px);
   padding:10px 16px; border-radius:var(--r-pill);
-  background:rgba(20,27,40,.96); border:1px solid var(--gold-line); color:var(--gold-l);
+  background:var(--surface-1); border:1px solid var(--gold-line); color:var(--gold-text);
   font-size:12.5px; font-weight:600; white-space:nowrap;
   opacity:0; pointer-events:none; transition:opacity var(--t-base), transform var(--t-base);
   box-shadow:var(--sh-2);

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -6,10 +6,10 @@
 <script src="nav.js"></script><script src="i18n.js"></script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="manifest" href="app-manifest.json?v=3">
+<link rel="manifest" href="app-manifest.json?v=4">
 <meta name="theme-color" content="#0d1117">
-<link rel="icon" type="image/png" href="app-icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="app-icon-192.png?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="css/base.css">
 <style>
   :root{
-    --bg:#0d1117; --panel:#141a26; --panel2:#1a2233; --line:rgba(255,255,255,.08);
-    --gold:#f5b942; --teal:#4dd4c0; --red:#ff6b6b; --blue:#5aa9ff; --purple:#bb72ef; --green:#4ade80;
-    --txt:#e9eef7; --dim:#98a4bb; --faint:#5d6b80;
+    /* 旧变量别名到主题令牌（tokens.css），三套皮肤自动跟随；勿在此写死色值 */
+    --panel:var(--surface-2); --panel2:var(--surface-3); --panel3:var(--surface-4);
+    --txt:var(--text-1); --dim:var(--text-2); --faint:var(--text-3);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
     background:
-      linear-gradient(120deg,rgba(4,9,13,.94),rgba(6,13,17,.88) 55%,rgba(4,9,13,.94)),
+      var(--backdrop-veil),
       var(--app-backdrop) center/cover no-repeat,
       var(--bg);
     color:var(--txt);
@@ -73,14 +73,14 @@
   .dir1{color:var(--green);} .dir-1{color:var(--red);} .dir0{color:var(--gold);}
   .chg{max-width:90ch; list-style:none; margin:8px 0 10px;}
   .chg li{
-    font-size:12.5px; color:#c6cfdf; line-height:1.75; padding-left:14px; position:relative;
+    font-size:12.5px; color:var(--text-1); line-height:1.75; padding-left:14px; position:relative;
     font-variant-numeric:tabular-nums;
   }
   .chg li::before{content:'·'; position:absolute; left:2px; color:var(--faint);}
-  .chg li .old{color:#8b98ad; text-decoration:line-through; text-decoration-color:rgba(255,107,107,.55); text-decoration-thickness:1px;}
+  .chg li .old{color:var(--text-3); text-decoration:line-through; text-decoration-color:rgba(255,107,107,.55); text-decoration-thickness:1px;}
   .chg li .new{color:var(--gold); font-weight:700;}
   .impact{
-    max-width:90ch; font-size:12.5px; color:#aeb9cd; line-height:1.8; margin-top:8px;
+    max-width:90ch; font-size:12.5px; color:var(--text-2); line-height:1.8; margin-top:8px;
     border-top:1px dashed var(--line); padding-top:10px;
   }
   .impact b{color:var(--txt);}
@@ -96,7 +96,7 @@
   .tierchip.S{background:color-mix(in srgb, var(--gold) 16%, transparent); color:var(--gold);}
   .tierchip.A{background:rgba(167,139,250,.15); color:var(--purple);}
   .tierchip.B{background:rgba(96,165,250,.14); color:var(--blue);}
-  .tierchip.C{background:rgba(139,151,173,.15); color:#8b97ad;}
+  .tierchip.C{background:rgba(139,151,173,.15); color:var(--text-2);}
   .aff .aname{font-size:13.5px; font-weight:700;}
   .aff .adir{font-size:11.5px; font-weight:700; margin-left:auto;}
   .aff .astats{
@@ -119,7 +119,7 @@
   .gtab{width:100%; border-collapse:collapse; font-size:11.5px; font-variant-numeric:tabular-nums;}
   .gtab th{color:var(--faint); font-weight:600; text-align:right; padding:4px 6px; border-bottom:1px solid var(--line); font-size:10.5px; letter-spacing:.5px;}
   .gtab th:first-child{text-align:left;}
-  .gtab td{padding:5px 6px; text-align:right; color:#c3cbdb; border-bottom:1px dashed rgba(255,255,255,.05);}
+  .gtab td{padding:5px 6px; text-align:right; color:var(--text-2); border-bottom:1px dashed rgba(255,255,255,.05);}
   .gtab td:first-child{text-align:left; color:var(--dim);}
   .gtab tr:last-child td{border-bottom:none;}
   .note{
@@ -139,7 +139,7 @@
   <div class="topbar"><a class="back" href="index.html">‹ 返回首页</a></div>
   <h1>棋子更新 & 阵容理解</h1>
   <div class="subline">本页不是标签速查，是<b>详细数据</b>：每个棋子的具体数值改动、它所在的每一套全球服阵容被加强还是减弱（带分段实测数据）、克制与被克制关系。</div>
-  <div class="verpill" id="verPill">版本改动 18.6 · 强度统计 18.7 / 2026-11-28</div>
+  <div class="verpill" id="verPill">版本改动 18.6 · 强度统计 18.7 / 2026-11-29</div>
 
   <h2 class="sec">弈子改动 · 详细数据</h2>
   <div class="secdesc">改动数值来自官方版本公告；「所在阵容」列出的每一套都带全球服分段实测（平均名次 / 前四率 / 吃鸡率），阵容方向由棋子改动推导。</div>

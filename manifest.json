@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "云顶助手 · S18 自然之力",
   "short_name": "云顶助手",
   "description": "云顶之弈 S18 作战台：开局引导、阵容棋盘、经济规划、海克斯决策",
@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0d1117",
-  "theme_color": "#0d1117",
+  "background_color": "#08130f",
+  "theme_color": "#08130f",
   "icons": [
     {
       "src": "app-icon-192.png",

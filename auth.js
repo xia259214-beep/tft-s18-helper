@@ -109,11 +109,11 @@
     const env = envInfo();
     /* 微信扫码只能在电脑上完成：微信内打开 / 手机浏览器先给提示，别让人白跳一趟 */
     if (provider === 'wechat' && env.wechat) {
-      if (err) { err.style.color = '#e8b04b'; err.textContent = T('a_wx_inwechat'); }
+      if (err) { err.style.color = 'var(--gold)'; err.textContent = T('a_wx_inwechat'); }
       return;
     }
     if (provider === 'wechat' && env.mobile) {
-      if (err) { err.style.color = '#e8b04b'; err.textContent = T('a_wx_mobile'); }
+      if (err) { err.style.color = 'var(--gold)'; err.textContent = T('a_wx_mobile'); }
       return;
     }
     if (go) { go.disabled = true; go.textContent = T('a_wait'); }
@@ -126,7 +126,7 @@
         /* 桌面上新开一个窗扫码：主页面不跳走（PWA 独立窗口里也不会变空白页） */
         const w = window.open(url, 'tftWxOauth', 'width=460,height=680,menubar=no,toolbar=no,location=no,status=no');
         if (w) {
-          if (err) { err.style.color = '#e8b04b'; err.textContent = T('a_wx_popup'); }
+          if (err) { err.style.color = 'var(--gold)'; err.textContent = T('a_wx_popup'); }
           if (go) { go.disabled = false; go.textContent = T('a_go_login'); }
           watchOauthWindow(w);
           return;
@@ -289,69 +289,69 @@
   #authGate{position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
     overflow-y:auto; -webkit-overflow-scrolling:touch;
     background:
-      radial-gradient(1100px 560px at 50% -8%, rgba(90,169,255,.10), transparent 62%),
-      radial-gradient(900px 480px at 100% 100%, rgba(245,185,66,.05), transparent 55%),
-      #0a0e16;
+      radial-gradient(1100px 560px at 50% -8%, var(--gold-soft), transparent 62%),
+      radial-gradient(900px 480px at 100% 100%, var(--gold-soft), transparent 55%),
+      var(--bg);
     padding:20px;}
   #authGate.hide{opacity:0; pointer-events:none; transition:opacity .35s;}
   /* 卡片用 margin:auto：窗口够高时垂直居中，不够高时顶到起点且容器可滚动，绝不出屏 */
   #authGate .authcard{margin:auto;}
-  .authcard{width:100%; max-width:392px; background:rgba(22,28,40,.72); border:1px solid rgba(255,255,255,.10);
-    border-radius:24px; padding:32px 28px 24px; box-shadow:0 32px 90px rgba(0,0,0,.55);
+  .authcard{width:100%; max-width:392px; background:var(--surface-1); border:1px solid var(--line-2);
+    border-radius:24px; padding:32px 28px 24px; box-shadow:var(--sh-2);
     backdrop-filter:blur(22px) saturate(150%); -webkit-backdrop-filter:blur(22px) saturate(150%);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;}
   .authbrand{text-align:center; margin-bottom:22px;}
   .authbrand h1{font-size:23px; letter-spacing:4px; font-weight:800; margin:0;
-    background:linear-gradient(150deg,#f8dfa0,#f0b544,#d29a35); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .authbrand p{color:#8a93a8; font-size:12px; margin:8px 0 0; letter-spacing:.5px;}
-  .authtabs{display:flex; background:rgba(10,14,22,.6); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:4px; margin-bottom:20px;}
-  .authtabs button{flex:1; padding:9px 0; border:0; border-radius:11px; background:transparent; color:#8b96ad;
+    background:linear-gradient(150deg,var(--gold-l),var(--gold),var(--gold-d)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .authbrand p{color:var(--text-2); font-size:12px; margin:8px 0 0; letter-spacing:.5px;}
+  .authtabs{display:flex; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:4px; margin-bottom:20px;}
+  .authtabs button{flex:1; padding:9px 0; border:0; border-radius:11px; background:transparent; color:var(--text-2);
     font-size:13px; cursor:pointer; font-family:inherit; transition:.18s;}
-  .authtabs button.on{background:rgba(240,181,68,.16); color:#f5c35c; font-weight:700;}
+  .authtabs button.on{background:var(--gold-soft); color:var(--gold); font-weight:700;}
   .authfield{margin-bottom:13px;}
-  .authfield label{display:block; color:#8a93a8; font-size:11.5px; margin-bottom:6px; letter-spacing:.3px;}
-  .authfield label .auth-tip{color:#5d6679; font-size:10.5px; letter-spacing:0; margin-left:6px;}
-  .authfield input{width:100%; box-sizing:border-box; background:rgba(10,14,22,.55); border:1px solid rgba(255,255,255,.09); color:#eef2f8;
+  .authfield label{display:block; color:var(--text-2); font-size:11.5px; margin-bottom:6px; letter-spacing:.3px;}
+  .authfield label .auth-tip{color:var(--text-3); font-size:10.5px; letter-spacing:0; margin-left:6px;}
+  .authfield input{width:100%; box-sizing:border-box; background:var(--surface-2); border:1px solid var(--line-2); color:var(--text-1);
     border-radius:12px; padding:12px 14px; font-size:14.5px; font-family:inherit; outline:none; transition:border-color .15s, box-shadow .15s;}
-  .authfield input::placeholder{color:#525c70;}
-  .authfield input:focus{border-color:rgba(240,181,68,.65); box-shadow:0 0 0 4px rgba(240,181,68,.10); background:rgba(10,14,22,.75);}
+  .authfield input::placeholder{color:var(--text-3);}
+  .authfield input:focus{border-color:var(--gold); box-shadow:0 0 0 4px var(--gold-soft); background:var(--surface-1);}
   .otprow{display:flex; gap:8px;}
   .otprow input{flex:1; min-width:0;}
-  .otprow button{flex:0 0 auto; border:1px solid rgba(240,181,68,.35); background:rgba(240,181,68,.10); color:#f5c35c; border-radius:12px;
+  .otprow button{flex:0 0 auto; border:1px solid var(--gold-line); background:var(--gold-soft); color:var(--gold); border-radius:12px;
     padding:0 14px; font-size:12.5px; cursor:pointer; font-family:inherit; transition:.15s;}
-  .otprow button:hover:not(:disabled){background:rgba(240,181,68,.18);}
-  .otprow button:disabled{color:#5d6679; cursor:default; border-color:rgba(255,255,255,.08); background:transparent;}
+  .otprow button:hover:not(:disabled){background:var(--gold-soft);}
+  .otprow button:disabled{color:var(--text-3); cursor:default; border-color:var(--line); background:transparent;}
   .authlinks{display:flex; justify-content:space-between; margin-top:10px; font-size:12px;}
-  .authlinks a{color:#8a93a8; cursor:pointer; text-decoration:none; transition:.15s;}
-  .authlinks a:hover{color:#f5c35c;}
+  .authlinks a{color:var(--text-2); cursor:pointer; text-decoration:none; transition:.15s;}
+  .authlinks a:hover{color:var(--gold);}
   .authbtn{width:100%; margin-top:8px; padding:13px 0; border:0; border-radius:13px; cursor:pointer;
-    background:linear-gradient(150deg,#f8dfa0,#f0b544 60%,#e3a437); color:#241a04; font-size:14.5px; font-weight:700; font-family:inherit;
-    box-shadow:0 8px 24px rgba(240,181,68,.22); transition:.15s;}
+    background:linear-gradient(150deg,var(--gold-l),var(--gold) 60%,var(--gold-d)); color:var(--accent-ink); font-size:14.5px; font-weight:700; font-family:inherit;
+    box-shadow:0 8px 24px var(--btn-glow); transition:.15s;}
   .authbtn:hover:not(:disabled){filter:brightness(1.05);}
   .authbtn:disabled{opacity:.55; cursor:default;}
-  .autherr{min-height:18px; color:#ff7b72; font-size:12px; margin-top:10px; line-height:1.5;}
+  .autherr{min-height:18px; color:var(--red); font-size:12px; margin-top:10px; line-height:1.5;}
   .authact{margin-top:8px;}
-  .authact button{width:100%; padding:11px 0; border:1px solid rgba(240,181,68,.4); background:rgba(240,181,68,.08); color:#f5c35c;
+  .authact button{width:100%; padding:11px 0; border:1px solid var(--gold-line); background:var(--gold-soft); color:var(--gold);
     border-radius:12px; font-size:13px; cursor:pointer; font-family:inherit; transition:.15s;}
-  .authact button:hover{background:rgba(240,181,68,.16);}
+  .authact button:hover{background:var(--gold-soft);}
   .oauthrow{display:flex; gap:9px; margin-top:12px;}
-  .oauthrow button{flex:1; padding:12px 0; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); color:#eef2f8;
+  .oauthrow button{flex:1; padding:12px 0; border:1px solid var(--line-2); background:var(--gold-soft); color:var(--text-1);
     border-radius:13px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; transition:.15s;}
-  .oauthrow button:hover{background:rgba(255,255,255,.09); border-color:rgba(240,181,68,.5);}
+  .oauthrow button:hover{background:var(--gold-soft); border-color:var(--gold-line);}
   .oauthrow button:disabled{opacity:.55; cursor:default;}
-  .authdiv{display:flex; align-items:center; gap:10px; margin:15px 0 0; color:#5d6679; font-size:11px;}
-  .authdiv::before,.authdiv::after{content:''; flex:1; height:1px; background:rgba(255,255,255,.07);}
-  .authhint{margin-top:8px; color:#79828f; font-size:11px; line-height:1.65;}
-  .authhint b{color:#e8b04b; font-weight:600;}
-  .authnote{margin-top:15px; padding-top:15px; border-top:1px solid rgba(255,255,255,.07); color:#6a7488; font-size:11px; line-height:1.75;}
+  .authdiv{display:flex; align-items:center; gap:10px; margin:15px 0 0; color:var(--text-3); font-size:11px;}
+  .authdiv::before,.authdiv::after{content:''; flex:1; height:1px; background:var(--line);}
+  .authhint{margin-top:8px; color:var(--text-2); font-size:11px; line-height:1.65;}
+  .authhint b{color:var(--gold); font-weight:600;}
+  .authnote{margin-top:15px; padding-top:15px; border-top:1px solid var(--line); color:var(--text-2); font-size:11px; line-height:1.75;}
   #userChip{position:fixed; top:12px; right:14px; z-index:900; display:flex; align-items:center; gap:8px;
-    background:rgba(22,28,40,.78); border:1px solid rgba(255,255,255,.10); border-radius:999px; padding:5px 6px 5px 13px;
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-size:12px; color:#c8d0de;
+    background:var(--surface-1); border:1px solid var(--line-2); border-radius:999px; padding:5px 6px 5px 13px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-size:12px; color:var(--text-1);
     backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%);}
-  #userChip b{color:#f5c35c; font-weight:600;}
-  #userChip button{border:0; background:rgba(255,255,255,.07); color:#8b96ad; border-radius:999px; padding:5px 11px;
+  #userChip b{color:var(--gold); font-weight:600;}
+  #userChip button{border:0; background:var(--gold-soft); color:var(--text-2); border-radius:999px; padding:5px 11px;
     font-size:11.5px; cursor:pointer; font-family:inherit; transition:.15s;}
-  #userChip button:hover{color:#ff7b72; background:rgba(255,255,255,.10);}
+  #userChip button:hover{color:var(--red); background:var(--gold-soft);}
   @media (max-width:520px){ .authcard{padding:24px 20px 18px;} }
   /* 小屏 / 小窗口（笔记本半屏、手机横屏）：压缩留白，保证整卡尽量一屏放下 */
   @media (max-height:760px){
@@ -426,8 +426,8 @@
         <div class="authnote">
           <span data-i18n="a_note1">账号存在云端：注册一次，手机 / 电脑 / 换浏览器，登录同一个账号进度就都在。</span><br>
           <span data-i18n="a_note2">注册会用邮箱收一个验证码（垃圾箱也看一眼）；忘记密码也能用邮箱找回。</span><br>
-          <span id="langNote" style="color:#8a94ab;display:none">Guides are currently written in Chinese only.</span><br>
-          <span style="color:#8a94ab" data-i18n="a_note_warn">注意：旧版本（存在本机的）账号不会自动搬到云端，用原来的密码登录不上属于正常，重新注册一次就好。</span>
+          <span id="langNote" style="color:var(--text-2);display:none">Guides are currently written in Chinese only.</span><br>
+          <span style="color:var(--text-2)" data-i18n="a_note_warn">注意：旧版本（存在本机的）账号不会自动搬到云端，用原来的密码登录不上属于正常，重新注册一次就好。</span>
         </div>
       </div>`;
     document.body.appendChild(el);
@@ -508,7 +508,7 @@
         const d = await sendCode(email);
         pendingOtp = { email, verificationId: d.verificationId, isExistingUser: !!d.isExistingUser };
         if (mode === 'reg' && d.isExistingUser) err.textContent = '这个邮箱已经注册过了，切回「登录」直接进';
-        else err.style.color = '#7ec97e', err.textContent = '验证码已发到邮箱，注意查收（垃圾箱也看一眼）';
+        else err.style.color = 'var(--green)', err.textContent = '验证码已发到邮箱，注意查收（垃圾箱也看一眼）';
         startCd();
       } catch (e) {
         err.textContent = e.message || '发送失败';
@@ -560,7 +560,7 @@
               return resetBtn();
             }
             pendingOtp = { email, verificationId: d.verificationId, isExistingUser: false };
-            err.style.color = '#7ec97e';
+            err.style.color = 'var(--green)';
             err.textContent = `验证码已发到 ${email}（10 分钟内有效）。收到后填到上面，再点一次「注册并进入」。`;
             startCd();
             return resetBtn();
@@ -622,7 +622,7 @@
     injectCss();
     const gate = document.createElement('div');
     gate.id = 'authGate';
-    gate.innerHTML = '<div class="authcard" style="text-align:center;color:#8b96ad;font-size:13px;">' + T('a_connecting') + '</div>';
+    gate.innerHTML = '<div class="authcard" style="text-align:center;color:var(--text-2);font-size:13px;">' + T('a_connecting') + '</div>';
     document.body.appendChild(gate);
     loadCloud().then(c => {
       cloud = c;
@@ -635,9 +635,9 @@
       gate.remove();
       buildGate();
     }).catch(e => {
-      gate.innerHTML = '<div class="authcard" style="text-align:center;color:#e5534b;font-size:13px;line-height:1.8;">' +
+      gate.innerHTML = '<div class="authcard" style="text-align:center;color:var(--red);font-size:13px;line-height:1.8;">' +
         T('a_err_net') + '<br>' +
-        '<span style="color:#66708a;font-size:11px;">' + (e.message || '') + '</span></div>';
+        '<span style="color:var(--text-3);font-size:11px;">' + (e.message || '') + '</span></div>';
     });
   }
 

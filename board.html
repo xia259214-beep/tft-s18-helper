@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -6,23 +6,23 @@
 <script src="nav.js"></script><script src="i18n.js"></script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="manifest" href="app-manifest.json?v=3">
+<link rel="manifest" href="app-manifest.json?v=4">
 <meta name="theme-color" content="#070a11">
-<link rel="icon" type="image/png" href="app-icon-192.png">
+<link rel="icon" type="image/png" href="app-icon-192.png?v=4">
 
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png?v=4">
+<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png?v=4">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="云顶助手">
 
-<link rel="shortcut icon" href="app-icon.ico">
+<link rel="shortcut icon" href="app-icon.ico?v=4">
 <meta property="og:title" content="云顶作战台 · S18 自然之力">
 <meta property="og:description" content="云顶助手 · S18 自然之力：开局引导 / 阵容棋盘 / 海克斯 / 经济规划">
-<meta property="og:image" content="https://tft-s18-helper.app.workbuddy.host/app-icon-512.png">
+<meta property="og:image" content="https://tft-s18-helper.app.workbuddy.host/app-icon-512.png?v=4">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
@@ -179,7 +179,7 @@
           <tbody id="statBody"></tbody>
         </table>
       </div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（铂金+/翡翠+/钻石+/大师+/宗师+，由低到高，均含最强王者样本），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-28，Patch 18.7）；统计源不提供铂金以下（黄金/白银/青铜/黑铁）分段数据；未匹配到的阵容显示 — 或回落 tftcodex 数据。版本改动详情见「棋子更新」页。</div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="statNote">段位可切换（铂金+/翡翠+/钻石+/大师+/宗师+，由低到高，均含最强王者样本），吃鸡率列跟随所选段位；全服吃鸡率＝铂金+ 大盘口径（统计源最宽分段）。数据源 tactics.tools（2026-11-29，Patch 18.7）；统计源不提供铂金以下（黄金/白银/青铜/黑铁）分段数据；未匹配到的阵容显示 — 或回落 tftcodex 数据。版本改动详情见「棋子更新」页。</div>
       </div><!-- /statWrap -->
 
       <!-- 最强王者实时胜点榜 -->
@@ -200,7 +200,7 @@
       <h2><span data-i18n="fmeta_t">外服 Meta 榜</span> <span class="sub" data-i18n="fmeta_sub">韩服 / 欧服 / 美服 / 太平洋 · Patch 18.7 实时统计 · 切换服务器看当地在玩什么</span></h2>
       <div class="rankbar" id="regTabs"></div>
       <div id="regList"></div>
-      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="regNote" data-i18n="fmeta_note">数据来源 tactics.tools（2026-11-28 抓取）。名次＝该服该阵容的平均排名，使用率＝该阵容占该服全部对局的比例；样本不足 400 局的组合已剔除。</div>
+      <div style="font-size:10.5px; color:var(--faint); margin-top:8px" id="regNote" data-i18n="fmeta_note">数据来源 tactics.tools（2026-11-29 抓取）。名次＝该服该阵容的平均排名，使用率＝该阵容占该服全部对局的比例；样本不足 400 局的组合已剔除。</div>
     </div>
   </section>
 
@@ -210,16 +210,16 @@
   .baserow{display:flex; flex-wrap:wrap; gap:8px;}
   .bchip{width:56px; text-align:center; cursor:pointer; transition:transform .15s;}
   .bchip:hover{transform:translateY(-2px);}
-  .bchip .bi{width:40px; height:40px; margin:0 auto; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; color:#0e1420; font-weight:700; background:linear-gradient(150deg,#dfe8f4,#9fb2c9); box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(0,0,0,.35);}
+  .bchip .bi{width:40px; height:40px; margin:0 auto; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; color:var(--accent-ink); font-weight:700; background:linear-gradient(150deg,var(--gold-l),var(--gold)); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 2px 6px rgba(0,0,0,.35);}
   .bchip .bn{font-size:10.5px; color:var(--dim); margin-top:4px;}
   .dexgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:8px;}
-  .dchip{display:flex; align-items:center; gap:8px; padding:8px 9px; border-radius:10px; background:var(--panel3,#161d2b); border:1px solid #26314a; cursor:pointer; transition:transform .15s, border-color .15s;}
+  .dchip{display:flex; align-items:center; gap:8px; padding:8px 9px; border-radius:10px; background:var(--surface-4); border:1px solid var(--line); cursor:pointer; transition:transform .15s, border-color .15s;}
   .dchip:hover{transform:translateY(-2px); border-color:var(--gold,#d4a542);}
-  .dchip .di{width:30px; height:30px; flex-shrink:0; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#0e1420;}
+  .dchip .di{width:30px; height:30px; flex-shrink:0; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--accent-ink);}
   .dchip .dt{min-width:0;}
   .dchip .dt b{display:block; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .dchip .dt span{font-size:10px; color:var(--faint,#5a6880); display:flex; gap:3px; margin-top:2px; align-items:center;}
-  .dchip .dt .mini{width:14px; height:14px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; font-size:8px; color:#0e1420; font-weight:700;}
+  .dchip .dt .mini{width:14px; height:14px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; font-size:8px; color:var(--accent-ink); font-weight:700;}
   .herogrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:8px;}
   .hcard{cursor:pointer; text-align:center; transition:transform .15s;}
   .hcard:hover{transform:translateY(-2px);}
@@ -231,33 +231,33 @@
   .hcard .hn{font-size:11px; margin-top:4px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .hcard .hin{font-size:9px; color:var(--gold); margin-top:1px;}
   .hfilter{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
-  .hfilter button{background:var(--panel3,#161d2b); border:1px solid #26314a; color:var(--dim); font-size:12px; padding:5px 12px; border-radius:14px; cursor:pointer;}
-  .hfilter button.on{color:#0e1420; background:var(--gold,#d4a542); border-color:var(--gold,#d4a542); font-weight:700;}
+  .hfilter button{background:var(--surface-4); border:1px solid var(--line); color:var(--dim); font-size:12px; padding:5px 12px; border-radius:14px; cursor:pointer;}
+  .hfilter button.on{color:var(--accent-ink); background:var(--gold,#d4a542); border-color:var(--gold,#d4a542); font-weight:700;}
   /* 弹层 */
   .mask{position:fixed; inset:0; background:rgba(5,8,14,.72); z-index:900; display:none; align-items:center; justify-content:center; padding:18px; backdrop-filter:blur(3px);}
   .mask.on{display:flex;}
-  .pop{width:min(420px,100%); max-height:82vh; overflow-y:auto; background:#141b29; border:1px solid #33405f; border-radius:16px; padding:18px 18px 16px; box-shadow:0 18px 50px rgba(0,0,0,.5); position:relative;}
-  .pop .x{position:absolute; top:10px; right:12px; width:28px; height:28px; border-radius:50%; border:1px solid #33405f; background:transparent; color:var(--dim); font-size:14px; cursor:pointer;}
+  .pop{width:min(420px,100%); max-height:82vh; overflow-y:auto; background:var(--surface-2); border:1px solid var(--line-2); border-radius:16px; padding:18px 18px 16px; box-shadow:var(--sh-2); position:relative;}
+  .pop .x{position:absolute; top:10px; right:12px; width:28px; height:28px; border-radius:50%; border:1px solid var(--line-2); background:transparent; color:var(--dim); font-size:14px; cursor:pointer;}
   .pop h3{margin:0 26px 4px 0; font-size:17px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-  .pop .gtag{font-size:10px; padding:2px 8px; border-radius:9px; color:#0e1420; font-weight:700;}
+  .pop .gtag{font-size:10px; padding:2px 8px; border-radius:9px; color:var(--accent-ink); font-weight:700;}
   .pop .pdesc{font-size:12.5px; color:var(--dim); line-height:1.6; margin:6px 0 12px;}
-  .recipe{display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.04); border:1px solid #26314a; border-radius:12px; padding:12px; justify-content:center; margin-bottom:12px;}
-  .recipe .rbase{width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; color:#0e1420; background:linear-gradient(150deg,#dfe8f4,#9fb2c9); box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+  .recipe{display:flex; align-items:center; gap:8px; background:var(--surface-3); border:1px solid var(--line); border-radius:12px; padding:12px; justify-content:center; margin-bottom:12px;}
+  .recipe .rbase{width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; color:var(--accent-ink); background:linear-gradient(150deg,var(--gold-l),var(--gold)); box-shadow:inset 0 1px 0 rgba(255,255,255,.4);}
   .recipe .rop{font-size:16px; color:var(--gold); font-weight:700;}
-  .recipe .ritem{width:48px; height:48px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; color:#0e1420; box-shadow:0 3px 10px rgba(0,0,0,.4);}
+  .recipe .ritem{width:48px; height:48px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:700; color:var(--accent-ink); box-shadow:0 3px 10px rgba(0,0,0,.4);}
   .recipe .rname{font-size:11px; color:var(--dim); text-align:center; margin-top:4px; max-width:56px;}
   .recipe .rcol{display:flex; flex-direction:column; align-items:center;}
   .pop .sec{font-size:11px; color:var(--faint,#5a6880); letter-spacing:1px; margin:10px 0 6px;}
   .whocheds{display:flex; flex-wrap:wrap; gap:6px;}
-  .whocheds .wc{font-size:11.5px; padding:4px 10px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid #26314a; color:var(--dim);}
+  .whocheds .wc{font-size:11.5px; padding:4px 10px; border-radius:12px; background:var(--surface-3); border:1px solid var(--line); color:var(--dim);}
   .whocheds .wc b{color:var(--gold);}
   .whitems{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; max-width:100%; justify-content:flex-end;}
-  .pop .it{width:26px; height:26px; font-size:11px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; color:#0e1420; font-weight:700; cursor:pointer;}
+  .pop .it{width:26px; height:26px; font-size:11px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; color:var(--accent-ink); font-weight:700; cursor:pointer;}
   .hpop-top{display:flex; gap:14px; align-items:center; margin-bottom:10px;}
   .hpop-top img,.hpop-top .ph{width:64px; height:64px; border-radius:50%; object-fit:cover; border:3px solid var(--c4); flex-shrink:0;}
   .traits{display:flex; flex-wrap:wrap; gap:5px;}
-  .traits .tt{font-size:11px; padding:3px 10px; border-radius:11px; background:rgba(212,165,66,.12); border:1px solid rgba(212,165,66,.4); color:var(--gold);}
-  .compline{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px dashed #222c42; flex-wrap:wrap; row-gap:2px;}
+  .traits .tt{font-size:11px; padding:3px 10px; border-radius:11px; background:var(--gold-soft); border:1px solid var(--gold-line); color:var(--gold-text);}
+  .compline{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap; row-gap:2px;}
   .compline:last-child{border-bottom:none;}
   .compline .cn{font-size:12px; color:var(--dim); min-width:0; flex:1 1 150px;}
   </style>
@@ -281,7 +281,7 @@
   <div class="foot">
     英雄头像来自 Riot 官方 DataDragon（16.22.1），野怪类单位用字牌代替。
     羁绊数字按场上剩余棋子实时统计，红条表示已跌破成型所需数量。
-    阵容数据取自国服 S18「自然之力」18.6 版本游戏内文件；强度统计来自 tactics.tools Patch 18.7（2026-11-28），会随热更新变动。
+    阵容数据取自国服 S18「自然之力」18.6 版本游戏内文件；强度统计来自 tactics.tools Patch 18.7（2026-11-29），会随热更新变动。
   </div>
 </div>
 

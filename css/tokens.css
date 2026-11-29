@@ -26,6 +26,7 @@
   --gold-d:#2fae87;
   --gold-soft:rgba(154,239,208,.12);
   --gold-line:rgba(154,239,208,.36);
+  --gold-text:#9aefd0;   /* accent 作正文/标题文字时的专用色（保证对比度） */
   --accent-ink:#09241b;
   --teal:#4dd4c0;
   --red:#ff6b6b;
@@ -33,10 +34,10 @@
   --purple:#a78bfa;
   --green:#5ec269;
 
-  /* 文字 */
+  /* 文字（森境：提亮了 text-2/text-3，改善发虚、提升对比度） */
   --text-1:#edf5f0;
-  --text-2:#8da49a;
-  --text-3:#5f756a;
+  --text-2:#a4bdb1;
+  --text-3:#7f9489;
 
   /* 主题化杂项（选区 / 背景纱 / 按钮 env glow） */
   --sel:rgba(154,239,208,.26);
@@ -98,11 +99,12 @@ html[data-theme="obsidian"]{
   --gold-d:#d99f33;
   --gold-soft:rgba(240,181,68,.14);
   --gold-line:rgba(240,181,68,.38);
+  --gold-text:#ffd98a;   /* 曜金：浅金作文字，深底上清晰 */
   --accent-ink:#231803;
 
   --text-1:#e9eef7;
-  --text-2:#8b98ad;
-  --text-3:#5d6b80;
+  --text-2:#a7b4c7;
+  --text-3:#7f8da2;
 
   --sel:rgba(240,181,68,.28);
   --backdrop-veil:linear-gradient(115deg,rgba(4,9,12,.96),rgba(5,12,15,.86) 52%,rgba(4,9,12,.94));
@@ -122,18 +124,31 @@ html[data-theme="cloud"]{
   --line:rgba(25,54,42,.13);
   --line-2:rgba(25,54,42,.24);
 
-  --gold:#147764;
+  --gold:#116b5b;
   --gold-l:#2f9d85;
   --gold-d:#0f5e50;
   --gold-soft:rgba(20,119,100,.10);
   --gold-line:rgba(20,119,100,.36);
+  --gold-text:#0f6b5c;   /* 云白：深青作文字，浅底上才够对比（原浅青只有 2.6:1） */
   --accent-ink:#f3fffa;
 
   --text-1:#17251f;
-  --text-2:#4c5f56;
-  --text-3:#687b72;
+  --text-2:#42554b;
+  --text-3:#55695f;
 
   --sel:rgba(20,119,100,.18);
+  /* 云白：语义色需压深，浅底上才可读（原亮色只有 2~3:1） */
+  --red:#b3261e;
+  --blue:#1f5fae;
+  --green:#1a6b3c;
+  --purple:#6b46c1;
+  --teal:#0f6b5c;
+  /* 云白：费用色也需压深，浅底上的费用数字/描边才看得清 */
+  --cost-1:#4f5b6b;
+  --cost-2:#186a33;
+  --cost-3:#1b5f9e;
+  --cost-4:#6b46c1;
+  --cost-5:#8a5a00;
   --backdrop-veil:linear-gradient(115deg,rgba(236,241,233,.97),rgba(233,238,230,.90) 52%,rgba(236,241,233,.95));
   --btn-glow:rgba(20,119,100,.20);
   --btn-glow-h:rgba(20,119,100,.30);

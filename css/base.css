@@ -33,12 +33,12 @@ button{ -webkit-tap-highlight-color:transparent; }
   outline-offset:2px;
   border-radius:4px;
 }
-::selection{ background:var(--sel); color:#fff; }
+::selection{ background:var(--sel); color:var(--text-1); }
 
 /* 滚动条（桌面） */
 @media (min-width:900px){
   ::-webkit-scrollbar{ width:10px; height:10px; }
-  ::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.14); border-radius:999px; }
+  ::-webkit-scrollbar-thumb{ background:color-mix(in srgb, var(--text-1) 20%, transparent); border-radius:999px; }
   ::-webkit-scrollbar-track{ background:transparent; }
 }
 

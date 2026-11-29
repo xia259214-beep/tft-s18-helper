@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "status": "ready",
-  "build": "04cd314f",
+  "status": "degraded",
+  "build": "cdef5516",
   "season": "S18",
   "patch": "18.7",
-  "dataUpdated": "2026-11-28",
+  "dataUpdated": "2026-11-29",
   "source": "tactics.tools",
-  "builtAt": "2026-11-28T14:51:26.939Z",
+  "builtAt": "2026-11-29T13:08:47.485Z",
   "counts": {
     "compositions": 36,
     "plans": 31,
@@ -15,68 +15,51 @@
     "augments": 51
   },
   "lastRun": {
-    "id": "20261127175029-10004",
+    "id": "20261129130852-21832",
     "scope": "all",
-    "status": "success",
-    "startedAt": "2026-11-27T17:50:29.522Z",
+    "status": "failed",
+    "startedAt": "2026-11-29T13:08:52.493Z",
     "steps": [
       {
         "key": "stats",
         "name": "分服分段统计",
         "status": "success",
-        "startedAt": "2026-11-27T17:50:29.528Z",
-        "finishedAt": "2026-11-27T17:50:37.769Z",
-        "durationMs": 8241
+        "startedAt": "2026-11-29T13:08:52.510Z",
+        "finishedAt": "2026-11-29T13:08:59.117Z",
+        "durationMs": 6607
       },
       {
         "key": "leader",
         "name": "王者榜",
         "status": "success",
-        "startedAt": "2026-11-27T17:50:37.790Z",
-        "finishedAt": "2026-11-27T17:50:43.504Z",
-        "durationMs": 5714
+        "startedAt": "2026-11-29T13:08:59.118Z",
+        "finishedAt": "2026-11-29T13:09:04.762Z",
+        "durationMs": 5644
       },
       {
         "key": "augments",
         "name": "天赋",
         "status": "success",
-        "startedAt": "2026-11-27T17:50:43.504Z",
-        "finishedAt": "2026-11-27T17:50:43.892Z",
-        "durationMs": 388
+        "startedAt": "2026-11-29T13:09:04.762Z",
+        "finishedAt": "2026-11-29T13:09:05.068Z",
+        "durationMs": 306
       },
       {
         "key": "hash",
         "name": "阵容哈希",
-        "status": "success",
-        "startedAt": "2026-11-27T17:50:43.892Z",
-        "finishedAt": "2026-11-27T17:51:21.695Z",
-        "durationMs": 37803
-      },
-      {
-        "key": "extract",
-        "name": "抽取统一数据",
-        "status": "success",
-        "startedAt": "2026-11-27T17:51:21.695Z",
-        "finishedAt": "2026-11-27T17:51:21.834Z",
-        "durationMs": 139
-      },
-      {
-        "key": "validate",
-        "name": "数据校验",
-        "status": "success",
-        "startedAt": "2026-11-27T17:51:21.835Z",
-        "finishedAt": "2026-11-27T17:51:21.986Z",
-        "durationMs": 151
-      },
-      {
-        "key": "assets",
-        "name": "生成离线清单与发布状态",
-        "status": "success",
-        "startedAt": "2026-11-27T17:51:21.987Z",
-        "finishedAt": "2026-11-27T17:51:22.130Z",
-        "durationMs": 143
+        "status": "failed",
+        "startedAt": "2026-11-29T13:09:05.096Z",
+        "finishedAt": "2026-11-29T13:09:33.486Z",
+        "durationMs": 28390,
+        "exitCode": 1
       }
     ],
-    "finishedAt": "2026-11-27T17:51:22.131Z"
+    "finishedAt": "2026-11-29T13:09:33.486Z",
+    "error": "阵容哈希失败（退出码 1）",
+    "rolledBack": true
+  },
+  "lastError": {
+    "message": "阵容哈希失败（退出码 1）",
+    "at": "2026-11-29T13:09:33.490Z"
   }
 }

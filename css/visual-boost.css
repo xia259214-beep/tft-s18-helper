@@ -23,13 +23,17 @@
     drop-shadow(0 4px 8px rgba(0,0,0,.50));
 }
 
-/* ---------- 2. 棋盘背景质感：径向光 + 细网格，摆脱平底 ---------- */
+/* ---------- 2. 棋盘背景质感：径向光 + 细网格，摆脱平底 ----------
+   关键：底色必须「不透明」且走主题变量。早期版本误用半透明深色
+   rgba(6,14,20,.72)，在云白白底下透出浅色，导致浅色棋子名发虚。
+   现改为 var(--surface-2)（三主题各自的不透明面板色），网格与光晕
+   也统一走 --line / --gold-soft，切主题时色调自动跟随。 */
 .board{
-  background-color:rgba(6,14,20,.72);
+  background-color:var(--surface-2);
   background-image:
-    radial-gradient(circle at 50% 0, rgba(77,212,192,.14), transparent 58%),
-    linear-gradient(rgba(121,226,194,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(121,226,194,.045) 1px, transparent 1px);
+    radial-gradient(circle at 50% 0, var(--gold-soft), transparent 58%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size:auto, 34px 34px, 34px 34px;
 }
 
@@ -49,8 +53,10 @@
 }
 .btn.primary:hover::after{ left:130%; }
 
-/* ---------- 5. 统计大数字：轻微 accent 光，聚焦视线 ---------- */
+/* ---------- 5. 统计大数字：轻微 accent 光，聚焦视线 ----------
+   浅色云白主题下去掉光晕，避免数字边缘发虚。 */
 .comp-metrics dd{ text-shadow:0 0 18px var(--btn-glow); }
+html[data-theme="cloud"] .comp-metrics dd{ text-shadow:none; }
 
 /* ---------- 6. 通用小卡片：细边框光，统一游戏化质感 ---------- */
 .card{ border-color:var(--line); }

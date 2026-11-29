@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -6,23 +6,23 @@
 <script src="nav.js"></script><script src="i18n.js"></script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="manifest" href="app-manifest.json?v=3">
+<link rel="manifest" href="app-manifest.json?v=4">
 <meta name="theme-color" content="#0d1117">
-<link rel="icon" type="image/png" href="app-icon-192.png">
+<link rel="icon" type="image/png" href="app-icon-192.png?v=4">
 
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png?v=4">
+<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png?v=4">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="云顶助手">
 
-<link rel="shortcut icon" href="app-icon.ico">
+<link rel="shortcut icon" href="app-icon.ico?v=4">
 <meta property="og:title" content="云顶经济规划器">
 <meta property="og:description" content="云顶助手 · S18 自然之力：开局引导 / 阵容棋盘 / 海克斯 / 经济规划">
-<meta property="og:image" content="https://tft-s18-helper.app.workbuddy.host/app-icon-512.png">
+<meta property="og:image" content="https://tft-s18-helper.app.workbuddy.host/app-icon-512.png?v=4">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:type" content="website">
@@ -32,14 +32,14 @@
 <link rel="stylesheet" href="css/base.css">
 <style>
   :root{
-    --bg:#0b0f18; --panel:#131a28; --panel2:#1a2436; --line:rgba(255,255,255,.08);
-    --gold:#f5b942; --teal:#4dd4c0; --red:#ff6b6b; --blue:#5aa9ff;
-    --txt:#e8edf6; --dim:#8b98ad;
+    /* 旧变量别名到主题令牌（tokens.css），三套皮肤自动跟随；勿在此写死色值 */
+    --panel:var(--surface-2); --panel2:var(--surface-3); --panel3:var(--surface-4);
+    --txt:var(--text-1); --dim:var(--text-2); --faint:var(--text-3);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
     background:
-      linear-gradient(120deg,rgba(4,9,13,.94),rgba(6,13,17,.86) 55%,rgba(4,9,13,.94)),
+      var(--backdrop-veil),
       var(--app-backdrop) center/cover no-repeat,
       var(--bg);
     color:var(--txt); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
@@ -64,7 +64,7 @@
   }
   .field input:focus, .field select:focus{border-color:var(--gold);}
   .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .hint{font-size:11.5px; color:#66748a; margin-top:4px;}
+  .hint{font-size:11.5px; color:var(--text-3); margin-top:4px;}
   /* 关键指标 */
   .kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px;}
   @media(max-width:700px){ .kpis{grid-template-columns:1fr;} }
@@ -74,11 +74,11 @@
   .kpi.k2::after{background:var(--teal);} .kpi.k3::after{background:var(--blue);}
   .kpi .k{font-size:12px; color:var(--dim);}
   .kpi .v{font-size:26px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums;}
-  .kpi .n{font-size:11.5px; color:#66748a; margin-top:2px;}
+  .kpi .n{font-size:11.5px; color:var(--text-3); margin-top:2px;}
   /* 利息条 */
   .intbar{display:flex; gap:5px; margin-top:10px;}
   .intbar .seg{flex:1; height:26px; border-radius:5px; background:var(--panel2); border:1px solid var(--line);
-    display:flex; align-items:center; justify-content:center; font-size:11px; color:#66748a; transition:all .2s;}
+    display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--text-3); transition:all .2s;}
   .intbar .seg.on{background:rgba(245,185,66,.16); border-color:rgba(245,185,66,.5); color:var(--gold); font-weight:600;}
   /* 表格 */
   table{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums;}
@@ -101,11 +101,11 @@
   summary:hover{color:var(--gold);}
   .param{display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:8px; margin-top:12px;}
   .param .p{background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px 8px;}
-  .param .p span{display:block; font-size:10.5px; color:#66748a;}
+  .param .p span{display:block; font-size:10.5px; color:var(--text-3);}
   .param .p input{width:100%; background:transparent; border:none; color:var(--txt); font-size:13px; outline:none;
     font-family:inherit; padding:1px 0;}
   .mtop{margin-top:18px;}
-  .foot{max-width:90ch; margin-top:20px; font-size:11.5px; color:#5a6779; line-height:1.8;}
+  .foot{max-width:90ch; margin-top:20px; font-size:11.5px; color:var(--text-3); line-height:1.8;}
   .badge{display:inline-block; padding:1px 7px; border-radius:5px; background:rgba(90,169,255,.14);
     color:var(--blue); font-size:11px; margin-left:6px;}
   @media(max-width:899px){

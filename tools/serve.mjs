@@ -44,6 +44,13 @@ const server = http.createServer((req, res) => {
   }
   if (pathname === '/') pathname = '/index.html';
 
+  /* 云发布沙箱为增量同步，本地已删除的调试临时文件（_shot*）会残留在沙箱里，
+     这里统一拦截返回 404；本地与线上行为一致 */
+  if (pathname.startsWith('/_shot')) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('404 Not Found: ' + pathname);
+  }
+
   const file = path.normalize(path.join(ROOT, pathname));
   if (!file.startsWith(ROOT)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
