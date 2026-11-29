@@ -89,6 +89,9 @@ node tools/build-assets.mjs        # 重新生成 sw.js 缓存清单与版本号
 
 > 每次发布上线后在这里记一笔，最新在上。数据刷新类的日常更新会归并到同一天。
 
+**2026-11-29**
+- 📊 当日数据刷新：tftcodex Patch 18.7（measured 29 Nov 11:17 UTC，Diamond+ 无 S 档、手册 7 套数值更新）/ tactics.tools 五段位 31 组 / 王者榜前 300（头名 7YearsOld#123 2092LP）
+
 **2026-11-28**
 - ✨ 新增视觉增强层 `css/visual-boost.css`（作战台 + 首页引入）
 - 🎨 UI 视觉重设计：三主题系统（森境 / 曜金 / 云白）+ 风格坞自由切换，全站金色主题化，封面文案「落子有据」
