@@ -89,6 +89,9 @@ node tools/build-assets.mjs        # 重新生成 sw.js 缓存清单与版本号
 
 > 每次发布上线后在这里记一笔，最新在上。数据刷新类的日常更新会归并到同一天。
 
+**2026-11-30**
+- 📊 当日数据刷新：tftcodex Patch 18.7（measured 30 Nov 11:17 UTC，手册 7 套数值更新，zyra A→B）/ tactics.tools 五段位 / 王者榜前 300（头名 7YearsOld#123 2092LP）
+
 **2026-11-29**
 - 📊 当日数据刷新：tftcodex Patch 18.7（measured 29 Nov 11:17 UTC，Diamond+ 无 S 档、手册 7 套数值更新）/ tactics.tools 五段位 31 组 / 王者榜前 300（头名 7YearsOld#123 2092LP）
 
