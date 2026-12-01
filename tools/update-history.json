@@ -1,5 +1,70 @@
 [
   {
+    "id": "20261201130338-16944",
+    "scope": "all",
+    "status": "success",
+    "startedAt": "2026-12-01T13:03:38.379Z",
+    "steps": [
+      {
+        "key": "stats",
+        "name": "分服分段统计",
+        "status": "success",
+        "startedAt": "2026-12-01T13:03:38.465Z",
+        "finishedAt": "2026-12-01T13:03:44.701Z",
+        "durationMs": 6236
+      },
+      {
+        "key": "leader",
+        "name": "王者榜",
+        "status": "success",
+        "startedAt": "2026-12-01T13:03:44.714Z",
+        "finishedAt": "2026-12-01T13:03:46.545Z",
+        "durationMs": 1831
+      },
+      {
+        "key": "augments",
+        "name": "天赋",
+        "status": "success",
+        "startedAt": "2026-12-01T13:03:46.546Z",
+        "finishedAt": "2026-12-01T13:03:47.224Z",
+        "durationMs": 678
+      },
+      {
+        "key": "hash",
+        "name": "阵容哈希",
+        "status": "success",
+        "startedAt": "2026-12-01T13:03:47.225Z",
+        "finishedAt": "2026-12-01T13:04:41.298Z",
+        "durationMs": 54073
+      },
+      {
+        "key": "extract",
+        "name": "抽取统一数据",
+        "status": "success",
+        "startedAt": "2026-12-01T13:04:41.298Z",
+        "finishedAt": "2026-12-01T13:04:41.469Z",
+        "durationMs": 171
+      },
+      {
+        "key": "validate",
+        "name": "数据校验",
+        "status": "success",
+        "startedAt": "2026-12-01T13:04:41.469Z",
+        "finishedAt": "2026-12-01T13:04:42.088Z",
+        "durationMs": 619
+      },
+      {
+        "key": "assets",
+        "name": "生成离线清单与发布状态",
+        "status": "success",
+        "startedAt": "2026-12-01T13:04:42.088Z",
+        "finishedAt": "2026-12-01T13:04:42.444Z",
+        "durationMs": 356
+      }
+    ],
+    "finishedAt": "2026-12-01T13:04:42.444Z"
+  },
+  {
     "id": "20261130130228-27640",
     "scope": "all",
     "status": "success",
